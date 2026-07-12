@@ -267,7 +267,7 @@ Hold a `HubSingularityChip` and right-click any hub to send binding debug info t
 > 1. Binding cost is not repeated (`gtsr.singularity_consumed` tag is never cleared)
 > 2. Overpressure Steam Cache Node binding costs 8 singularities
 > 3. Normal Steam/Water Cache Node binding costs no singularities
-> 4. Overworld dimension binding fixed (v1.7.13)
+> 4. Overworld dimension binding fixed
 > 5. Tier and storage units strictly correspond
 > 6. TungstenSteel tier requires at least 1 overpressure storage unit
 > 7. Reinforced chip only effective on TungstenSteel tier
@@ -283,4 +283,4 @@ Hold a `HubSingularityChip` and right-click any hub to send binding debug info t
 
 ---
 
-GTSR Wiki v1.7.15 | [Back to Home](Home_EN) | [中文](Hub-System_CN)
+[Back to Home](Home_EN) | [中文](Hub-System_CN)

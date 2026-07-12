@@ -21,7 +21,7 @@
 
 ## 1. 蒸汽枢纽阵列 (Steam Hub Array, SHA)
 
-![蒸汽枢纽阵列](images/MTESteamHubArray.png)
+<img src="images/MTESteamHubArray.png" width="400" alt="蒸汽枢纽阵列">
 
 | 参数 | 数值 |
 |---|---|
@@ -56,7 +56,7 @@
 
 ## 2. 蓄水枢纽阵列 (Water Hub Array, WHA)
 
-![蓄水枢纽阵列](images/MTEWaterHubArray.png)
+<img src="images/MTEWaterHubArray.png" width="400" alt="蓄水枢纽阵列">
 
 | 参数 | 数值 |
 |---|---|
@@ -87,7 +87,7 @@
 
 ## 3. 大型焦炉 (Large Coke Oven, LCO)
 
-![大型焦炉](images/MTELargeCokeOven.png)
+<img src="images/MTELargeCokeOven.png" width="400" alt="大型焦炉">
 
 | 参数 | 数值 |
 |---|---|
@@ -120,7 +120,7 @@
 
 ## 4. 平炉 (Siemens-Martin Furnace, SMF)
 
-![平炉](images/MTESiemensMartinFurnace.png)
+<img src="images/MTESiemensMartinFurnace.png" width="400" alt="平炉">
 
 | 参数 | 数值 |
 |---|---|
@@ -161,7 +161,7 @@
 
 ## 5. 大型地热蒸汽锅炉 (Large Geothermal Steam Boiler, LGB)
 
-![大型地热蒸汽锅炉](images/MTELargeGeothermalSteamBoiler.png)
+<img src="images/MTELargeGeothermalSteamBoiler.png" width="400" alt="大型地热蒸汽锅炉">
 
 | 参数 | 数值 |
 |---|---|
@@ -198,7 +198,7 @@
 
 ## 6. 巨型蒸汽轮机机组 (Mega Steam Turbine Array, MSTA)
 
-![巨型蒸汽轮机机组](images/MTEMegaSteamTurbineArray.png)
+<img src="images/MTEMegaSteamTurbineArray.png" width="400" alt="巨型蒸汽轮机机组">
 
 | 参数 | 数值 |
 |---|---|
@@ -235,7 +235,7 @@
 
 ## 7. 大型太阳能超压阵列 (Large Solar Overpressure Array, LSOA)
 
-![大型太阳能超压阵列](images/MTELargeSolarOverpressureArray.png)
+<img src="images/MTELargeSolarOverpressureArray.png" width="400" alt="大型太阳能超压阵列">
 
 | 参数 | 数值 |
 |---|---|
@@ -271,7 +271,7 @@
 
 ## 8. 动力加工阵列 (Kinetic Processing Array, KPA)
 
-![动力加工阵列](images/MTEKineticProcessingArray.png)
+<img src="images/MTEKineticProcessingArray.png" width="400" alt="动力加工阵列">
 
 | 参数 | 数值 |
 |---|---|
@@ -312,7 +312,7 @@
 
 ## 9. 自驱式机械蒸汽压缩机 (Gear Steam Compressor, GSC)
 
-![自驱式机械蒸汽压缩机](images/MTEGearSteamCompressor.png)
+<img src="images/MTEGearSteamCompressor.png" width="400" alt="自驱式机械蒸汽压缩机">
 
 | 参数 | 数值 |
 |---|---|
@@ -344,7 +344,7 @@
 
 ## 10. 制氨工厂 (Ammonia Plant, AP)
 
-![制氨工厂](images/MTEAmmoniaPlant.png)
+<img src="images/MTEAmmoniaPlant.png" width="400" alt="制氨工厂">
 
 | 参数 | 数值 |
 |---|---|
@@ -391,5 +391,5 @@
 
 ---
 
-GTSR Wiki v1.7.15 | [返回机器总览](Machines-Overview_CN)
+[返回机器总览](Machines-Overview_CN)
 

@@ -21,7 +21,7 @@ Back to [Machines Overview](Machines-Overview_EN).
 
 ## 1. Steam Hub Array (蒸汽枢纽阵列, SHA)
 
-![Steam Hub Array](images/MTESteamHubArray.png)
+<img src="images/MTESteamHubArray.png" width="400" alt="Steam Hub Array">
 
 | Parameter | Value |
 |---|---|
@@ -56,7 +56,7 @@ The Steam Hub Array is the core hub for steam storage and distribution, supporti
 
 ## 2. Water Hub Array (蓄水枢纽阵列, WHA)
 
-![Water Hub Array](images/MTEWaterHubArray.png)
+<img src="images/MTEWaterHubArray.png" width="400" alt="Water Hub Array">
 
 | Parameter | Value |
 |---|---|
@@ -87,7 +87,7 @@ The Water Hub Array is the storage and distribution center for water/distilled w
 
 ## 3. Large Coke Oven (大型焦炉, LCO)
 
-![Large Coke Oven](images/MTELargeCokeOven.png)
+<img src="images/MTELargeCokeOven.png" width="400" alt="Large Coke Oven">
 
 | Parameter | Value |
 |---|---|
@@ -120,7 +120,7 @@ The Large Coke Oven is a self-running coke oven that requires no power supply, a
 
 ## 4. Siemens-Martin Furnace (平炉, SMF)
 
-![Siemens-Martin Furnace](images/MTESiemensMartinFurnace.png)
+<img src="images/MTESiemensMartinFurnace.png" width="400" alt="Siemens-Martin Furnace">
 
 | Parameter | Value |
 |---|---|
@@ -161,7 +161,7 @@ The Siemens-Martin Furnace is the core machine for steelmaking and must be suppl
 
 ## 5. Large Geothermal Steam Boiler (大型地热蒸汽锅炉, LGB)
 
-![Large Geothermal Steam Boiler](images/MTELargeGeothermalSteamBoiler.png)
+<img src="images/MTELargeGeothermalSteamBoiler.png" width="400" alt="Large Geothermal Steam Boiler">
 
 | Parameter | Value |
 |---|---|
@@ -198,7 +198,7 @@ The Large Geothermal Steam Boiler consumes lava to produce steam and is the main
 
 ## 6. Mega Steam Turbine Array (巨型蒸汽轮机机组, MSTA)
 
-![Mega Steam Turbine Array](images/MTEMegaSteamTurbineArray.png)
+<img src="images/MTEMegaSteamTurbineArray.png" width="400" alt="Mega Steam Turbine Array">
 
 | Parameter | Value |
 |---|---|
@@ -235,7 +235,7 @@ The Mega Steam Turbine Array is GTSR's main power generation machine, supporting
 
 ## 7. Large Solar Overpressure Array (大型太阳能超压阵列, LSOA)
 
-![Large Solar Overpressure Array](images/MTELargeSolarOverpressureArray.png)
+<img src="images/MTELargeSolarOverpressureArray.png" width="400" alt="Large Solar Overpressure Array">
 
 | Parameter | Value |
 |---|---|
@@ -271,7 +271,7 @@ The Large Solar Overpressure Array uses solar energy to evaporate water and prod
 
 ## 8. Kinetic Processing Array (动力加工阵列, KPA)
 
-![Kinetic Processing Array](images/MTEKineticProcessingArray.png)
+<img src="images/MTEKineticProcessingArray.png" width="400" alt="Kinetic Processing Array">
 
 | Parameter | Value |
 |---|---|
@@ -312,7 +312,7 @@ The Kinetic Processing Array is a general-purpose recipe processing machine that
 
 ## 9. Gear Steam Compressor (自驱式机械蒸汽压缩机, GSC)
 
-![Gear Steam Compressor](images/MTEGearSteamCompressor.png)
+<img src="images/MTEGearSteamCompressor.png" width="400" alt="Gear Steam Compressor">
 
 | Parameter | Value |
 |---|---|
@@ -344,7 +344,7 @@ The Gear Steam Compressor consumes normal steam to produce superheated steam and
 
 ## 10. Ammonia Plant (制氨工厂, AP)
 
-![Ammonia Plant](images/MTEAmmoniaPlant.png)
+<img src="images/MTEAmmoniaPlant.png" width="400" alt="Ammonia Plant">
 
 | Parameter | Value |
 |---|---|
@@ -391,5 +391,5 @@ Advanced catalysts significantly increase parallel count and shorten reaction ti
 
 ---
 
-GTSR Wiki v1.7.15 | [Back to Machines Overview](Machines-Overview_EN)
+[Back to Machines Overview](Machines-Overview_EN)
 

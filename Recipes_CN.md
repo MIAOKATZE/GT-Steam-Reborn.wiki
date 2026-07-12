@@ -2,7 +2,7 @@
 
 本页详细介绍 GTSR 模组的 **9 个 RecipeMap** 及其全部配方。GTSR 的配方系统由 `GTSRRecipeMaps`（RecipeMap 注册）和 `GTSRRecipeLoader`（配方加载）两个类构成，涵盖机器加工配方、NEI 显示用伪配方以及相关的催化剂与芯片合成配方。
 
-> ℹ️ **数据声明：** 本页所有配方数据均基于源码 `GTSRRecipeMaps.java` 与 `GTSRRecipeLoader.java`（v1.7.15）逐一核对，如与游戏内 NEI 显示不一致，请以源码为准并提交 issue。
+> ℹ️ **数据声明：** 本页所有配方数据均基于源码 `GTSRRecipeMaps.java` 与 `GTSRRecipeLoader.java` 逐一核对，如与游戏内 NEI 显示不一致，请以源码为准并提交 issue。
 
 ## 目录
 
@@ -283,15 +283,7 @@ NEI 显示的配方为伪配方，实际机制如下：
 | 注册时机 | PostInit 阶段（`GTSRRecipeLoader.run()`） |
 | 注册顺序 | 焦炉 → 平炉 → 制氨 → 空压机 → 离心机 → 芯片 → 催化剂 → 缓存节点 → 远程节点 → 工作台配方 → 组装机配方 → 仓室配方 → 奇点压缩机伪配方 → 地热锅炉伪配方 → 流体钻井伪配方 → 齿轮压缩机伪配方 |
 
-### 11.2 版本说明
-
-- **Wiki 版本**：v1.7.15
-- **数据核对基线**：源码 commit `c01912c`（2026-07-10）
-- **GTNH 兼容版本**：2.9.0 beta-2（GT5U 5.09.54.20）
-- **RecipeMap 总数**：9 个
-- **配方总数**：RecipeMap 内 24 条 + 催化剂 7 条 + 芯片 6 条（组装机）
-
-### 11.3 空值安全机制
+### 11.2 空值安全机制
 
 GTSRRecipeLoader 实现了完善的空值防护，确保配方注册不会因依赖物品缺失而崩溃：
 
@@ -302,10 +294,10 @@ GTSRRecipeLoader 实现了完善的空值防护，确保配方注册不会因依
 - Tumbaga 回退：`MaterialsAlloy.TUMBAGA` 为 null 时回退到 `Materials.RoseGold`。
 - BC 储罐双 modId：先尝试 `"BuildCraft|Factory"`，失败再尝试 `"BuildCraft:Factory"`。
 
-> ℹ️ **提示：** 本页所有配方数据均基于源码 GTSRRecipeMaps.java 和 GTSRRecipeLoader.java（v1.7.15）核对。如发现数据与游戏内 NEI 不一致，请优先以游戏内 NEI 显示为准，并提交 issue。
+> ℹ️ **提示：** 本页所有配方数据均基于源码 GTSRRecipeMaps.java 和 GTSRRecipeLoader.java 核对。如发现数据与游戏内 NEI 不一致，请优先以游戏内 NEI 显示为准，并提交 issue。
 
 > ℹ️ **相关页面：** 有关 GTSR 的 Hub-Node 跨区块传输系统，参阅 [Hub-Node 系统](Hub-System_CN)；有关 Mixin 机制，参阅 [Mixin 机制](Mixin-Mechanics_CN)。
 
 ---
 
-GTSR Wiki v1.7.15 | [返回首页](Home_CN) | [English](Recipes_EN) | 数据核对基线：commit `c01912c`
+[返回首页](Home_CN) | [English](Recipes_EN)

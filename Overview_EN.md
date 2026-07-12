@@ -43,9 +43,7 @@ Dependencies required by the mod (runtime / compile-time) are listed below:
 
 > **Note:** EFR, Railcraft, and BuildCraft are only referenced for blocks in recipes; their absence won't cause crashes but related crafting will fail. GT5U, GT++, bartworks, StructureLib, ModularUI, ModularUI2, and GTNHLib are hard dependencies.
 
-## 4. Version Information
-
-Current mod version: **v1.7.15** (release date 2026-07-10)
+## 4. Compatibility Information
 
 GTNH Compatibility Matrix:
 
@@ -59,7 +57,7 @@ Tech stack: Java 17 → 8 (downgraded via jvmDowngrader) / Minecraft 1.7.10 / Fo
 
 ## 5. Module Navigation
 
-The wiki contains 9 module documents. Click the links to enter the corresponding module details:
+The wiki contains 8 module documents. Click the links to enter the corresponding module details:
 
 - **00** [Overview](Overview_EN) — Project positioning, dependencies, quick start (this page)
 - **01** [Machines Overview](Machines-Overview_EN) — 19 multiblock machine classification, quick reference, tier system
@@ -68,8 +66,7 @@ The wiki contains 9 module documents. Click the links to enter the corresponding
 - **04** [Hub-Node System](Hub-System_EN) — Hub-node binding, transfer, capacity, singularity consumption
 - **05** [Recipes](Recipes_EN) — 9 RecipeMaps and crafting recipes
 - **06** [Mixin Mechanics](Mixin-Mechanics_EN) — User-facing description of 9 Mixin classes
-- **07** [Version History](Version-History_EN) — Complete evolution from v0.0.1 to v1.7.15
-- **08** [Architecture](Architecture_EN) — Package structure, class inheritance, dev interfaces (for agent preview)
+- **07** [Architecture](Architecture_EN) — Package structure, class inheritance, dev interfaces (for agent preview)
 
 ## 6. Quick Start
 
@@ -77,7 +74,7 @@ The following 5 steps let players experience GTSR's Steam Age expansion content 
 
 ### Step 1: Install the Mod
 
-Use the GTNH 2.9.0 beta-2 modpack and place the GTSR v1.7.15 jar file in the `mods` folder. Ensure hard dependencies like GT5U, GT++, StructureLib, ModularUI, and GTNHLib are in place.
+Use the GTNH 2.9.0 beta-2 modpack and place the GTSR jar file in the `mods` folder. Ensure hard dependencies like GT5U, GT++, StructureLib, ModularUI, and GTNHLib are in place.
 
 ### Step 2: Build Your First Steam Machine
 

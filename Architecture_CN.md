@@ -28,7 +28,6 @@
 | 名称 | GTSteamReborn（GT-Steam-Reborn） |
 | 主包 | `com.miaokatze.gtsr` |
 | 主类 | `com.miaokatze.gtsr.main.GTSteamReborn` |
-| 当前版本 | v1.7.15 |
 | MTE ID 基准 | `BASE = 14620 + Config.metaIdOffset`（默认偏移 0） |
 | Java 版本 | Java 17 → 8（jvmDowngrader），源码可用现代语法，编译为 J8 字节码 |
 | MC 版本 | Minecraft 1.7.10 / Forge 10.13.4.1614 |
@@ -388,4 +387,3 @@ BASE = 14620 + Config.metaIdOffset（默认 0）
 - [Hub-Node 系统完整指南](Hub-System_CN)
 - [配方系统](Recipes_CN)
 - [Mixin 机制详解](Mixin-Mechanics_CN)
-- [版本历史](Version-History_CN)

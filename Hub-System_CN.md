@@ -267,7 +267,7 @@ Hub-Node 绑定系统允许玩家将"缓存节点"或"远程工作节点"绑定�
 > 1. 绑定消耗不重复（`gtsr.singularity_consumed` 标记永不清除）
 > 2. 超压蒸汽缓存节点绑定消耗 8 个奇点
 > 3. 普通蒸汽/水缓存节点绑定不消耗奇点
-> 4. 主世界维度绑定已修复（v1.7.13）
+> 4. 主世界维度绑定已修复
 > 5. 等级与存储单元严格对应
 > 6. TungstenSteel 等级必须至少 1 个超压存储单元
 > 7. 强化芯片仅 TungstenSteel 等级有效
@@ -283,4 +283,4 @@ Hub-Node 绑定系统允许玩家将"缓存节点"或"远程工作节点"绑定�
 
 ---
 
-GTSR Wiki v1.7.15 | [返回首页](Home_CN) | [English](Hub-System_EN)
+[返回首页](Home_CN) | [English](Hub-System_EN)

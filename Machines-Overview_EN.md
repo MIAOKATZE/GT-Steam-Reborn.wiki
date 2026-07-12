@@ -73,7 +73,7 @@ Included machines: [Steam Hub Array](Enhanced-Machines_EN#1-steam-hub-array), [W
 ### Structure Construction
 
 - **Casing-first Structure**: All multiblock machines use a casing-first verification mode, identifying the casing blocks first before validating the internal structure.
-- **Reinforced Glass**: v1.7.15 fix — uses GT5U `sBlockGlass1` meta 10 (reinforced glass) instead of vanilla glass to ensure multiblock structure recognition compatibility.
+- **Reinforced Glass**: Uses GT5U `sBlockGlass1` meta 10 (reinforced glass) instead of vanilla glass to ensure multiblock structure recognition compatibility.
 - **Controller Orientation**: The controller block must face a valid direction, and the structure is built based on the controller.
 
 ### Hatch Configuration
@@ -124,6 +124,4 @@ See [Enhanced Machines (10 machines)](Enhanced-Machines_EN), including:
 - [Ammonia Plant](Enhanced-Machines_EN#10-ammonia-plant)
 
 ---
-
-GTSR Wiki v1.7.15
 

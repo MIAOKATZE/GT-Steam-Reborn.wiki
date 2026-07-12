@@ -43,9 +43,7 @@ GTSR 围绕蒸汽时代扩展提供四大核心功能：
 
 > **说明：** EFR、Railcraft、BuildCraft 仅在配方中被引用方块，缺失不会导致崩溃但相关合成会失效。GT5U、GT++、bartworks、StructureLib、ModularUI、ModularUI2、GTNHLib 为硬依赖。
 
-## 4. 版本信息
-
-当前模组版本：**v1.7.15**（发布日期 2026-07-10）
+## 4. 兼容性信息
 
 GTNH 兼容性矩阵：
 
@@ -59,7 +57,7 @@ GTNH 兼容性矩阵：
 
 ## 5. 模块导航
 
-Wiki 共 9 个模块文档，点击链接进入对应模块详情：
+Wiki 共 8 个模块文档，点击链接进入对应模块详情：
 
 - **00** [项目总览](Overview_CN) — 项目定位、依赖、快速上手（本页）
 - **01** [机器总览](Machines-Overview_CN) — 19 台多方块机器分类、速查表、Tier 体系
@@ -68,8 +66,7 @@ Wiki 共 9 个模块文档，点击链接进入对应模块详情：
 - **04** [Hub-Node 系统](Hub-System_CN) — 枢纽-节点绑定、传输、容量、奇点消耗
 - **05** [配方系统](Recipes_CN) — 9 个 RecipeMap 与合成配方
 - **06** [Mixin 机制](Mixin-Mechanics_CN) — 9 个 Mixin 类的用户视角说明
-- **07** [版本历史](Version-History_CN) — 从 v0.0.1 到 v1.7.15 的完整演进
-- **08** [架构总览](Architecture_CN) — 包结构、类继承、开发接口（供 agent 预览）
+- **07** [架构总览](Architecture_CN) — 包结构、类继承、开发接口（供 agent 预览）
 
 ## 6. 快速上手
 
@@ -77,7 +74,7 @@ Wiki 共 9 个模块文档，点击链接进入对应模块详情：
 
 ### 步骤 1：安装模组
 
-使用 GTNH 2.9.0 beta-2 整合包，将 GTSR v1.7.15 的 jar 文件放入 `mods` 目录。确保 GT5U、GT++、StructureLib、ModularUI、GTNHLib 等硬依赖已就位。
+使用 GTNH 2.9.0 beta-2 整合包，将 GTSR 的 jar 文件放入 `mods` 目录。确保 GT5U、GT++、StructureLib、ModularUI、GTNHLib 等硬依赖已就位。
 
 ### 步骤 2：搭建第一台蒸汽机器
 

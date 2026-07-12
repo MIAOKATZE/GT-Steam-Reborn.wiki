@@ -20,7 +20,7 @@
 
 ## 1. 奇点钻井枢纽 (Singularity Drilling Hub, SDH)
 
-![奇点钻井枢纽](images/MTESingularityDrillingHub.png)
+<img src="images/MTESingularityDrillingHub.png" width="400" alt="奇点钻井枢纽">
 
 | 参数 | 数值 |
 |---|---|
@@ -56,7 +56,7 @@
 
 ## 2. 蒸汽流体钻井 (Steam Fluid Drill, SFD)
 
-![蒸汽流体钻井](images/MTESteamFluidDrill.png)
+<img src="images/MTESteamFluidDrill.png" width="400" alt="蒸汽流体钻井">
 
 | 参数 | 数值 |
 |---|---|
@@ -85,7 +85,7 @@
 
 ## 3. 地壳蒸汽掘进机 (Crust Steam Borer, CSB)
 
-![地壳蒸汽掘进机](images/MTECrustSteamBorer.png)
+<img src="images/MTECrustSteamBorer.png" width="400" alt="地壳蒸汽掘进机">
 
 | 参数 | 数值 |
 |---|---|
@@ -113,7 +113,7 @@
 
 ## 4. 奇点地壳蒸汽掘进机 (Singularity Crust Steam Borer, SCB)
 
-![奇点地壳蒸汽掘进机](images/MTEVoidCrustSteamBorer.png)
+<img src="images/MTEVoidCrustSteamBorer.png" width="400" alt="奇点地壳蒸汽掘进机">
 
 | 参数 | 数值 |
 |---|---|
@@ -142,7 +142,7 @@
 
 ## 5. 地脉蒸汽热解机 (Vein Steam Pyrolyzer, VSP)
 
-![地脉蒸汽热解机](images/MTEVeinSteamPyrolyzer.png)
+<img src="images/MTEVeinSteamPyrolyzer.png" width="400" alt="地脉蒸汽热解机">
 
 | 参数 | 数值 |
 |---|---|
@@ -173,7 +173,7 @@
 
 ## 6. 大型蒸汽熔炉 (Large Steam Furnace, LSF)
 
-![大型蒸汽熔炉](images/MTELargeSteamFurnace.png)
+<img src="images/MTELargeSteamFurnace.png" width="400" alt="大型蒸汽熔炉">
 
 | 参数 | 数值 |
 |---|---|
@@ -201,7 +201,7 @@
 
 ## 7. 空气压缩机 (Air Compressor, AC)
 
-![空气压缩机](images/MTEAirCompressor.png)
+<img src="images/MTEAirCompressor.png" width="400" alt="空气压缩机">
 
 | 参数 | 数值 |
 |---|---|
@@ -231,7 +231,7 @@
 
 ## 8. 空气离心机 (Atmospheric Centrifuge, ATC)
 
-![空气离心机](images/MTEAtmosphericCentrifuge.png)
+<img src="images/MTEAtmosphericCentrifuge.png" width="400" alt="空气离心机">
 
 | 参数 | 数值 |
 |---|---|
@@ -263,7 +263,7 @@
 
 ## 9. 蒸汽奇点压缩机 (Steam Singularity Compressor, SSC)
 
-![蒸汽奇点压缩机](images/MTESteamSingularityCompressor.png)
+<img src="images/MTESteamSingularityCompressor.png" width="400" alt="蒸汽奇点压缩机">
 
 | 参数 | 数值 |
 |---|---|
@@ -299,5 +299,5 @@
 
 ---
 
-GTSR Wiki v1.7.15 | [返回机器总览](Machines-Overview_CN)
+[返回机器总览](Machines-Overview_CN)
 

@@ -333,15 +333,10 @@ GT5U v2.9.0 的 `OutputBus_Steam.mteClasses()` 仅返回 `MTEHatchSteamBusOutput
 | 普通方法注入 | 1 | SteamHatchElementOutputBusMixin(mteBlacklist) |
 | @Inject | 13 | MTESteamMultiBaseMixin(7), MTEHatchCustomFluidBaseMixin(3), MTEHatchInputMixin(2), MTEHatchInputBusMixin(3), CommonMetaTileEntityMixin(2) |
 
-### 版本说明
-
-> ℹ️ **版本说明：**
-> - **v1.7.13：** GTNH 2.9.0 beta-2 适配，9 个 Mixin 注入目标路径与签名核查通过，无需额外适配
-> - **GT5U v2.9.0：** `MTESteamMultiBase` 从 GT++ 迁移至 GT5U 原生包并重命名为 `MTESteamMultiBlockBase`，Mixin 目标已同步更新
-> - **required: false：** Mixin 加载失败时不阻止游戏启动
+### 相关页面
 
 > ℹ️ **相关页面：** 有关 GTSR 的 Hub-Node 跨区块传输系统，参阅 [Hub-Node 系统](Hub-System_CN)；有关配方系统，参阅 [配方系统](Recipes_CN)。
 
 ---
 
-GTSR Wiki v1.7.15 | Mixin 机制 | 数据核对自源码 9 个 .java 文件 | [返回首页](Home_CN) | [English](Mixin-Mechanics_EN)
+[返回首页](Home_CN) | [English](Mixin-Mechanics_EN)

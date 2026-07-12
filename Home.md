@@ -4,7 +4,6 @@
 >
 > 欢迎来到 GT-Steam-Reborn Wiki！
 
-**版本 / Version**: v1.7.15  
 **GTNH**: 2.9.0 beta-2（GT5U 5.09.54.20）  
 **类型 / Type**: 非官方模组 / Unofficial mod  
 **MODID**: `gtsr`
@@ -35,8 +34,7 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 | 04 | Hub-Node 系统 | [Hub-System_CN](Hub-System_CN) |
 | 05 | 配方系统 | [Recipes_CN](Recipes_CN) |
 | 06 | Mixin 机制 | [Mixin-Mechanics_CN](Mixin-Mechanics_CN) |
-| 07 | 版本历史 | [Version-History_CN](Version-History_CN) |
-| 08 | 架构总览 | [Architecture_CN](Architecture_CN) |
+| 07 | 架构总览 | [Architecture_CN](Architecture_CN) |
 
 ### English Version / 英文版
 
@@ -49,8 +47,7 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 | 04 | Hub-Node System | [Hub-System_EN](Hub-System_EN) |
 | 05 | Recipes | [Recipes_EN](Recipes_EN) |
 | 06 | Mixin Mechanics | [Mixin-Mechanics_EN](Mixin-Mechanics_EN) |
-| 07 | Version History | [Version-History_EN](Version-History_EN) |
-| 08 | Architecture | [Architecture_EN](Architecture_EN) |
+| 07 | Architecture | [Architecture_EN](Architecture_EN) |
 
 ---
 
@@ -108,9 +105,9 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 
 ## 数据声明 / Data Statement
 
-本 Wiki 所有数值均与项目源码（v1.7.15, commit `c01912c`）核对。如发现不一致，以源码为准。
+本 Wiki 所有数值均与项目源码核对。如发现不一致，以源码为准。
 
-All data in this wiki is verified against the project source code (v1.7.15, commit `c01912c`). In case of discrepancies, the source code takes precedence.
+All data in this wiki is verified against the project source code. In case of discrepancies, the source code takes precedence.
 
 ---
 

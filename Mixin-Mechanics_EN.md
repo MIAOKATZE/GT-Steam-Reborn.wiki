@@ -333,15 +333,10 @@ Since `MTEHatchCustomFluidBase` has no vanilla screwdriver right-click behavior,
 | Plain method injection | 1 | SteamHatchElementOutputBusMixin(mteBlacklist) |
 | @Inject | 13 | MTESteamMultiBaseMixin(7), MTEHatchCustomFluidBaseMixin(3), MTEHatchInputMixin(2), MTEHatchInputBusMixin(3), CommonMetaTileEntityMixin(2) |
 
-### Version Notes
-
-> ℹ️ **Version Notes:**
-> - **v1.7.13:** GTNH 2.9.0 beta-2 adaptation; all 9 Mixin injection target paths and signatures verified, no additional adaptation needed
-> - **GT5U v2.9.0:** `MTESteamMultiBase` migrated from GT++ to GT5U native package and renamed to `MTESteamMultiBlockBase`; Mixin targets updated accordingly
-> - **required: false:** Mixin load failure does not prevent game startup
+### Related Pages
 
 > ℹ️ **Related Pages:** For GTSR's Hub-Node cross-chunk transfer system, see [Hub-Node System](Hub-System_EN); for the recipe system, see [Recipes](Recipes_EN).
 
 ---
 
-GTSR Wiki v1.7.15 | Mixin Mechanics | Data verified against 9 .java source files | [Back to Home](Home_EN) | [中文](Mixin-Mechanics_CN)
+[Back to Home](Home_EN) | [中文](Mixin-Mechanics_CN)

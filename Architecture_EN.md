@@ -28,7 +28,6 @@ This page provides an architecture overview of the GTSR project, for agents or d
 | Name | GTSteamReborn (GT-Steam-Reborn) |
 | Main Package | `com.miaokatze.gtsr` |
 | Main Class | `com.miaokatze.gtsr.main.GTSteamReborn` |
-| Current Version | v1.7.15 |
 | MTE ID Base | `BASE = 14620 + Config.metaIdOffset` (default offset 0) |
 | Java Version | Java 17 → 8 (jvmDowngrader), source uses modern syntax, compiles to J8 bytecode |
 | MC Version | Minecraft 1.7.10 / Forge 10.13.4.1614 |
@@ -388,4 +387,3 @@ BASE = 14620 + Config.metaIdOffset (default 0)
 - [Hub-Node System Complete Guide](Hub-System_EN)
 - [Recipes System](Recipes_EN)
 - [Mixin Mechanics Details](Mixin-Mechanics_EN)
-- [Version History](Version-History_EN)

@@ -2,7 +2,7 @@
 
 This page details the **9 RecipeMaps** of the GTSR mod and all their recipes. The GTSR recipe system consists of two classes: `GTSRRecipeMaps` (RecipeMap registration) and `GTSRRecipeLoader` (recipe loading), covering machine processing recipes, NEI display pseudo-recipes, and related catalyst and chip crafting recipes.
 
-> ℹ️ **Data Declaration:** All recipe data on this page has been verified one-by-one against the source code `GTSRRecipeMaps.java` and `GTSRRecipeLoader.java` (v1.7.15). If any data is inconsistent with in-game NEI display, please refer to the source code as authoritative and submit an issue.
+> ℹ️ **Data Declaration:** All recipe data on this page has been verified one-by-one against the source code `GTSRRecipeMaps.java` and `GTSRRecipeLoader.java`. If any data is inconsistent with in-game NEI display, please refer to the source code as authoritative and submit an issue.
 
 ## Table of Contents
 
@@ -283,15 +283,7 @@ The Gear Steam Compressor (GSC, 自驱式机械蒸汽压缩机) compresses regul
 | Registration Timing | PostInit phase (`GTSRRecipeLoader.run()`) |
 | Registration Order | Coke Oven → Siemens-Martin → Ammonia → Air Compressor → Centrifuge → Chips → Catalysts → Cache Nodes → Remote Nodes → Workbench Recipes → Assembler Recipes → Hatch Recipes → Singularity Compressor Pseudo-recipe → Geothermal Boiler Pseudo-recipe → Fluid Drill Pseudo-recipe → Gear Compressor Pseudo-recipe |
 
-### 11.2 Version Information
-
-- **Wiki Version**: v1.7.15
-- **Data Verification Baseline**: Source code commit `c01912c` (2026-07-10)
-- **GTNH Compatibility**: 2.9.0 beta-2 (GT5U 5.09.54.20)
-- **Total RecipeMaps**: 9
-- **Total Recipes**: 24 in RecipeMaps + 7 catalysts + 6 chips (Assembler)
-
-### 11.3 Null Safety Mechanism
+### 11.2 Null Safety Mechanism
 
 GTSRRecipeLoader implements comprehensive null safety to ensure recipe registration does not crash due to missing dependency items:
 
@@ -302,10 +294,10 @@ GTSRRecipeLoader implements comprehensive null safety to ensure recipe registrat
 - Tumbaga fallback: When `MaterialsAlloy.TUMBAGA` is null, falls back to `Materials.RoseGold`.
 - BC tank dual modId: Tries `"BuildCraft|Factory"` first, then `"BuildCraft:Factory"` on failure.
 
-> ℹ️ **Tip:** All recipe data on this page is verified against source code GTSRRecipeMaps.java and GTSRRecipeLoader.java (v1.7.15). If you find data inconsistent with in-game NEI display, please prioritize the in-game NEI display and submit an issue.
+> ℹ️ **Tip:** All recipe data on this page is verified against source code GTSRRecipeMaps.java and GTSRRecipeLoader.java. If you find data inconsistent with in-game NEI display, please prioritize the in-game NEI display and submit an issue.
 
 > ℹ️ **Related Pages:** For GTSR's Hub-Node cross-chunk transfer system, see [Hub-Node System](Hub-System_EN); for Mixin mechanics, see [Mixin Mechanics](Mixin-Mechanics_EN).
 
 ---
 
-GTSR Wiki v1.7.15 | [Back to Home](Home_EN) | [中文](Recipes_CN) | Data baseline: commit `c01912c`
+[Back to Home](Home_EN) | [中文](Recipes_CN)

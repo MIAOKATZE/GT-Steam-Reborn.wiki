@@ -20,7 +20,7 @@ Back to [Machines Overview](Machines-Overview_EN).
 
 ## 1. Singularity Drilling Hub (奇点钻井枢纽, SDH)
 
-![Singularity Drilling Hub](images/MTESingularityDrillingHub.png)
+<img src="images/MTESingularityDrillingHub.png" width="400" alt="Singularity Drilling Hub">
 
 | Parameter | Value |
 |---|---|
@@ -56,7 +56,7 @@ The Singularity Drilling Hub is the core hub that drives remote mining/drilling 
 
 ## 2. Steam Fluid Drill (蒸汽流体钻井, SFD)
 
-![Steam Fluid Drill](images/MTESteamFluidDrill.png)
+<img src="images/MTESteamFluidDrill.png" width="400" alt="Steam Fluid Drill">
 
 | Parameter | Value |
 |---|---|
@@ -85,7 +85,7 @@ The Steam Fluid Drill is used to extract underground fluids (water, distilled wa
 
 ## 3. Crust Steam Borer (地壳蒸汽掘进机, CSB)
 
-![Crust Steam Borer](images/MTECrustSteamBorer.png)
+<img src="images/MTECrustSteamBorer.png" width="400" alt="Crust Steam Borer">
 
 | Parameter | Value |
 |---|---|
@@ -113,7 +113,7 @@ The Crust Steam Borer is a void mining machine that randomly produces minerals f
 
 ## 4. Singularity Crust Steam Borer (奇点地壳蒸汽掘进机, SCB)
 
-![Singularity Crust Steam Borer](images/MTEVoidCrustSteamBorer.png)
+<img src="images/MTEVoidCrustSteamBorer.png" width="400" alt="Singularity Crust Steam Borer">
 
 | Parameter | Value |
 |---|---|
@@ -142,7 +142,7 @@ The Singularity Crust Steam Borer is an upgraded version of the Crust Steam Bore
 
 ## 5. Vein Steam Pyrolyzer (地脉蒸汽热解机, VSP)
 
-![Vein Steam Pyrolyzer](images/MTEVeinSteamPyrolyzer.png)
+<img src="images/MTEVeinSteamPyrolyzer.png" width="400" alt="Vein Steam Pyrolyzer">
 
 | Parameter | Value |
 |---|---|
@@ -173,7 +173,7 @@ The Vein Steam Pyrolyzer uses steam as energy to reverse-inject into the ground,
 
 ## 6. Large Steam Furnace (大型蒸汽熔炉, LSF)
 
-![Large Steam Furnace](images/MTELargeSteamFurnace.png)
+<img src="images/MTELargeSteamFurnace.png" width="400" alt="Large Steam Furnace">
 
 | Parameter | Value |
 |---|---|
@@ -201,7 +201,7 @@ The Large Steam Furnace is a multiblock enhanced version of the vanilla furnace,
 
 ## 7. Air Compressor (空气压缩机, AC)
 
-![Air Compressor](images/MTEAirCompressor.png)
+<img src="images/MTEAirCompressor.png" width="400" alt="Air Compressor">
 
 | Parameter | Value |
 |---|---|
@@ -231,7 +231,7 @@ The Air Compressor consumes steam to compress and produce air fluid. It automati
 
 ## 8. Atmospheric Centrifuge (空气离心机, ATC)
 
-![Atmospheric Centrifuge](images/MTEAtmosphericCentrifuge.png)
+<img src="images/MTEAtmosphericCentrifuge.png" width="400" alt="Atmospheric Centrifuge">
 
 | Parameter | Value |
 |---|---|
@@ -263,7 +263,7 @@ The Atmospheric Centrifuge separates air into various gas components and is the 
 
 ## 9. Steam Singularity Compressor (蒸汽奇点压缩机, SSC)
 
-![Steam Singularity Compressor](images/MTESteamSingularityCompressor.png)
+<img src="images/MTESteamSingularityCompressor.png" width="400" alt="Steam Singularity Compressor">
 
 | Parameter | Value |
 |---|---|
@@ -299,5 +299,5 @@ The Steam Singularity Compressor continuously runs to accumulate heat; when heat
 
 ---
 
-GTSR Wiki v1.7.15 | [Back to Machines Overview](Machines-Overview_EN)
+[Back to Machines Overview](Machines-Overview_EN)
 
