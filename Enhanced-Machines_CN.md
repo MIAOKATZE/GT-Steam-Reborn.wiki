@@ -99,7 +99,7 @@
 | 基础配方时间 | 90 秒（duration=1800 tick），最低 10 秒 |
 | 热量增速 | 1 秒/每%（即每 % 热量减少 1 秒配方时间） |
 | 升温速率 | 0.01%/秒（HEAT_UP_PER_SECOND=0.0001） |
-| 降温速率 | 0.001%/tick（注意：sum 写 0.006 但代码是 0.001） |
+| 降温速率 | 0.001%/tick |
 | RecipeMap | GTSRRecipeMaps.largeCokeOvenRecipes |
 | 仓室 | InputBus≥1, OutputBus≥1, OutputHatch≥1 |
 | 配方 | 煤炭×1 → 焦炭×1 + 杂酚油 500mB |

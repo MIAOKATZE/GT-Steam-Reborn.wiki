@@ -99,7 +99,7 @@ The Water Hub Array is the storage and distribution center for water/distilled w
 | Base Recipe Time | 90 seconds (duration=1800 tick), minimum 10 seconds |
 | Heat Speedup | 1 second per % (i.e., each % of heat reduces 1 second of recipe time) |
 | Heat-up Rate | 0.01%/second (HEAT_UP_PER_SECOND=0.0001) |
-| Cool-down Rate | 0.001%/tick (note: sum says 0.006 but code is 0.001) |
+| Cool-down Rate | 0.001%/tick|
 | RecipeMap | GTSRRecipeMaps.largeCokeOvenRecipes |
 | Hatch | InputBus≥1, OutputBus≥1, OutputHatch≥1 |
 | Recipe | Coal×1 → Coke×1 + Creosote Oil 500mB |
