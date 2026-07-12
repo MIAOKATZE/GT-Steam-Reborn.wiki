@@ -15,13 +15,13 @@ The table below lists the core parameters of all 19 multiblock machines. Click t
 
 | # | Class Name | Chinese Name | English Name | Size | Base Class | Tier | Steam Type | RecipeMap | Parallel Count |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | [MTESteamHubArray](Enhanced-Machines_EN#1-steam-hub-array) | 蒸汽枢纽阵列 | Steam Hub Array | 9×9×3~5 | Enhanced | Bronze/Steel/TungstenSteel | Normal+Dense+Supercritical | None (Hub type) | N/A |
-| 2 | [MTEWaterHubArray](Enhanced-Machines_EN#2-water-hub-array) | 蓄水枢纽阵列 | Water Hub Array | 7×7×2~4 | Enhanced | Bronze/Steel | N/A (Water) | None | N/A |
+| 1 | [MTESteamHubArray](Enhanced-Machines_EN#1-steam-hub-array) | 蒸汽枢纽阵列 | Steam Hub Array | 9×9×3-5 | Enhanced | Bronze/Steel/TungstenSteel | Normal+Dense+Supercritical | None (Hub type) | N/A |
+| 2 | [MTEWaterHubArray](Enhanced-Machines_EN#2-water-hub-array) | 蓄水枢纽阵列 | Water Hub Array | 7×7×2-4 | Enhanced | Bronze/Steel | N/A (Water) | None | N/A |
 | 3 | [MTESingularityDrillingHub](Steam-Base-Machines_EN#1-singularity-drilling-hub) | 奇点钻井枢纽 | Singularity Drilling Hub | 12×12×12 | SteamMultiBase | Steel | Superheated Steam only | None | N/A |
 | 4 | [MTELargeCokeOven](Enhanced-Machines_EN#3-large-coke-oven) | 大型焦炉 | Large Coke Oven | 3×7×7 | Enhanced | Bronze/Steel | No power required | largeCokeOvenRecipes | 12/32 |
 | 5 | [MTESiemensMartinFurnace](Enhanced-Machines_EN#4-siemens-martin-furnace) | 平炉 | Siemens-Martin Furnace | 12×19×14 | Enhanced | Steel | Superheated Steam | siemensMartinRecipes | 64 |
 | 6 | [MTELargeGeothermalSteamBoiler](Enhanced-Machines_EN#5-large-geothermal-steam-boiler) | 大型地热蒸汽锅炉 | Large Geothermal Steam Boiler | 7×8×7 | Enhanced | Bronze/Steel | Produces steam | geothermalSteamBoilerRecipes | N/A |
-| 7 | [MTEMegaSteamTurbineArray](Enhanced-Machines_EN#6-mega-steam-turbine-array) | 巨型蒸汽轮机机组 | Mega Steam Turbine Array | 13×9~25×13 | Enhanced | 12-tier | 7 types | None | N/A |
+| 7 | [MTEMegaSteamTurbineArray](Enhanced-Machines_EN#6-mega-steam-turbine-array) | 巨型蒸汽轮机机组 | Mega Steam Turbine Array | 13×9-25×13 | Enhanced | 12-tier | 7 types | None | N/A |
 | 8 | [MTELargeSolarOverpressureArray](Enhanced-Machines_EN#7-large-solar-overpressure-array) | 大型太阳能超压阵列 | Large Solar Overpressure Array | 13×4×13 | Enhanced | Bronze/Steel/Nickel | Produces steam | None | N/A |
 | 9 | [MTEKineticProcessingArray](Enhanced-Machines_EN#8-kinetic-processing-array) | 动力加工阵列 | Kinetic Processing Array | 7×5×7 | Enhanced | 12-tier | Superheated Steam | Dynamic | Formula |
 | 10 | [MTEGearSteamCompressor](Enhanced-Machines_EN#9-gear-steam-compressor) | 自驱式机械蒸汽压缩机 | Gear Steam Compressor | 9×5×7 | Enhanced | Bronze/Steel | Consumes Normal/Produces Superheated | gearSteamCompressorRecipes | N/A |

@@ -27,13 +27,13 @@ Back to [Machines Overview](Machines-Overview_EN).
 |---|---|
 | MetaTileEntityID | STEAM_HUB_ARRAY (6) |
 | Class Name | MTESteamHubArray |
-| Structure Size | 9×9×3~5 (CAP+BASE+1~3 STACK, variable height) |
+| Structure Size | 9×9×3-5 (CAP+BASE+1-3 STACK, variable height) |
 | Tier | 3-tier: Bronze(1) / Steel(2) / TungstenSteel(3) |
 | Steam Type | Normal+Dense+Supercritical (Tier 3 + reinforced chip unlocks any steam fluid) |
 | Auto Output Rate | 2,000,000 L/s |
 | Node Transmission Rate | 1,000,000 L/20tick |
 | Storage Unit Capacity | Normal 16M L / Reinforced 64M L / Overpressure 512M L |
-| Storage Unit Limit | 25 × mStackCount (1~3 layers = 25~75 units) |
+| Storage Unit Limit | 25 × mStackCount (1-3 layers = 25-75 units) |
 | RecipeMap | None (Hub type) |
 | Parallel Count | N/A |
 | Controller Slot | HubSingularityChip (enables node binding) / ReinforcedHubSingularityChip (Tier 3: capacity×10 + accepts any steam + allows overpressure node binding) |
@@ -42,7 +42,7 @@ Back to [Machines Overview](Machines-Overview_EN).
 
 ### Working Mechanism
 
-The Steam Hub Array is the core hub for steam storage and distribution, supporting variable-height structures (1~3 STACK layers), with capacity scaling linearly with layer count.
+The Steam Hub Array is the core hub for steam storage and distribution, supporting variable-height structures (1-3 STACK layers), with capacity scaling linearly with layer count.
 
 **Storage Units**: Must strictly correspond to Tier. Bronze can only use Normal units (16M L), Steel can only use Reinforced units (64M L), TungstenSteel must use Overpressure units (512M L, at least 1).
 
@@ -62,12 +62,12 @@ The Steam Hub Array is the core hub for steam storage and distribution, supporti
 |---|---|
 | MetaTileEntityID | WATER_HUB_ARRAY (7) |
 | Class Name | MTEWaterHubArray |
-| Structure Size | 7×7×2~4 (BASE+1~3 STACK) |
+| Structure Size | 7×7×2-4 (BASE+1-3 STACK) |
 | Tier | 2-tier: Bronze(1) / Steel(2) |
 | Auto Output Rate | 128,000 L/s |
 | Node Transmission Rate | 1,000,000 L/20tick (note: base transmission, but water node's own rate is 8,000 L/s) |
 | Storage Unit Capacity | Normal 64,000 L / Reinforced 256,000 L |
-| Storage Unit Limit | 9 × mStackCount (1~3 layers = 9~27 units) |
+| Storage Unit Limit | 9 × mStackCount (1-3 layers = 9-27 units) |
 | Accepted Fluids | water / ic2distilledwater |
 | RecipeMap | None |
 | Cross-Dimension | Same-dimension transmission only |
@@ -77,7 +77,7 @@ The Steam Hub Array is the core hub for steam storage and distribution, supporti
 
 The Water Hub Array is the storage and distribution center for water/distilled water, with a structure similar to the Steam Hub Array but smaller in scale. It accepts both `water` and `ic2distilledwater` fluids.
 
-**Storage Units**: Normal unit 64,000 L, Reinforced unit 256,000 L. Up to 9 units per layer; 1~3 layers can accommodate 9~27 units.
+**Storage Units**: Normal unit 64,000 L, Reinforced unit 256,000 L. Up to 9 units per layer; 1-3 layers can accommodate 9-27 units.
 
 **Transmission Limit**: Only supports same-dimension transmission, not cross-dimension. The transmission rate between hub and nodes is 1,000,000 L/20tick, but the water node's own transmission rate is 8,000 L/s.
 
@@ -143,7 +143,7 @@ The Large Coke Oven is a self-running coke oven that requires no power supply, a
 
 ### Working Mechanism
 
-The Siemens-Martin Furnace is the core machine for steelmaking and must be supplied with superheated steam (`ic2superheatedsteam`). It features a dual heat system: furnace temperature (0~200%) and superheat degree (100%+).
+The Siemens-Martin Furnace is the core machine for steelmaking and must be supplied with superheated steam (`ic2superheatedsteam`). It features a dual heat system: furnace temperature (0-200%) and superheat degree (100%+).
 
 **Heat System**: Furnace temperature +0.025%/tick (when running), -0.1%/tick when shut down. Superheat degree +0.01%/s (when running), -1%/s when shut down, falling back to 100%.
 
@@ -204,7 +204,7 @@ The Large Geothermal Steam Boiler consumes lava to produce steam and is the main
 |---|---|
 | MetaTileEntityID | MEGA_STEAM_TURBINE_ARRAY (17) |
 | Class Name | MTEMegaSteamTurbineArray |
-| Structure Size | 13×9~25×13 (BASE+0~4 STACK+CAP) |
+| Structure Size | 13×9-25×13 (BASE+0-4 STACK+CAP) |
 | Tier | 12 levels (Steel→UMV) |
 | SteamType | 7 types: NONE/STEAM/DENSE_STEAM/SH_STEAM/DENSE_SH_STEAM/SC_STEAM/DENSE_SC_STEAM |
 | Steam Efficiency Factor | STEAM=0.5, SH=1.0, SC=1.0; Dense variants euPerL=500/1000/1000 |
@@ -217,7 +217,7 @@ The Large Geothermal Steam Boiler consumes lava to produce steam and is the main
 
 ### Working Mechanism
 
-The Mega Steam Turbine Array is GTSR's main power generation machine, supporting 12 Tier levels and 7 steam types. Variable-height structure (0~4 STACK); more groups mean more power generation.
+The Mega Steam Turbine Array is GTSR's main power generation machine, supporting 12 Tier levels and 7 steam types. Variable-height structure (0-4 STACK); more groups mean more power generation.
 
 **Power Generation Formula**: EU/t = V[tier] × 8 × groupCount × efficiency × steamEffFactor. Higher Tier, more groups, and higher steam grade all mean more power generation.
 

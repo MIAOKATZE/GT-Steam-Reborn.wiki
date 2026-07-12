@@ -32,8 +32,8 @@ The table below lists the core parameters of the three hub multiblock machines i
 
 | Hub | Chinese Name | English Name | Size | Tier | Accepted Nodes | Fluid Type | Steam Consumption |
 |---|---|---|---|---|---|---|---|
-| `MTESteamHubArray` | 蒸汽枢纽阵列 | Steam Hub Array (SHA) | 9×9×3~5 | Bronze/Steel/TungstenSteel | Steam/Reinforced/Overpressure Steam Cache Node | steam (+dense/supercritical, requires reinforced chip) | None |
-| `MTEWaterHubArray` | 蓄水枢纽阵列 | Water Hub Array (WHA) | 7×7×2~4 | Bronze/Steel | Water Cache Node | water, ic2distilledwater | None |
+| `MTESteamHubArray` | 蒸汽枢纽阵列 | Steam Hub Array (SHA) | 9×9×3-5 | Bronze/Steel/TungstenSteel | Steam/Reinforced/Overpressure Steam Cache Node | steam (+dense/supercritical, requires reinforced chip) | None |
+| `MTEWaterHubArray` | 蓄水枢纽阵列 | Water Hub Array (WHA) | 7×7×2-4 | Bronze/Steel | Water Cache Node | water, ic2distilledwater | None |
 | `MTESingularityDrillingHub` | 奇点钻井枢纽 | Singularity Drilling Hub (SDH) | 12×12×12 | Steel (only) | Singularity Miner/Drilling Node | None (driver type) | 8000 + node tier consumption L/s superheated steam |
 
 ---
@@ -127,7 +127,7 @@ Total capacity = normal units×16,000,000 + reinforced units×64,000,000 + overp
 Reinforced chip bonus (tier 3 only): total capacity × 10
 ```
 
-Storage unit limit scales with structure layers: `25 × mStackCount` (1~3 layers = 25~75 units)
+Storage unit limit scales with structure layers: `25 × mStackCount` (1-3 layers = 25-75 units)
 
 **Tier and storage unit strict correspondence**:
 
@@ -141,7 +141,7 @@ Storage unit limit scales with structure layers: `25 × mStackCount` (1~3 layers
 Total capacity = normal units×64,000 + reinforced units×256,000
 ```
 
-Storage unit limit: `9 × mStackCount` (1~3 layers = 9~27 units)
+Storage unit limit: `9 × mStackCount` (1-3 layers = 9-27 units)
 
 - Bronze: Can only use normal hub storage units
 - Steel: Can only use reinforced hub storage units

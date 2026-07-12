@@ -66,7 +66,7 @@
 | Tier | Bronze(1) / Steel(2) |
 | 蒸汽消耗 | 水/蒸馏水模式 1,000 L/s；盐水/岩浆模式 4,000 L/s |
 | 超热加速 | 支持，4 倍速 |
-| 产出模式 | 水 (200~2000/200~8000 L) / 蒸馏水 (×0.1) / 盐水 (×0.1) / 岩浆 (×0.005，仅 Steel) |
+| 产出模式 | 水 (200-2000/200-8000 L) / 蒸馏水 (×0.1) / 盐水 (×0.1) / 岩浆 (×0.005，仅 Steel) |
 | 效率增长 | Bronze +33/tick / Steel +3/tick |
 | RecipeMap | GTSRRecipeMaps.steamFluidDrillRecipes（NEI 显示用，不查配方） |
 | 特殊 | 螺丝刀右击切换模式（仅 Steel）；Bronze 锁定水模式；切换重置效率 |

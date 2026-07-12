@@ -77,7 +77,7 @@ This page records the complete evolution history of the GTSR mod from inception 
 
 - **Added:** MTESteamHubArray multiblock machine
 - MTESteamHubInputHatch / MTESteamHubOutputHatch / Storage units
-- Stackable structure (1~13 layers), theoretical max capacity 19.2B L
+- Stackable structure (1-13 layers), theoretical max capacity 19.2B L
 
 ### v0.0.5 — Multiblock Structure Fix
 
@@ -96,7 +96,7 @@ This page records the complete evolution history of the GTSR mod from inception 
 ### v0.0.7 — Steam Fluid Drill
 
 - **Added:** MTESteamFluidDrill, 3×3×3 structure
-- Dual tier: Bronze (200~2000L/s water) / Steel (10~1000L/s distilled water)
+- Dual tier: Bronze (200-2000L/s water) / Steel (10-1000L/s distilled water)
 - Efficiency increment mechanism
 
 ---

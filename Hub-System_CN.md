@@ -32,8 +32,8 @@ Hub-Node 绑定系统允许玩家将"缓存节点"或"远程工作节点"绑定�
 
 | 枢纽 | 中文名 | 英文名 | 尺寸 | 等级 | 接受节点 | 流体类型 | 蒸汽消耗 |
 |---|---|---|---|---|---|---|---|
-| `MTESteamHubArray` | 蒸汽枢纽阵列 (SHA) | Steam Hub Array | 9×9×3~5 | Bronze/Steel/TungstenSteel | 蒸汽/强化蒸汽/超压蒸汽缓存节点 | steam（+致密/超临界，需强化芯片） | 无 |
-| `MTEWaterHubArray` | 蓄水枢纽阵列 (WHA) | Water Hub Array | 7×7×2~4 | Bronze/Steel | 水缓存节点 | water, ic2distilledwater | 无 |
+| `MTESteamHubArray` | 蒸汽枢纽阵列 (SHA) | Steam Hub Array | 9×9×3-5 | Bronze/Steel/TungstenSteel | 蒸汽/强化蒸汽/超压蒸汽缓存节点 | steam（+致密/超临界，需强化芯片） | 无 |
+| `MTEWaterHubArray` | 蓄水枢纽阵列 (WHA) | Water Hub Array | 7×7×2-4 | Bronze/Steel | 水缓存节点 | water, ic2distilledwater | 无 |
 | `MTESingularityDrillingHub` | 奇点钻井枢纽 (SDH) | Singularity Drilling Hub | 12×12×12 | Steel（仅） | 奇点采矿/钻井节点 | 无（驱动型） | 8000 + 节点等级消耗 L/s 超热蒸汽 |
 
 ---
@@ -127,7 +127,7 @@ Hub-Node 绑定系统允许玩家将"缓存节点"或"远程工作节点"绑定�
 强化芯片加成（仅等级3）：总容量 × 10
 ```
 
-存储单元上限随结构层数变化：`25 × mStackCount`（1~3 层 = 25~75 个）
+存储单元上限随结构层数变化：`25 × mStackCount`（1-3 层 = 25-75 个）
 
 **等级与存储单元强制对应**：
 
@@ -141,7 +141,7 @@ Hub-Node 绑定系统允许玩家将"缓存节点"或"远程工作节点"绑定�
 总容量 = 普通单元数×64,000 + 强化单元数×256,000
 ```
 
-存储单元上限：`9 × mStackCount`（1~3 层 = 9~27 个）
+存储单元上限：`9 × mStackCount`（1-3 层 = 9-27 个）
 
 - Bronze：只能用普通枢纽存储单元
 - Steel：只能用强化枢纽存储单元

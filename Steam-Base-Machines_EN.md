@@ -66,7 +66,7 @@ The Singularity Drilling Hub is the core hub that drives remote mining/drilling 
 | Tier | Bronze(1) / Steel(2) |
 | Steam Consumption | Water/Distilled Water mode 1,000 L/s; Brine/Lava mode 4,000 L/s |
 | Superheated Acceleration | Supported, 4x speed |
-| Output Mode | Water (200~2000/200~8000 L) / Distilled Water (×0.1) / Brine (×0.1) / Lava (×0.005, Steel only) |
+| Output Mode | Water (200-2000/200-8000 L) / Distilled Water (×0.1) / Brine (×0.1) / Lava (×0.005, Steel only) |
 | Efficiency Growth | Bronze +33/tick / Steel +3/tick |
 | RecipeMap | GTSRRecipeMaps.steamFluidDrillRecipes (for NEI display, does not query recipes) |
 | Special | Screwdriver right-click switches mode (Steel only); Bronze locked to Water mode; switching resets efficiency |

@@ -92,9 +92,9 @@ The Siemens-Martin Furnace (SMF, 平炉) smelts iron with a carbon source to pro
 
 ### Recipe Group Descriptions
 
-- **Coal/Coal Dust group** (recipes 1~4): 1600 sec, slowest but materials are readily available, ash 100% output (Dark Ash).
-- **Coke group** (recipes 5~6): 1200 sec, medium speed, ash 70% chance output.
-- **Carbon Dust group** (recipes 7~8): 800 sec, fastest, ash only 30% chance output.
+- **Coal/Coal Dust group** (recipes 1-4): 1600 sec, slowest but materials are readily available, ash 100% output (Dark Ash).
+- **Coke group** (recipes 5-6): 1200 sec, medium speed, ash 70% chance output.
+- **Carbon Dust group** (recipes 7-8): 800 sec, fastest, ash only 30% chance output.
 
 ---
 

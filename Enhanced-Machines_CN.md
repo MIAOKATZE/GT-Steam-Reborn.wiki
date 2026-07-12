@@ -27,13 +27,13 @@
 |---|---|
 | MetaTileEntityID | STEAM_HUB_ARRAY (6) |
 | 类名 | MTESteamHubArray |
-| 结构尺寸 | 9×9×3~5（CAP+BASE+1~3 个 STACK，可变高度） |
+| 结构尺寸 | 9×9×3-5（CAP+BASE+1-3 个 STACK，可变高度） |
 | Tier | 3-tier：Bronze(1) / Steel(2) / TungstenSteel(3) |
 | 蒸汽类型 | 普通+致密+超临界（等级 3+强化芯片解锁任意蒸汽流体） |
 | 自动输出速率 | 2,000,000 L/s |
 | 节点传输速率 | 1,000,000 L/20tick |
 | 存储单元容量 | 普通 16M L / 强化 64M L / 超压 512M L |
-| 存储单元上限 | 25 × mStackCount（1~3 层 = 25~75 个） |
+| 存储单元上限 | 25 × mStackCount（1-3 层 = 25-75 个） |
 | RecipeMap | 无（枢纽型） |
 | 并行数 | N/A |
 | 控制器槽 | HubSingularityChip（启用节点绑定）/ ReinforcedHubSingularityChip（等级 3：容量×10+接受任意蒸汽+允许超压节点绑定） |
@@ -42,7 +42,7 @@
 
 ### 工作机制
 
-蒸汽枢纽阵列是蒸汽存储与分发的核心枢纽，支持可变高度结构（1~3 层 STACK），容量随层数线性增长。
+蒸汽枢纽阵列是蒸汽存储与分发的核心枢纽，支持可变高度结构（1-3 层 STACK），容量随层数线性增长。
 
 **存储单元**：必须与 Tier 严格对应。Bronze 只能用普通单元（16M L），Steel 只能用强化单元（64M L），TungstenSteel 必须用超压单元（512M L，至少 1 个）。
 
@@ -62,12 +62,12 @@
 |---|---|
 | MetaTileEntityID | WATER_HUB_ARRAY (7) |
 | 类名 | MTEWaterHubArray |
-| 结构尺寸 | 7×7×2~4（BASE+1~3 个 STACK） |
+| 结构尺寸 | 7×7×2-4（BASE+1-3 个 STACK） |
 | Tier | 2-tier：Bronze(1) / Steel(2) |
 | 自动输出速率 | 128,000 L/s |
 | 节点传输速率 | 1,000,000 L/20tick（注：基础传输，但水节点自身速率 8,000 L/s） |
 | 存储单元容量 | 普通 64,000 L / 强化 256,000 L |
-| 存储单元上限 | 9 × mStackCount（1~3 层 = 9~27 个） |
+| 存储单元上限 | 9 × mStackCount（1-3 层 = 9-27 个） |
 | 接受流体 | water / ic2distilledwater |
 | RecipeMap | 无 |
 | 跨维度 | 仅同维度传输 |
@@ -77,7 +77,7 @@
 
 蓄水枢纽阵列是水/蒸馏水的存储与分发中枢，结构类似蒸汽枢纽阵列但规模较小。接受 `water` 和 `ic2distilledwater` 两种流体。
 
-**存储单元**：普通单元 64,000 L，强化单元 256,000 L。每层最多 9 个单元，1~3 层可容纳 9~27 个。
+**存储单元**：普通单元 64,000 L，强化单元 256,000 L。每层最多 9 个单元，1-3 层可容纳 9-27 个。
 
 **传输限制**：仅支持同维度传输，不可跨维度。枢纽与节点间传输速率为 1,000,000 L/20tick，但水节点自身的传输速率为 8,000 L/s。
 
@@ -143,7 +143,7 @@
 
 ### 工作机制
 
-平炉是炼钢的核心机器，必须供给过热蒸汽（`ic2superheatedsteam`）。具备双热量系统：炉温（0~200%）与过热度（100%+）。
+平炉是炼钢的核心机器，必须供给过热蒸汽（`ic2superheatedsteam`）。具备双热量系统：炉温（0-200%）与过热度（100%+）。
 
 **热量系统**：炉温每 tick +0.025%（运行时），停机时每 tick -0.1%。过热度每秒 +0.01%（运行时），停机时每秒 -1% 回落至 100%。
 
@@ -204,7 +204,7 @@
 |---|---|
 | MetaTileEntityID | MEGA_STEAM_TURBINE_ARRAY (17) |
 | 类名 | MTEMegaSteamTurbineArray |
-| 结构尺寸 | 13×9~25×13（BASE+0~4 STACK+CAP） |
+| 结构尺寸 | 13×9-25×13（BASE+0-4 STACK+CAP） |
 | Tier | 12 级（Steel→UMV） |
 | SteamType | 7 种：NONE/STEAM/DENSE_STEAM/SH_STEAM/DENSE_SH_STEAM/SC_STEAM/DENSE_SC_STEAM |
 | 蒸汽效率系数 | STEAM=0.5, SH=1.0, SC=1.0；Dense 变体 euPerL=500/1000/1000 |
@@ -217,7 +217,7 @@
 
 ### 工作机制
 
-巨型蒸汽轮机机组是 GTSR 的主力发电机器，支持 12 级 Tier 和 7 种蒸汽类型。结构可变高度（0~4 个 STACK），组数越多发电越多。
+巨型蒸汽轮机机组是 GTSR 的主力发电机器，支持 12 级 Tier 和 7 种蒸汽类型。结构可变高度（0-4 个 STACK），组数越多发电越多。
 
 **发电公式**：EU/t = V[tier] × 8 × groupCount × efficiency × steamEffFactor。Tier 越高、组数越多、蒸汽等级越高，发电量越大。
 
