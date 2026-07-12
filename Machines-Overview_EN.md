@@ -1,0 +1,129 @@
+# Multiblock Machines Overview
+
+The GTSR mod includes a total of **19 multiblock machines**, belonging to **2 major base class systems**. This page provides an overview table, classification descriptions, a glossary, and general specifications. For detailed parameters of each machine, please refer to the corresponding detail page.
+
+## 1. Overview
+
+The 19 multiblock machines are divided into two major systems by base class:
+
+- **MTESteamMultiBlockBase System (9 machines)**: Steam consumption machines that use steam as their primary energy source, supporting 4x speed acceleration with superheated steam. See [Steam Base Machines](Steam-Base-Machines_EN).
+- **MTEEnhancedMultiBlockBase System (10 machines)**: Enhanced machines, most of which do not directly consume steam (unless specifically noted), featuring more complex operating mechanisms. See [Enhanced Machines](Enhanced-Machines_EN).
+
+## 2. Overview Table
+
+The table below lists the core parameters of all 19 multiblock machines. Click the class name to jump to the corresponding detail page.
+
+| # | Class Name | Chinese Name | English Name | Size | Base Class | Tier | Steam Type | RecipeMap | Parallel Count |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | [MTESteamHubArray](Enhanced-Machines_EN#1-steam-hub-array) | 蒸汽枢纽阵列 | Steam Hub Array | 9×9×3~5 | Enhanced | Bronze/Steel/TungstenSteel | Normal+Dense+Supercritical | None (Hub type) | N/A |
+| 2 | [MTEWaterHubArray](Enhanced-Machines_EN#2-water-hub-array) | 蓄水枢纽阵列 | Water Hub Array | 7×7×2~4 | Enhanced | Bronze/Steel | N/A (Water) | None | N/A |
+| 3 | [MTESingularityDrillingHub](Steam-Base-Machines_EN#1-singularity-drilling-hub) | 奇点钻井枢纽 | Singularity Drilling Hub | 12×12×12 | SteamMultiBase | Steel | Superheated Steam only | None | N/A |
+| 4 | [MTELargeCokeOven](Enhanced-Machines_EN#3-large-coke-oven) | 大型焦炉 | Large Coke Oven | 3×7×7 | Enhanced | Bronze/Steel | No power required | largeCokeOvenRecipes | 12/32 |
+| 5 | [MTESiemensMartinFurnace](Enhanced-Machines_EN#4-siemens-martin-furnace) | 平炉 | Siemens-Martin Furnace | 12×19×14 | Enhanced | Steel | Superheated Steam | siemensMartinRecipes | 64 |
+| 6 | [MTELargeGeothermalSteamBoiler](Enhanced-Machines_EN#5-large-geothermal-steam-boiler) | 大型地热蒸汽锅炉 | Large Geothermal Steam Boiler | 7×8×7 | Enhanced | Bronze/Steel | Produces steam | geothermalSteamBoilerRecipes | N/A |
+| 7 | [MTEMegaSteamTurbineArray](Enhanced-Machines_EN#6-mega-steam-turbine-array) | 巨型蒸汽轮机机组 | Mega Steam Turbine Array | 13×9~25×13 | Enhanced | 12-tier | 7 types | None | N/A |
+| 8 | [MTELargeSolarOverpressureArray](Enhanced-Machines_EN#7-large-solar-overpressure-array) | 大型太阳能超压阵列 | Large Solar Overpressure Array | 13×4×13 | Enhanced | Bronze/Steel/Nickel | Produces steam | None | N/A |
+| 9 | [MTEKineticProcessingArray](Enhanced-Machines_EN#8-kinetic-processing-array) | 动力加工阵列 | Kinetic Processing Array | 7×5×7 | Enhanced | 12-tier | Superheated Steam | Dynamic | Formula |
+| 10 | [MTEGearSteamCompressor](Enhanced-Machines_EN#9-gear-steam-compressor) | 自驱式机械蒸汽压缩机 | Gear Steam Compressor | 9×5×7 | Enhanced | Bronze/Steel | Consumes Normal/Produces Superheated | gearSteamCompressorRecipes | N/A |
+| 11 | [MTEAmmoniaPlant](Enhanced-Machines_EN#10-ammonia-plant) | 制氨工厂 | Ammonia Plant | 13×14×10 | Enhanced | Steel | Normal Steam | ammoniaPlantRecipes | 7-level catalyst |
+| 12 | [MTESteamFluidDrill](Steam-Base-Machines_EN#2-steam-fluid-drill) | 蒸汽流体钻井 | Steam Fluid Drill | 5×6×5 | SteamMultiBase | Bronze/Steel | Normal Steam | steamFluidDrillRecipes | N/A |
+| 13 | [MTECrustSteamBorer](Steam-Base-Machines_EN#3-crust-steam-borer) | 地壳蒸汽掘进机 | Crust Steam Borer | 9×11×9 | SteamMultiBase | Bronze/Steel | Normal Steam | None | N/A |
+| 14 | [MTEVoidCrustSteamBorer](Steam-Base-Machines_EN#4-singularity-crust-steam-borer) | 奇点地壳蒸汽掘进机 | Singularity Crust Steam Borer | 9×12×9 | SteamMultiBase | Steel | Normal Steam | None | N/A |
+| 15 | [MTEVeinSteamPyrolyzer](Steam-Base-Machines_EN#5-vein-steam-pyrolyzer) | 地脉蒸汽热解机 | Vein Steam Pyrolyzer | 5×7×5 | SteamMultiBase | Bronze/Steel | Normal Steam | None | N/A |
+| 16 | [MTELargeSteamFurnace](Steam-Base-Machines_EN#6-large-steam-furnace) | 大型蒸汽熔炉 | Large Steam Furnace | 3×5×5 | SteamMultiBase | Bronze/Steel | Normal Steam | furnaceRecipes | 24/48 |
+| 17 | [MTEAirCompressor](Steam-Base-Machines_EN#7-air-compressor) | 空气压缩机 | Air Compressor | 5×4×3 | SteamMultiBase | Bronze/Steel | Normal Steam | airCompressorRecipes | 1/4 |
+| 18 | [MTEAtmosphericCentrifuge](Steam-Base-Machines_EN#8-atmospheric-centrifuge) | 空气离心机 | Atmospheric Centrifuge | 7×4×7 | SteamMultiBase | Bronze/Steel | Normal Steam | atmosphericCentrifugeRecipes | 4/16 |
+| 19 | [MTESteamSingularityCompressor](Steam-Base-Machines_EN#9-steam-singularity-compressor) | 蒸汽奇点压缩机 | Steam Singularity Compressor | 11×11×11 | SteamMultiBase | Steel | Normal Steam | steamSingularityCompressorRecipes | N/A |
+
+## 3. Classification Description
+
+### MTESteamMultiBlockBase System (9 machines)
+
+Steam consumption multiblock machines that use steam as their primary energy source. Core features:
+
+- **Steam Consumption**: Steam is supplied through steam input hatches, with different machines having different steam consumption rates.
+- **4x Superheated Steam Speed**: When `isHighPressure` is true and superheated steam (`ic2superheatedsteam`) is supplied, work speed increases to 4x.
+- **Tier Grading**: Most support Bronze(1) / Steel(2) tiers, with a few being Steel only.
+
+Included machines: [Singularity Drilling Hub](Steam-Base-Machines_EN#1-singularity-drilling-hub), [Steam Fluid Drill](Steam-Base-Machines_EN#2-steam-fluid-drill), [Crust Steam Borer](Steam-Base-Machines_EN#3-crust-steam-borer), [Singularity Crust Steam Borer](Steam-Base-Machines_EN#4-singularity-crust-steam-borer), [Vein Steam Pyrolyzer](Steam-Base-Machines_EN#5-vein-steam-pyrolyzer), [Large Steam Furnace](Steam-Base-Machines_EN#6-large-steam-furnace), [Air Compressor](Steam-Base-Machines_EN#7-air-compressor), [Atmospheric Centrifuge](Steam-Base-Machines_EN#8-atmospheric-centrifuge), [Steam Singularity Compressor](Steam-Base-Machines_EN#9-steam-singularity-compressor).
+
+### MTEEnhancedMultiBlockBase System (10 machines)
+
+Enhanced multiblock machines, most of which do not directly consume steam (unless specifically noted), featuring more complex operating mechanisms. Core features:
+
+- **No Steam Power Required**: Most machines run autonomously or use other energy mechanisms (such as geothermal, solar).
+- **Complex Mechanisms**: Includes advanced features such as heat systems, catalyst grading, hub-node transmission, dynamic RecipeMap, etc.
+- **Special Power Supply**: Siemens-Martin Furnace requires superheated steam, Ammonia Plant requires steam + refinery gas, Kinetic Processing Array requires superheated steam, Gear Steam Compressor consumes normal steam to produce superheated steam.
+
+Included machines: [Steam Hub Array](Enhanced-Machines_EN#1-steam-hub-array), [Water Hub Array](Enhanced-Machines_EN#2-water-hub-array), [Large Coke Oven](Enhanced-Machines_EN#3-large-coke-oven), [Siemens-Martin Furnace](Enhanced-Machines_EN#4-siemens-martin-furnace), [Large Geothermal Steam Boiler](Enhanced-Machines_EN#5-large-geothermal-steam-boiler), [Mega Steam Turbine Array](Enhanced-Machines_EN#6-mega-steam-turbine-array), [Large Solar Overpressure Array](Enhanced-Machines_EN#7-large-solar-overpressure-array), [Kinetic Processing Array](Enhanced-Machines_EN#8-kinetic-processing-array), [Gear Steam Compressor](Enhanced-Machines_EN#9-gear-steam-compressor), [Ammonia Plant](Enhanced-Machines_EN#10-ammonia-plant).
+
+## 4. Glossary
+
+| Term | Description |
+|---|---|
+| Tier System | The level grading of machines. Most machines support Bronze(1) / Steel(2) tiers, some support TungstenSteel(3) or Nickel(3), and a few are Steel only. Higher Tier means better parallel count, efficiency, and output, but also higher steam consumption. Some machines (such as turbine array, kinetic processing array) support 12 levels (Steel→UMV). |
+| Steam Type | Steam types involved in GTSR: Normal Steam (`steam`), Superheated Steam (`ic2superheatedsteam`), Dense Steam (`dense_steam`), Dense Superheated Steam, Supercritical Steam (`sc_steam`), Dense Supercritical Steam. Different machines accept different types. |
+| Parallel Count | The number of recipes a machine can process simultaneously in a single work cycle. Higher parallel count means more output per unit time. Some machines have parallel count that scales with Tier (such as Large Steam Furnace Bronze=24/Steel=48), while others are determined by formulas or catalysts. |
+| Superheated Acceleration Mechanism | Core mechanism of the SteamMultiBlockBase system: When `isHighPressure` is true and superheated steam is supplied, work speed increases to 4x (work cycle ÷ 4). Not all machines enable this mechanism (for example, Singularity Drilling Hub explicitly disables it). |
+| RecipeMap | The recipe mapping table that defines which recipes a machine can process. For some machines, the RecipeMap is only used for NEI display and does not actually query recipes (such as void mining machines). |
+| lEUt | Logical EU/tick, representing the machine's energy consumption level. Negative values indicate power generation, positive values indicate power consumption. In steam machines, lEUt is mainly used to convert steam consumption. |
+
+## 5. General Specifications
+
+### Structure Construction
+
+- **Casing-first Structure**: All multiblock machines use a casing-first verification mode, identifying the casing blocks first before validating the internal structure.
+- **Reinforced Glass**: v1.7.15 fix — uses GT5U `sBlockGlass1` meta 10 (reinforced glass) instead of vanilla glass to ensure multiblock structure recognition compatibility.
+- **Controller Orientation**: The controller block must face a valid direction, and the structure is built based on the controller.
+
+### Hatch Configuration
+
+- Steam Input Hatch: `MTEHatchSteamInput` / `MTEHatchSteamInputMulti`
+- Pressure Steam Input: `MTEHatchPressureSteamInput`
+- Pressure Steam Cooling: `MTEHatchPressureSteamCooling`
+- Input/Output Bus: `MTEHatchInputBus` / `MTEHatchOutputBus` (including Multi variants)
+- Input/Output Hatch: `MTEHatchInput` / `MTEHatchOutput` (including Multi variants)
+- Energy Hatch: `MTEHatchEnergy` (some Enhanced machines)
+- Dynamo Hatch: `MTEHatchDynamo` / `MTEHatchDynamoMulti` (turbine array)
+
+### Superheated Steam Supply
+
+Superheated steam must be input through the `ic2superheatedsteam` fluid. Common sources: IC2 steam boiler + heater, GTSR Siemens-Martin Furnace byproduct, GTSR Gear Steam Compressor output. Superheated steam cools down to normal steam and can be recycled.
+
+> ℹ️ **Note:** Although the Singularity Drilling Hub requires superheated steam, it does **not** enjoy the 4x speed acceleration (explicitly disabled). This is a design trade-off: it must be superheated to operate, but the acceleration effect is turned off.
+
+## 6. Detail Page Navigation
+
+### SteamMultiBase System
+
+See [Steam Base Machines (9 machines)](Steam-Base-Machines_EN), including:
+
+- [Singularity Drilling Hub](Steam-Base-Machines_EN#1-singularity-drilling-hub)
+- [Steam Fluid Drill](Steam-Base-Machines_EN#2-steam-fluid-drill)
+- [Crust Steam Borer](Steam-Base-Machines_EN#3-crust-steam-borer)
+- [Singularity Crust Steam Borer](Steam-Base-Machines_EN#4-singularity-crust-steam-borer)
+- [Vein Steam Pyrolyzer](Steam-Base-Machines_EN#5-vein-steam-pyrolyzer)
+- [Large Steam Furnace](Steam-Base-Machines_EN#6-large-steam-furnace)
+- [Air Compressor](Steam-Base-Machines_EN#7-air-compressor)
+- [Atmospheric Centrifuge](Steam-Base-Machines_EN#8-atmospheric-centrifuge)
+- [Steam Singularity Compressor](Steam-Base-Machines_EN#9-steam-singularity-compressor)
+
+### EnhancedMultiBlockBase System
+
+See [Enhanced Machines (10 machines)](Enhanced-Machines_EN), including:
+
+- [Steam Hub Array](Enhanced-Machines_EN#1-steam-hub-array)
+- [Water Hub Array](Enhanced-Machines_EN#2-water-hub-array)
+- [Large Coke Oven](Enhanced-Machines_EN#3-large-coke-oven)
+- [Siemens-Martin Furnace](Enhanced-Machines_EN#4-siemens-martin-furnace)
+- [Large Geothermal Steam Boiler](Enhanced-Machines_EN#5-large-geothermal-steam-boiler)
+- [Mega Steam Turbine Array](Enhanced-Machines_EN#6-mega-steam-turbine-array)
+- [Large Solar Overpressure Array](Enhanced-Machines_EN#7-large-solar-overpressure-array)
+- [Kinetic Processing Array](Enhanced-Machines_EN#8-kinetic-processing-array)
+- [Gear Steam Compressor](Enhanced-Machines_EN#9-gear-steam-compressor)
+- [Ammonia Plant](Enhanced-Machines_EN#10-ammonia-plant)
+
+---
+
+GTSR Wiki v1.7.15
+
