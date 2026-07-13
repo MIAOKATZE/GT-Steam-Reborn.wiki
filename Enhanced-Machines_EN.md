@@ -128,17 +128,20 @@ The Large Coke Oven is a self-running coke oven that requires no power supply, a
 | Class Name | MTESiemensMartinFurnace |
 | Structure Size | 12×19×14 (beginStructureBlock(12,19,14)) |
 | Tier | Steel only |
-| Max Parallel | 64 |
+| Max Parallel | 64 (at 100% furnace temp) ~ 128 (at 200% furnace temp), scales linearly with temperature |
+| Base Recipe Time | ×0.75 (applied before overheat reduction) |
+| Air Consumption | 1,000 L/s during operation (preheat phase exempt; stops if insufficient) |
 | Superheated Steam Consumption | Base 6,000 L/s / Superheated 100%~200% 3,000 L/s / Full heat 200% 1,500 L/s |
 | Temperature Increment | 0.025%/tick |
 | Temperature Decrement | 0.1%/tick |
 | Superheat Increment | 0.01%/s (only when running) |
 | Superheat Decay | 1%/s (falls back to 100% when shut down) |
 | Max Furnace Temperature | 200% |
-| Recipe Time Reduction | Each 1% extra furnace temperature reduces 0.5%, max 50% |
+| Recipe Time Reduction | After base ×0.75, each 1% extra furnace temperature reduces 0.5%, max 50% |
 | Heat-up Time | ~4,000 ticks (~200 seconds) |
 | RecipeMap | GTSRRecipeMaps.siemensMartinRecipes |
 | Requires Superheated Steam | Yes (accepts ic2superheatedsteam only) |
+| Air Input Hatch | Mega Air Input Hatch or normal Input Hatch (accepts air/nether air) |
 | Recipe | 2 Iron + 2 Coal → 2 Steel + Dark Ashes (2:2 ratio, not 1:1) |
 
 ### Working Mechanism
@@ -147,7 +150,13 @@ The Siemens-Martin Furnace is the core machine for steelmaking and must be suppl
 
 **Heat System**: Furnace temperature +0.025%/tick (when running), -0.1%/tick when shut down. Superheat degree +0.01%/s (when running), -1%/s when shut down, falling back to 100%.
 
-**Recipe Acceleration**: Each 1% extra furnace temperature (above 100%) reduces 0.5% recipe time, max 50% reduction. At full furnace temperature 200%, recipe time is halved.
+**Base Recipe Time**: All recipe times are multiplied by 0.75 (applied before overheat reduction).
+
+**Recipe Acceleration**: Each 1% extra furnace temperature (above 100%) reduces 0.5% recipe time, max 50% reduction (applied after the 0.75 base factor). At full furnace temperature 200%, recipe time is further halved.
+
+**Parallel System**: 64 parallel at 100% furnace temperature, scaling linearly up to 128 parallel at 200% furnace temperature.
+
+**Air Consumption**: Consumes 1,000 L/s air during recipe operation (drawn from input hatch, accepts air/nether air). Preheat phase does not consume air. If air is insufficient, the machine stops (similar to insufficient steam).
 
 **Steam Consumption Decay**: Base 6,000 L/s; at superheat 100%~200% reduced to 3,000 L/s; at full heat 200% only 1,500 L/s. Encourages continuous operation to maintain temperature.
 

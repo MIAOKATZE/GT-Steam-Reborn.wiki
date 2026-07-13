@@ -66,7 +66,7 @@ The Singularity Drilling Hub is the core hub that drives remote mining/drilling 
 | Tier | Bronze(1) / Steel(2) |
 | Steam Consumption | Water/Distilled Water mode 1,000 L/s; Brine/Lava mode 4,000 L/s |
 | Superheated Acceleration | Supported, 4x speed |
-| Output Mode | Water (200-2000/200-8000 L) / Distilled Water (×0.1) / Brine (×0.1) / Lava (×0.005, Steel only) |
+| Output Mode | Water (200-2000/200-8000 L) / Distilled Water (×0.2) / Brine (×0.1) / Lava (×0.005, Nether ×0.05, Steel only) |
 | Efficiency Growth | Bronze +33/tick / Steel +3/tick |
 | RecipeMap | GTSRRecipeMaps.steamFluidDrillRecipes (for NEI display, does not query recipes) |
 | Special | Screwdriver right-click switches mode (Steel only); Bronze locked to Water mode; switching resets efficiency |
@@ -77,7 +77,9 @@ The Steam Fluid Drill is used to extract underground fluids (water, distilled wa
 
 **Mode Switching**: Only Steel tier supports screwdriver right-click mode switching. Bronze is locked to Water mode. Switching modes resets efficiency accumulation.
 
-**Lava Mode**: Available only for Steel, with a very low output coefficient (×0.005), requiring large amounts of steam (4,000 L/s).
+**Output Coefficients**: Distilled Water mode yields 20% of Water rate, Brine mode yields 10%, Lava mode yields 0.5% in other dimensions and 5% in the Nether. Switching modes resets efficiency accumulation.
+
+**Lava Mode**: Available only for Steel, with a very low output coefficient (×0.005 in other dimensions, ×0.05 in the Nether), requiring large amounts of steam (4,000 L/s).
 
 **Superheated Acceleration**: When supplied with superheated steam, work efficiency increases to 4x.
 
@@ -256,6 +258,8 @@ The Atmospheric Centrifuge separates air into various gas components and is the 
 - Installing a chip on Bronze tier has no effect; it always runs normal recipes.
 
 **Superheated Acceleration**: Only enabled for Steel tier; 4x speed when supplied with superheated steam.
+
+**Mega Air Input Hatch**: Can use the Mega Air Input Hatch to input large amounts of air and nether air (100M L capacity, accepts air/nether air only).
 
 > ℹ️ **Note:** Installing a chip on Bronze tier has no effect; it always runs normal recipes. Steel tier is required to enable rare gas separation.
 
