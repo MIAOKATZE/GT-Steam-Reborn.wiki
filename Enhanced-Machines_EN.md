@@ -95,26 +95,28 @@ The Water Hub Array is the storage and distribution center for water/distilled w
 | Class Name | MTELargeCokeOven |
 | Structure Size | 3×7×7 |
 | Tier | Bronze(1) / Steel(2) |
-| Parallel Count | Bronze=12 / Steel=32 |
-| Base Recipe Time | 90 seconds (duration=1800 tick), minimum 10 seconds |
-| Heat Speedup | 1 second per % (i.e., each % of heat reduces 1 second of recipe time) |
+| Parallel Count | Bronze=24 / Steel=64 |
+| Base Processing Speed | Bronze=120% (duration×1/1.2) / Steel=200% (duration×1/2.0) |
+| Heat Acceleration | Each 1% heat adds 1% work speed (duration further ÷ (1+mHeat)) |
 | Heat-up Rate | 0.01%/second (HEAT_UP_PER_SECOND=0.0001) |
-| Cool-down Rate | 0.001%/tick|
-| RecipeMap | GTSRRecipeMaps.largeCokeOvenRecipes |
+| Cool-down Rate | 0.1%/second (HEAT_DOWN_PER_SECOND=0.001) |
+| RecipeMap | RecipeMaps.cokeOvenRecipes (same as GT5U vanilla coke oven) |
 | Hatch | InputBus≥1, OutputBus≥1, OutputHatch≥1 |
-| Recipe | Coal×1 → Coke×1 + Creosote Oil 500mB |
+| Recipe | Same as GT5U vanilla coke oven (coal→coke, lumps→coke block, logs→charcoal, cactus/sugarcane etc., 8 recipes total, registered only when Railcraft is loaded) |
 
 ### Working Mechanism
 
-The Large Coke Oven is a self-running coke oven that requires no power supply, accelerating through temperature — recipe time shortens as heat increases. Core recipe: Coal → Coke + Creosote Oil.
+The Large Coke Oven is a self-running coke oven that requires no power supply, using the GT5U vanilla coke oven recipe map (`RecipeMaps.cokeOvenRecipes`). It accelerates through temperature — work speed increases as heat rises.
 
-**Temperature Mechanism**: Heat rises from 0% to 100%; each % of heat reduces 1 second of recipe time. Base recipe is 90 seconds; at full heat, minimum is 10 seconds. Heat-up rate 0.01%/second, cool-down rate 0.001%/tick.
+**Base Processing Speed**: Bronze tier 120% (duration × 1/1.2 ≈ 0.833), Steel tier 200% (duration × 1/2.0 = 0.5).
 
-**Parallel Processing**: Bronze 12 parallel, Steel 32 parallel, can process multiple coals simultaneously.
+**Temperature Mechanism**: Heat rises from 0% to 100%; each 1% heat adds 1% work speed (stacked on base speed). Final duration multiplier = base multiplier ÷ (1 + mHeat). Heat-up rate 0.01%/second, cool-down rate 0.1%/second.
 
-**No Power Required**: Runs autonomously; just supply coal to produce Coke and Creosote Oil.
+**Parallel Processing**: Bronze 24 parallel, Steel 64 parallel, can process multiple recipe inputs simultaneously.
 
-> **Tip:** It is recommended to run continuously to maintain temperature and avoid cool-down extending recipe time.
+**No Power Required**: Runs autonomously (coke oven recipes have eut=0); just supply recipe inputs to produce corresponding outputs (e.g., Coal → Coke + Creosote Oil).
+
+> **Tip:** It is recommended to run continuously to maintain temperature and avoid cool-down reducing work speed.
 
 ---
 

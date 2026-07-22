@@ -8,13 +8,14 @@ The Hub-Node binding system is GTSR's core cross-chunk transfer mechanism, allow
 2. [Three Hubs Overview](#2-three-hubs-overview)
 3. [Six Nodes Overview](#3-six-nodes-overview)
 4. [Binding Mechanism](#4-binding-mechanism)
-5. [Transfer Mechanism](#5-transfer-mechanism)
-6. [Capacity System](#6-capacity-system)
-7. [Singularity Consumption Mechanism](#7-singularity-consumption-mechanism)
-8. [Node Operation Details](#8-node-operation-details)
-9. [Chip Functions](#9-chip-functions)
-10. [Debug Function](#10-debug-function)
-11. [Important Notes](#11-important-notes)
+5. [Hub Terminal Status UI](#5-hub-terminal-status-ui)
+6. [Transfer Mechanism](#6-transfer-mechanism)
+7. [Capacity System](#7-capacity-system)
+8. [Singularity Consumption Mechanism](#8-singularity-consumption-mechanism)
+9. [Node Operation Details](#9-node-operation-details)
+10. [Chip Functions](#10-chip-functions)
+11. [Debug Function](#11-debug-function)
+12. [Important Notes](#12-important-notes)
 
 ---
 
@@ -89,13 +90,55 @@ Right-click the same hub controller to cycle modes:
 
 ### 4.5 Transfer Rate Adjustment
 
-Hold a `HubSingularityChip` or `ReinforcedHubSingularityChip` and **right-click the node** (not the hub) to cycle the transfer rate percentage:
+Hold the **Hub Terminal** and **right-click the node** (not the hub) to cycle the transfer rate percentage (replaces chip right-click since v1.8.3):
 
 `100% → 80% → 60% → 40% → 20% → 10% → 5% → 1% → 0%`
 
+You can also click the node's rate button in the Hub Terminal status UI (see next section).
+
 ---
 
-## 5. Transfer Mechanism
+## 5. Hub Terminal Status UI
+
+The **Hub Terminal** is a handheld remote management device (added in v1.8.2), crafted with 1×Steam Entangled Singularity surrounded by 8×steel plates. Right-click any hub controller with it to open that hub's status terminal UI. Two terminal types:
+
+### 5.1 Cache Hub Status Terminal (Steam & Water hubs)
+
+![Cache Hub Status Terminal](images/HubTerminalCacheStatus.png)
+
+Lists all bound cache nodes, one row per node: node icon, custom name (default name if unnamed), coordinates + dimension, fluid type, storage/capacity (K/M/G formatted, 2 decimals).
+
+Three 16×16 icon buttons on the right of each row (hover for tooltips):
+
+| Button | Icon | Function |
+|---|---|---|
+| Rate cycle | Progress icon (tooltip shows current %) | Click to cycle transfer rate tiers |
+| Mode toggle | export (output: node→hub) / import (input: hub→node), switches with state | Click to toggle direction mode |
+| Auto-output | Power on/off icon, switches with state | Toggle node auto fluid output to the front-facing container (decoupled from direction mode) |
+
+Each row also has a rename text field + confirm button (≤24 chars, trimmed server-side).
+
+**Handheld shortcuts** (v1.8.3): right-click a node with the terminal = cycle rate; sneak+right-click = toggle input/output mode.
+
+### 5.2 Drilling Hub Status Terminal (Singularity Drilling Hub)
+
+![Drilling Hub Status Terminal](images/HubTerminalDrillingStatus.png)
+
+Lists all bound miner/drilling nodes: icon, custom name, tier (Mk1~4), status (running/idle/stopped), coordinates + dimension.
+
+Buttons on the right of each row:
+
+| Button | Icon | Function |
+|---|---|---|
+| Start/stop toggle | Power icon | Remotely start/stop the node |
+| Quick recycle | Export icon | Available when the node is fully stopped or idle (greyed out otherwise); clears deployed pipe blocks in the world and returns them as IC2 mining pipes via the output bus |
+| Upgrade | Green arrow up | In-GUI upgrade (consumes upgrade items + singularities from inventory, tier by tier) |
+
+Renaming works the same as in the cache hub terminal. Custom names also appear in the WAILA tooltip header and the node's own GUI title (v1.8.3).
+
+---
+
+## 6. Transfer Mechanism
 
 ### 5.1 Steam Hub
 
@@ -118,7 +161,7 @@ Hold a `HubSingularityChip` or `ReinforcedHubSingularityChip` and **right-click 
 
 ---
 
-## 6. Capacity System
+## 7. Capacity System
 
 ### 6.1 Steam Hub Capacity
 
@@ -152,7 +195,7 @@ No internal fluid storage, does not use storage units. Output is pushed directly
 
 ---
 
-## 7. Singularity Consumption Mechanism
+## 8. Singularity Consumption Mechanism
 
 ### 7.1 Binding Consumption
 
@@ -189,7 +232,7 @@ Binding consumption is marked via the `gtsr.singularity_consumed` NBT tag, **nev
 
 ---
 
-## 8. Node Operation Details
+## 9. Node Operation Details
 
 ### 8.1 Singularity Miner Node
 
@@ -231,14 +274,14 @@ By tier parameter table:
 
 ---
 
-## 9. Chip Functions
+## 10. Chip Functions
 
 ### 9.1 HubSingularityChip (Hub Singularity Chip)
 
 - Steam Hub: **Required** to enable node transfer
 - Water Hub: **Required** to enable node transfer
 - Singularity Drilling Hub: Optional, only for debugging (right-click hub to send binding debug info)
-- Right-click node while held: Adjust transfer rate percentage
+- ~~Right-click node while held: Adjust transfer rate percentage~~ (removed in v1.8.3; use Hub Terminal right-click on node / terminal UI button instead)
 
 ### 9.2 ReinforcedHubSingularityChip (Reinforced Hub Singularity Upgrade Chip)
 
@@ -252,7 +295,7 @@ By tier parameter table:
 
 ---
 
-## 10. Debug Function
+## 11. Debug Function
 
 Hold a `HubSingularityChip` and right-click any hub to send binding debug info to the chat box:
 
@@ -261,7 +304,7 @@ Hold a `HubSingularityChip` and right-click any hub to send binding debug info t
 
 ---
 
-## 11. Important Notes
+## 12. Important Notes
 
 > ⚠️ **Key Warnings:**
 > 1. Binding cost is not repeated (`gtsr.singularity_consumed` tag is never cleared)
