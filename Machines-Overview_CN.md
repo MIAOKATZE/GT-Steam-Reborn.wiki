@@ -1,17 +1,17 @@
 # 多方块机器总览
 
-GTSR 模组共包含 **19 台多方块机器**，分属 **2 大基类体系**。本页提供总览表、分类说明、术语表与通用规范，各机器的详细参数请参阅对应详情页。
+GTSR 模组共包含 **20 台多方块机器**，分属 **2 大基类体系**。本页提供总览表、分类说明、术语表与通用规范，各机器的详细参数请参阅对应详情页。
 
 ## 1. 概述
 
-19 台多方块机器按基类分为两大体系：
+20 台多方块机器按基类分为两大体系：
 
 - **MTESteamMultiBlockBase 体系（9 台）**：蒸汽消耗型机器，以蒸汽为主要能源，支持过热蒸汽 4 倍速加速。详见 [蒸汽基座机器](Steam-Base-Machines_CN)。
-- **MTEEnhancedMultiBlockBase 体系（10 台）**：增强型机器，大多不直接消耗蒸汽（除特殊说明外），具备更复杂的运行机制。详见 [强化加工机器](Enhanced-Machines_CN)。
+- **MTEEnhancedMultiBlockBase 体系（11 台）**：增强型机器，大多不直接消耗蒸汽（除特殊说明外），具备更复杂的运行机制。详见 [强化加工机器](Enhanced-Machines_CN)。
 
 ## 2. 总览表
 
-下表列出全部 19 台多方块机器的核心参数。点击类名可跳转到对应详情页。
+下表列出全部 20 台多方块机器的核心参数。点击类名可跳转到对应详情页。
 
 | # | 类名 | 中文名 | 英文名 | 尺寸 | 基类 | Tier | 蒸汽类型 | RecipeMap | 并行数 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -34,6 +34,7 @@ GTSR 模组共包含 **19 台多方块机器**，分属 **2 大基类体系**。
 | 17 | [MTEAirCompressor](Steam-Base-Machines_CN#7-空气压缩机-air-compressor) | 空气压缩机 | Air Compressor | 5×4×3 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | airCompressorRecipes | 1/4 |
 | 18 | [MTEAtmosphericCentrifuge](Steam-Base-Machines_CN#8-空气离心机-atmospheric-centrifuge) | 空气离心机 | Atmospheric Centrifuge | 7×4×7 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | atmosphericCentrifugeRecipes | 4/16 |
 | 19 | [MTESteamSingularityCompressor](Steam-Base-Machines_CN#9-蒸汽奇点压缩机-steam-singularity-compressor) | 蒸汽奇点压缩机 | Steam Singularity Compressor | 11×11×11 | SteamMultiBase | Steel | 普通蒸汽 | steamSingularityCompressorRecipes | N/A |
+| 20 | [MTEReinforcedBrickBlastFurnace](Enhanced-Machines_CN#11-加固砖高炉-reinforced-brick-blast-furnace) | 加固砖高炉 | Reinforced Brick Blast Furnace | 3×3×5 | Enhanced | 单级 | 无需供能 | primitiveBlastRecipes | 1-4 |
 
 ## 3. 分类说明
 
@@ -47,7 +48,7 @@ GTSR 模组共包含 **19 台多方块机器**，分属 **2 大基类体系**。
 
 包含机器：[奇点钻井枢纽](Steam-Base-Machines_CN#1-奇点钻井枢纽-singularity-drilling-hub)、[蒸汽流体钻井](Steam-Base-Machines_CN#2-蒸汽流体钻井-steam-fluid-drill)、[地壳蒸汽掘进机](Steam-Base-Machines_CN#3-地壳蒸汽掘进机-crust-steam-borer)、[奇点地壳蒸汽掘进机](Steam-Base-Machines_CN#4-奇点地壳蒸汽掘进机-void-crust-steam-borer)、[地脉蒸汽热解机](Steam-Base-Machines_CN#5-地脉蒸汽热解机-vein-steam-pyrolyzer)、[大型蒸汽熔炉](Steam-Base-Machines_CN#6-大型蒸汽熔炉-large-steam-furnace)、[空气压缩机](Steam-Base-Machines_CN#7-空气压缩机-air-compressor)、[空气离心机](Steam-Base-Machines_CN#8-空气离心机-atmospheric-centrifuge)、[蒸汽奇点压缩机](Steam-Base-Machines_CN#9-蒸汽奇点压缩机-steam-singularity-compressor)。
 
-### MTEEnhancedMultiBlockBase 体系（10 台）
+### MTEEnhancedMultiBlockBase 体系（11 台）
 
 增强型多方块机器，大多不直接消耗蒸汽（除特殊说明外），具备更复杂的运行机制。核心特性：
 
@@ -55,7 +56,7 @@ GTSR 模组共包含 **19 台多方块机器**，分属 **2 大基类体系**。
 - **复杂机制**：包含热量系统、催化剂分级、枢纽-节点传输、动态 RecipeMap 等高级功能。
 - **特殊供能**：平炉需过热蒸汽、制氨工厂需蒸汽+炼油气、动力加工阵列需过热蒸汽、机械蒸汽压缩机消耗普通蒸汽产出超热蒸汽。
 
-包含机器：[蒸汽枢纽阵列](Enhanced-Machines_CN#1-蒸汽枢纽阵列-steam-hub-array)、[蓄水枢纽阵列](Enhanced-Machines_CN#2-蓄水枢纽阵列-water-hub-array)、[大型焦炉](Enhanced-Machines_CN#3-大型焦炉-large-coke-oven)、[平炉](Enhanced-Machines_CN#4-平炉-siemens-martin-furnace)、[大型地热蒸汽锅炉](Enhanced-Machines_CN#5-大型地热蒸汽锅炉-large-geothermal-steam-boiler)、[巨型蒸汽轮机机组](Enhanced-Machines_CN#6-巨型蒸汽轮机机组-mega-steam-turbine-array)、[大型太阳能超压阵列](Enhanced-Machines_CN#7-大型太阳能超压阵列-large-solar-overpressure-array)、[动力加工阵列](Enhanced-Machines_CN#8-动力加工阵列-kinetic-processing-array)、[自驱式机械蒸汽压缩机](Enhanced-Machines_CN#9-自驱式机械蒸汽压缩机-gear-steam-compressor)、[制氨工厂](Enhanced-Machines_CN#10-制氨工厂-ammonia-plant)。
+包含机器：[蒸汽枢纽阵列](Enhanced-Machines_CN#1-蒸汽枢纽阵列-steam-hub-array)、[蓄水枢纽阵列](Enhanced-Machines_CN#2-蓄水枢纽阵列-water-hub-array)、[大型焦炉](Enhanced-Machines_CN#3-大型焦炉-large-coke-oven)、[平炉](Enhanced-Machines_CN#4-平炉-siemens-martin-furnace)、[大型地热蒸汽锅炉](Enhanced-Machines_CN#5-大型地热蒸汽锅炉-large-geothermal-steam-boiler)、[巨型蒸汽轮机机组](Enhanced-Machines_CN#6-巨型蒸汽轮机机组-mega-steam-turbine-array)、[大型太阳能超压阵列](Enhanced-Machines_CN#7-大型太阳能超压阵列-large-solar-overpressure-array)、[动力加工阵列](Enhanced-Machines_CN#8-动力加工阵列-kinetic-processing-array)、[自驱式机械蒸汽压缩机](Enhanced-Machines_CN#9-自驱式机械蒸汽压缩机-gear-steam-compressor)、[制氨工厂](Enhanced-Machines_CN#10-制氨工厂-ammonia-plant)、[加固砖高炉](Enhanced-Machines_CN#11-加固砖高炉-reinforced-brick-blast-furnace)。
 
 ## 4. 术语表
 
@@ -110,7 +111,7 @@ GTSR 模组共包含 **19 台多方块机器**，分属 **2 大基类体系**。
 
 ### EnhancedMultiBlockBase 体系
 
-详见 [强化加工机器（10 台）](Enhanced-Machines_CN)，包含：
+详见 [强化加工机器（11 台）](Enhanced-Machines_CN)，包含：
 
 - [蒸汽枢纽阵列](Enhanced-Machines_CN#1-蒸汽枢纽阵列-steam-hub-array)
 - [蓄水枢纽阵列](Enhanced-Machines_CN#2-蓄水枢纽阵列-water-hub-array)
@@ -122,6 +123,7 @@ GTSR 模组共包含 **19 台多方块机器**，分属 **2 大基类体系**。
 - [动力加工阵列](Enhanced-Machines_CN#8-动力加工阵列-kinetic-processing-array)
 - [自驱式机械蒸汽压缩机](Enhanced-Machines_CN#9-自驱式机械蒸汽压缩机-gear-steam-compressor)
 - [制氨工厂](Enhanced-Machines_CN#10-制氨工厂-ammonia-plant)
+- [加固砖高炉](Enhanced-Machines_CN#11-加固砖高炉-reinforced-brick-blast-furnace)
 
 ---
 

@@ -1,6 +1,6 @@
-# Enhanced Machines (10 machines)
+# Enhanced Machines (11 machines)
 
-This page details the 10 multiblock machines of the **MTEEnhancedMultiBlockBase** base class. These are enhanced machines, most of which do not directly consume steam (unless specifically noted), featuring complex mechanisms such as heat systems, catalyst grading, and hub-node transmission.
+This page details the 11 multiblock machines of the **MTEEnhancedMultiBlockBase** base class. These are enhanced machines, most of which do not directly consume steam (unless specifically noted), featuring complex mechanisms such as heat systems, catalyst grading, and hub-node transmission.
 
 Back to [Machines Overview](Machines-Overview_EN).
 
@@ -16,6 +16,7 @@ Back to [Machines Overview](Machines-Overview_EN).
 8. [Kinetic Processing Array](#8-kinetic-processing-array)
 9. [Gear Steam Compressor](#9-gear-steam-compressor)
 10. [Ammonia Plant](#10-ammonia-plant)
+11. [Reinforced Brick Blast Furnace](#11-reinforced-brick-blast-furnace)
 
 ---
 
@@ -189,7 +190,7 @@ The Siemens-Martin Furnace is the core machine for steelmaking and must be suppl
 | RecipeMap | GTSRRecipeMaps.geothermalSteamBoilerRecipes |
 | Byproducts (no chip, 9 types) | Obsidian 45% / Ash 15% / Sulfur 10% / Tantalite Dust 8% / Alumina Dust 6% / Copper 2% / Tin 1% / Silver 0.5% / Gold 0.35% |
 | Byproducts (with chip, 12 types) | Additional + Phosphorus 0.1% / Rutile Dust 0.05% / Scheelite Dust 0.02% |
-| Chip | GeothermalOverheatChip (Steel only): produces superheated steam, slower heat-up (0.02%/s), recipe time 80 ticks |
+| Chip | GeothermalOverheatChip (Steel only): produces superheated steam, slower heat-up (0.002%/tick, ~0.04%/s), recipe time 80 ticks |
 
 ### Working Mechanism
 
@@ -201,7 +202,7 @@ The Large Geothermal Steam Boiler consumes lava to produce steam and is the main
 
 **Byproducts**: Without a chip, produces 9 byproducts (Obsidian 45% as main). With GeothermalOverheatChip (Steel only), produces 3 additional rare byproducts (Phosphorus, Rutile Dust, Scheelite Dust), totaling 12.
 
-**Overheat Chip**: Steel with GeothermalOverheatChip produces superheated steam, but heat-up is slower (0.02%/s) and recipe time extended to 80 ticks.
+**Overheat Chip**: Steel with GeothermalOverheatChip produces superheated steam, but heat-up is slower (0.002%/tick, ~0.04%/s) and recipe time extended to 80 ticks.
 
 > **Tip:** Using distilled water avoids calcification issues. It is recommended to prioritize distilled water supply.
 
@@ -219,28 +220,38 @@ The Large Geothermal Steam Boiler consumes lava to produce steam and is the main
 | Tier | 12 levels (Steel→UMV) |
 | SteamType | 7 types: NONE/STEAM/DENSE_STEAM/SH_STEAM/DENSE_SH_STEAM/SC_STEAM/DENSE_SC_STEAM |
 | Steam Efficiency Factor | STEAM=0.5, SH=1.0, SC=1.0; Dense variants euPerL=500/1000/1000 |
-| Power Generation Formula | EU/t = V[tier] × 8 × groupCount × efficiency × steamEffFactor |
+| Power Generation Formula | Base EU/t = V[tier] × global power parameter × groupCount × steamEffFactor; Actual EU/t = Base EU/t × (current efficiency / 10000) |
+| Global Power Parameter | 10/8/6/4/2 (100%/80%/60%/40%/20%), cycled by screwdriver right-click |
 | Max Efficiency | STEAM=15000 / DENSE_STEAM=20000 / SH=20000 / DENSE_SH=25000 / SC=25000 / DENSE_SC=30000 |
+| Max Efficiency Bonuses | +10% per extra group, +5% advanced Gear, +10% Titanium Pipe, +25% TungstenSteel Pipe, +5% per Tier above 1; +100% in Singularity Mode |
+| Base Steam Savings | 10→20% / 8→15% / 6→10% / 4→5% / 2→0% |
+| Structural Steam Savings | +5% per extra group, +2.5% advanced Gear, +2.5% Titanium Pipe, +7.5% TungstenSteel Pipe |
+| Singularity Mode Steam Savings | +15% |
 | Tier 6+ Restriction | Required to use Dense/SC variants |
-| Savings | Each extra group +5%, advanced Gear +2.5%, Titanium Pipe +2.5% / TungstenSteel Pipe +7.5% |
 | Steam Priority | Dense Supercritical > Supercritical > Dense Superheated > Dense > Superheated > Normal |
+| Singularity Mode Trigger | Steam Entangled Singularity in input buses, each lasts 600s (with 5s hidden buffer) |
+| Singularity Mode Effects | Power ×2, max efficiency +100%, steam savings +15% |
 | Dynamo | Supports MTEHatchDynamo and MTEHatchDynamoMulti |
 
 ### Working Mechanism
 
 The Mega Steam Turbine Array is GTSR's main power generation machine, supporting 12 Tier levels and 7 steam types. Variable-height structure (0-4 STACK); more groups mean more power generation.
 
-**Power Generation Formula**: EU/t = V[tier] × 8 × groupCount × efficiency × steamEffFactor. Higher Tier, more groups, and higher steam grade all mean more power generation.
+**Power Generation Formula**: Base EU/t = V[tier] × global power parameter × groupCount × steamEffFactor. Actual EU/t = Base EU/t × (current efficiency / 10000). Higher Tier, more groups, and higher steam grade all mean more power generation.
+
+**Global Power Parameter**: Default 10 (100%). Screwdriver right-click on the controller cycles 10→8→6→4→2→10. Lowering the parameter reduces base output but also changes base steam savings: 10→20%, 8→15%, 6→10%, 4→5%, 2→0%.
 
 **Steam Efficiency**: Normal steam factor 0.5, superheated/supercritical factor 1.0. Dense variants contain more EU per liter (euPerL=500/1000/1000).
 
-**Max Efficiency Cap**: Dense supercritical steam up to 30000, normal steam only 15000. Encourages using advanced steam.
+**Max Efficiency Cap**: Dense supercritical steam base 30000, normal steam base 15000. +1000 (+10%) per extra group, +500 (+5%) advanced Gear, +1000 (+10%) Titanium Pipe, +2500 (+25%) TungstenSteel Pipe, +500 (+5%) per Tier above 1.
 
 **Tier 6+ Unlock**: Required to use Dense and SC (supercritical) steam variants.
 
-**Savings Bonus**: Each extra group +5% efficiency, advanced Gear +2.5%, Titanium Pipe +2.5%, TungstenSteel Pipe +7.5%.
+**Steam Savings Rate**: Base savings depends on global power parameter, plus structural bonuses (+5% per extra group, +2.5% advanced Gear, +2.5% Titanium Pipe, +7.5% TungstenSteel Pipe). In Singularity Mode, additional +15%.
 
 **Steam Priority**: Automatically prioritizes consuming higher-grade steam (Dense Supercritical > Supercritical > Dense Superheated > Dense > Superheated > Normal).
+
+**Singularity Mode**: When a Steam Entangled Singularity is present in any input bus, checks once per second. Entering the mode consumes 1 singularity and grants 600s duration (stored internally as 605s with 5s hidden buffer). When remaining time drops to ≤5s, attempts to consume another singularity to refresh; if unavailable, the mode ends when the countdown reaches 0. In Singularity Mode: base EU/t ×2, max efficiency cap +100%, steam savings +15%.
 
 ---
 
@@ -399,6 +410,47 @@ The Ammonia Plant synthesizes ammonia via the Haber process, requiring **dual in
 Advanced catalysts significantly increase parallel count and shorten reaction time. The Quantum catalyst (level 7) achieves 256 parallel, 1 second reaction, but requires rare materials to craft.
 
 > ℹ️ **Note:** Steam and refinery gas must be supplied simultaneously — neither can be missing. It is recommended to establish a stable refinery gas supply line.
+
+---
+
+## 11. Reinforced Brick Blast Furnace (加固砖高炉, RBBF)
+
+<img src="images/MTEReinforcedBrickBlastFurnace.png" width="400" alt="Reinforced Brick Blast Furnace">
+
+| Parameter | Value |
+|---|---|
+| Class Name | MTEReinforcedBrickBlastFurnace |
+| Structure Size | 3×3×5 |
+| Tier | Single-tier (no Bronze/Steel grading) |
+| Parallel Count | 1-4 (scales with furnace temperature, +1 per 25% heat, cap 4) |
+| Base Speed | 1.0x-1.5x (recipe duration ÷ (1 + 0.5 × furnace temp), 1.5x speed at 100% temp) |
+| Heat Acceleration | Higher furnace temp = shorter recipe time (see formula above) |
+| Heat-up Rate | +0.01%/s (when running) |
+| Cool-down Rate | -1%/s (when idle) |
+| Temperature Range | 0-100% |
+| Steam Consumption | None (no power required) |
+| Maintenance | None |
+| RecipeMap | RecipeMaps.primitiveBlastRecipes (GT5U primitive blast furnace recipes) |
+| Structure Materials | Solid Steel Casing ×9, Steel Firebox Casing ×9, Firebricks ×24 |
+| Controller Position | Middle layer, front center |
+| Input/Output | Accepts normal or steam-plate input/output buses |
+| Special | Built-in furnace temperature mechanism; no maintenance hatch, muffler hatch, air input, or pressure steam input required |
+
+### Working Mechanism
+
+The Reinforced Brick Blast Furnace is a single-tier primitive blast furnace that uses the GT5U vanilla primitive blast furnace recipe map (`RecipeMaps.primitiveBlastRecipes`), driven by a furnace temperature mechanism that controls parallel count and recipe acceleration. It requires no steam power, no maintenance hatch, no air input, and no pressure steam input — it runs autonomously on its steel-reinforced brick structure.
+
+**Temperature Mechanism**: Furnace temperature rises from 0% to 100%; +0.01%/s when running, -1%/s when idle (cool-down is very fast, so continuous operation is recommended to maintain temperature).
+
+**Parallel Calculation**: Base parallel is 1; each 25% furnace temperature grants an additional +1 parallel, up to 4. That is: 0% temp = 1 parallel, 25% temp = 2 parallel, 50% temp = 3 parallel, 75%-100% temp = 4 parallel.
+
+**Speed Calculation**: Recipe duration ÷ (1 + 0.5 × furnace temp). At 0% temp it runs at 1.0x speed; at 100% temp it runs at 1.5x speed (recipe time reduced to 1/1.5 ≈ 0.667).
+
+**Structure Materials**: Solid Steel Casing ×9, Steel Firebox Casing ×9, and Firebricks ×24 form the 3×3×5 structure; the controller is located in the middle layer, front center.
+
+**Input/Output**: Accepts normal or steam-plate input/output buses; no special hatches required.
+
+> **Tip:** Cool-down is extremely fast (-1%/s); idling will quickly lose furnace temperature, causing parallel count and speed to fall off. It is recommended to keep it fed and running continuously to maintain high furnace temperature.
 
 ---
 

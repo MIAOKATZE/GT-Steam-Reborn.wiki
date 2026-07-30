@@ -4,9 +4,9 @@
 
 **GT-Steam-Reborn (GTSR)** is a GregTech New Horizons (GTNH) expansion mod that **supplements the Steam Age and significantly expands steam usage**.
 
-The mod provides 19 multiblock steam machines, 6 single-block nodes, 15 hatches, 3 storage units, 9 RecipeMaps, 9 Mixin mechanisms, and a Hub-Node binding system. It fills the gameplay gap between the steam age and the electric age in GTNH, making steam a viable and deep progression path rather than a transient phase.
+The mod provides 20 multiblock steam machines, 6 single-block nodes, 15 hatches, 3 storage units, 9 RecipeMaps, 9 Mixin mechanisms, and a Hub-Node binding system. It fills the gameplay gap between the steam age and the electric age in GTNH, making steam a viable and deep progression path rather than a transient phase.
 
-- 19 multiblock machines cover smelting, compressing, coking, steelmaking, geothermal, turbines, solar, kinetic processing, ammonia, drilling, and more
+- 20 multiblock machines cover smelting, compressing, coking, steelmaking, geothermal, turbines, solar, kinetic processing, ammonia, primitive blast furnace, drilling, and more
 - 3 hubs (Steam / Water / Singularity Drilling) + 6 nodes (Steam Cache / Reinforced Steam / Overpressure Steam / Water Cache / Miner / Drilling), enabling cross-chunk/dimensional fluid transfer and remote work
 - 9 Mixin mechanisms injected into GT5U/GT++, enhancing steam hatches, auto-input, cooling distribution, and superheated steam acceleration
 - 7 chip/catalyst systems that extend machine functionality and parallel capacity
@@ -20,7 +20,7 @@ GTSR provides four core features around Steam Age expansion:
 | Feature Category | Description | Module |
 |---|---|---|
 | **Steam Processing** | 9 steam multiblock machines inheriting `MTESteamMultiBlockBase`, supporting Bronze/Steel dual-tier and superheated steam 4x speed acceleration. Covers furnace, compressor, atmospheric centrifuge, fluid drill, crust borer, vein pyrolyzer, singularity compressor, etc. Steam consumption formula: `aSteamVal = (-lEUt × 10000) / max(1000, mEfficiency)`. | 01 / 02 |
-| **Enhanced Processing** | 10 advanced multiblock machines inheriting `MTEEnhancedMultiBlockBase`, supporting Steel-tier/multi-tier overclock. Covers coke oven, open-hearth furnace, geothermal boiler, mega turbine, solar array, kinetic processing array, gear compressor, ammonia plant, 2 hub arrays. | 01 / 03 |
+| **Enhanced Processing** | 11 advanced multiblock machines inheriting `MTEEnhancedMultiBlockBase`, supporting Steel-tier/multi-tier overclock. Covers coke oven, open-hearth furnace, geothermal boiler, mega turbine, solar array, kinetic processing array, gear compressor, ammonia plant, reinforced brick blast furnace, 2 hub arrays. | 01 / 03 |
 | **Hub-Node System** | 3 hubs + 6 nodes for cross-chunk fluid transfer and remote work. Steam/Water hubs support bidirectional transfer (every 20 ticks); drilling hub consumes superheated steam to drive remote miner/drilling nodes. Nodes bind to hubs via `gtsr.hubPos` NBT; binding consumes Steam Entangled Singularities. | 04 |
 | **Mixin Enhancements** | 9 Mixin classes injected into GT5U/GT++, including steam multiblock core enhancement (superheated acceleration, cooling hatch support, dual-steam consumption), fluid hatch steam compatibility and auto-input, input hatch/bus 4-state switching, steam bus auto-output, rock breaker recipe fix, HatchElement extension, unified auto-input scheduling. | 06 |
 
@@ -60,9 +60,9 @@ Tech stack: Java 17 → 8 (downgraded via jvmDowngrader) / Minecraft 1.7.10 / Fo
 The wiki contains 8 module documents. Click the links to enter the corresponding module details:
 
 - **00** [Overview](Overview_EN) — Project positioning, dependencies, quick start (this page)
-- **01** [Machines Overview](Machines-Overview_EN) — 19 multiblock machine classification, quick reference, tier system
+- **01** [Machines Overview](Machines-Overview_EN) — 20 multiblock machine classification, quick reference, tier system
 - **02** [Steam Base Machines](Steam-Base-Machines_EN) — 9 MTESteamMultiBlockBase system machine details
-- **03** [Enhanced Machines](Enhanced-Machines_EN) — 10 MTEEnhancedMultiBlockBase system machine details
+- **03** [Enhanced Machines](Enhanced-Machines_EN) — 11 MTEEnhancedMultiBlockBase system machine details
 - **04** [Hub-Node System](Hub-System_EN) — Hub-node binding, transfer, capacity, singularity consumption
 - **05** [Recipes](Recipes_EN) — 9 RecipeMaps and crafting recipes
 - **06** [Mixin Mechanics](Mixin-Mechanics_EN) — User-facing description of 9 Mixin classes

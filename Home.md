@@ -12,9 +12,9 @@
 
 ## 项目简介 / Introduction
 
-GT-Steam-Reborn (GTSR) 是一个 GregTech New Horizons (GTNH) 扩展模组，**补充蒸汽时代并显著拓展蒸汽用途**，提供 19 台多方块蒸汽机器、6 个单方块节点、15 种仓室、3 种存储单元、9 个 RecipeMap 与 9 个 Mixin 机制，以及一套枢纽-节点绑定系统。它填补了 GTNH 蒸汽阶段到电力阶段之间的玩法空白，让蒸汽成为一条可行且有深度的进阶路线，而非过渡阶段。
+GT-Steam-Reborn (GTSR) 是一个 GregTech New Horizons (GTNH) 扩展模组，**补充蒸汽时代并显著拓展蒸汽用途**，提供 20 台多方块蒸汽机器、6 个单方块节点、15 种仓室、3 种存储单元、9 个 RecipeMap 与 9 个 Mixin 机制，以及一套枢纽-节点绑定系统。它填补了 GTNH 蒸汽阶段到电力阶段之间的玩法空白，让蒸汽成为一条可行且有深度的进阶路线，而非过渡阶段。
 
-GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplements the Steam Age and significantly expands steam usage**, providing 19 multiblock steam machines, 6 single-block nodes, 15 hatches, 3 storage units, 9 RecipeMaps, 9 Mixin mechanisms, and a Hub-Node binding system. It fills the gameplay gap between the steam age and the electric age in GTNH, making steam a viable and deep progression path rather than a transient phase.
+GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplements the Steam Age and significantly expands steam usage**, providing 20 multiblock steam machines, 6 single-block nodes, 15 hatches, 3 storage units, 9 RecipeMaps, 9 Mixin mechanisms, and a Hub-Node binding system. It fills the gameplay gap between the steam age and the electric age in GTNH, making steam a viable and deep progression path rather than a transient phase.
 
 > ⚠️ 这是一个非官方模组，请避免在 GTNH 官方论坛讨论。  
 > ⚠️ This is an unofficial mod. Please avoid discussing it in official GTNH forums.
@@ -56,7 +56,7 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 ### 中文
 
 1. **安装前置依赖**：使用 GTNH 2.9.0 beta-2 整合包，将 GTSR jar 放入 mods 目录
-2. **了解机器全貌**：查看 [机器总览](Machines-Overview_CN) 了解 19 台多方块机器的分类与定位
+2. **了解机器全貌**：查看 [机器总览](Machines-Overview_CN) 了解 20 台多方块机器的分类与定位
 3. **学习枢纽系统**：参考 [Hub-Node 系统](Hub-System_CN) 掌握跨区块流体传输与远程作业
 4. **查阅配方**：进入 [配方系统](Recipes_CN) 了解各机器的输入输出与合成路径
 5. **理解机制**：阅读 [Mixin 机制](Mixin-Mechanics_CN) 理解蒸汽加速、自动输入等增强行为
@@ -64,7 +64,7 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 ### English
 
 1. **Install dependencies**: Use the GTNH 2.9.0 beta-2 modpack, place the GTSR jar in the mods folder
-2. **Machine overview**: See [Machines Overview](Machines-Overview_EN) for the classification and positioning of 19 multiblock machines
+2. **Machine overview**: See [Machines Overview](Machines-Overview_EN) for the classification and positioning of 20 multiblock machines
 3. **Learn Hub system**: Refer to [Hub-Node System](Hub-System_EN) to master cross-chunk fluid transfer and remote work
 4. **Check recipes**: Enter [Recipes](Recipes_EN) to understand each machine's inputs, outputs, and crafting paths
 5. **Understand mechanics**: Read [Mixin Mechanics](Mixin-Mechanics_EN) to understand steam acceleration, auto-input, and other enhanced behaviors
@@ -75,7 +75,7 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 
 | 特性 / Feature | 说明 / Description |
 |---|---|
-| 🏭 19 台多方块机器 / 19 Multiblock Machines | 蒸汽熔炉、焦炉、平炉、地热锅炉、轮机阵列、制氨工厂等 / Steam furnace, coke oven, open-hearth furnace, geothermal boiler, turbine array, ammonia plant, etc. |
+| 🏭 20 台多方块机器 / 20 Multiblock Machines | 蒸汽熔炉、焦炉、平炉、地热锅炉、轮机阵列、制氨工厂等 / Steam furnace, coke oven, open-hearth furnace, geothermal boiler, turbine array, ammonia plant, etc. |
 | 🔗 Hub-Node 系统 / Hub-Node System | 3 个枢纽 + 6 个节点，跨区块/跨维度流体传输与远程采矿钻井 / 3 hubs + 6 nodes, cross-chunk/dimensional fluid transfer and remote mining/drilling |
 | ⚡ 过热蒸汽加速 / Superheated Steam Acceleration | 消耗 4 倍蒸汽、处理时间 ÷4（4 倍速），冷却产物自动分配 / Consumes 4x steam, processing time ÷4 (4x speed), cooling products auto-distributed |
 | 🔧 9 个 Mixin 机制 / 9 Mixin Mechanisms | 注入 GT5U/GT++，增强蒸汽仓室、自动输入、冷却分配 / Injected into GT5U/GT++, enhancing steam hatches, auto-input, cooling distribution |

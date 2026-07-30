@@ -1,17 +1,17 @@
 # Multiblock Machines Overview
 
-The GTSR mod includes a total of **19 multiblock machines**, belonging to **2 major base class systems**. This page provides an overview table, classification descriptions, a glossary, and general specifications. For detailed parameters of each machine, please refer to the corresponding detail page.
+The GTSR mod includes a total of **20 multiblock machines**, belonging to **2 major base class systems**. This page provides an overview table, classification descriptions, a glossary, and general specifications. For detailed parameters of each machine, please refer to the corresponding detail page.
 
 ## 1. Overview
 
-The 19 multiblock machines are divided into two major systems by base class:
+The 20 multiblock machines are divided into two major systems by base class:
 
 - **MTESteamMultiBlockBase System (9 machines)**: Steam consumption machines that use steam as their primary energy source, supporting 4x speed acceleration with superheated steam. See [Steam Base Machines](Steam-Base-Machines_EN).
-- **MTEEnhancedMultiBlockBase System (10 machines)**: Enhanced machines, most of which do not directly consume steam (unless specifically noted), featuring more complex operating mechanisms. See [Enhanced Machines](Enhanced-Machines_EN).
+- **MTEEnhancedMultiBlockBase System (11 machines)**: Enhanced machines, most of which do not directly consume steam (unless specifically noted), featuring more complex operating mechanisms. See [Enhanced Machines](Enhanced-Machines_EN).
 
 ## 2. Overview Table
 
-The table below lists the core parameters of all 19 multiblock machines. Click the class name to jump to the corresponding detail page.
+The table below lists the core parameters of all 20 multiblock machines. Click the class name to jump to the corresponding detail page.
 
 | # | Class Name | Chinese Name | English Name | Size | Base Class | Tier | Steam Type | RecipeMap | Parallel Count |
 |---|---|---|---|---|---|---|---|---|---|
@@ -34,6 +34,7 @@ The table below lists the core parameters of all 19 multiblock machines. Click t
 | 17 | [MTEAirCompressor](Steam-Base-Machines_EN#7-air-compressor) | 空气压缩机 | Air Compressor | 5×4×3 | SteamMultiBase | Bronze/Steel | Normal Steam | airCompressorRecipes | 1/4 |
 | 18 | [MTEAtmosphericCentrifuge](Steam-Base-Machines_EN#8-atmospheric-centrifuge) | 空气离心机 | Atmospheric Centrifuge | 7×4×7 | SteamMultiBase | Bronze/Steel | Normal Steam | atmosphericCentrifugeRecipes | 4/16 |
 | 19 | [MTESteamSingularityCompressor](Steam-Base-Machines_EN#9-steam-singularity-compressor) | 蒸汽奇点压缩机 | Steam Singularity Compressor | 11×11×11 | SteamMultiBase | Steel | Normal Steam | steamSingularityCompressorRecipes | N/A |
+| 20 | [MTEReinforcedBrickBlastFurnace](Enhanced-Machines_EN#11-reinforced-brick-blast-furnace) | 加固砖高炉 | Reinforced Brick Blast Furnace | 3×3×5 | Enhanced | Single-tier | No power required | primitiveBlastRecipes | 1-4 |
 
 ## 3. Classification Description
 
@@ -47,7 +48,7 @@ Steam consumption multiblock machines that use steam as their primary energy sou
 
 Included machines: [Singularity Drilling Hub](Steam-Base-Machines_EN#1-singularity-drilling-hub), [Steam Fluid Drill](Steam-Base-Machines_EN#2-steam-fluid-drill), [Crust Steam Borer](Steam-Base-Machines_EN#3-crust-steam-borer), [Singularity Crust Steam Borer](Steam-Base-Machines_EN#4-singularity-crust-steam-borer), [Vein Steam Pyrolyzer](Steam-Base-Machines_EN#5-vein-steam-pyrolyzer), [Large Steam Furnace](Steam-Base-Machines_EN#6-large-steam-furnace), [Air Compressor](Steam-Base-Machines_EN#7-air-compressor), [Atmospheric Centrifuge](Steam-Base-Machines_EN#8-atmospheric-centrifuge), [Steam Singularity Compressor](Steam-Base-Machines_EN#9-steam-singularity-compressor).
 
-### MTEEnhancedMultiBlockBase System (10 machines)
+### MTEEnhancedMultiBlockBase System (11 machines)
 
 Enhanced multiblock machines, most of which do not directly consume steam (unless specifically noted), featuring more complex operating mechanisms. Core features:
 
@@ -55,7 +56,7 @@ Enhanced multiblock machines, most of which do not directly consume steam (unles
 - **Complex Mechanisms**: Includes advanced features such as heat systems, catalyst grading, hub-node transmission, dynamic RecipeMap, etc.
 - **Special Power Supply**: Siemens-Martin Furnace requires superheated steam, Ammonia Plant requires steam + refinery gas, Kinetic Processing Array requires superheated steam, Gear Steam Compressor consumes normal steam to produce superheated steam.
 
-Included machines: [Steam Hub Array](Enhanced-Machines_EN#1-steam-hub-array), [Water Hub Array](Enhanced-Machines_EN#2-water-hub-array), [Large Coke Oven](Enhanced-Machines_EN#3-large-coke-oven), [Siemens-Martin Furnace](Enhanced-Machines_EN#4-siemens-martin-furnace), [Large Geothermal Steam Boiler](Enhanced-Machines_EN#5-large-geothermal-steam-boiler), [Mega Steam Turbine Array](Enhanced-Machines_EN#6-mega-steam-turbine-array), [Large Solar Overpressure Array](Enhanced-Machines_EN#7-large-solar-overpressure-array), [Kinetic Processing Array](Enhanced-Machines_EN#8-kinetic-processing-array), [Gear Steam Compressor](Enhanced-Machines_EN#9-gear-steam-compressor), [Ammonia Plant](Enhanced-Machines_EN#10-ammonia-plant).
+Included machines: [Steam Hub Array](Enhanced-Machines_EN#1-steam-hub-array), [Water Hub Array](Enhanced-Machines_EN#2-water-hub-array), [Large Coke Oven](Enhanced-Machines_EN#3-large-coke-oven), [Siemens-Martin Furnace](Enhanced-Machines_EN#4-siemens-martin-furnace), [Large Geothermal Steam Boiler](Enhanced-Machines_EN#5-large-geothermal-steam-boiler), [Mega Steam Turbine Array](Enhanced-Machines_EN#6-mega-steam-turbine-array), [Large Solar Overpressure Array](Enhanced-Machines_EN#7-large-solar-overpressure-array), [Kinetic Processing Array](Enhanced-Machines_EN#8-kinetic-processing-array), [Gear Steam Compressor](Enhanced-Machines_EN#9-gear-steam-compressor), [Ammonia Plant](Enhanced-Machines_EN#10-ammonia-plant), [Reinforced Brick Blast Furnace](Enhanced-Machines_EN#11-reinforced-brick-blast-furnace).
 
 ## 4. Glossary
 
@@ -110,7 +111,7 @@ See [Steam Base Machines (9 machines)](Steam-Base-Machines_EN), including:
 
 ### EnhancedMultiBlockBase System
 
-See [Enhanced Machines (10 machines)](Enhanced-Machines_EN), including:
+See [Enhanced Machines (11 machines)](Enhanced-Machines_EN), including:
 
 - [Steam Hub Array](Enhanced-Machines_EN#1-steam-hub-array)
 - [Water Hub Array](Enhanced-Machines_EN#2-water-hub-array)
@@ -122,6 +123,7 @@ See [Enhanced Machines (10 machines)](Enhanced-Machines_EN), including:
 - [Kinetic Processing Array](Enhanced-Machines_EN#8-kinetic-processing-array)
 - [Gear Steam Compressor](Enhanced-Machines_EN#9-gear-steam-compressor)
 - [Ammonia Plant](Enhanced-Machines_EN#10-ammonia-plant)
+- [Reinforced Brick Blast Furnace](Enhanced-Machines_EN#11-reinforced-brick-blast-furnace)
 
 ---
 

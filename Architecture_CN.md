@@ -9,7 +9,7 @@
 1. [项目架构概述](#1-项目架构概述)
 2. [源码包结构](#2-源码包结构)
 3. [核心基类体系](#3-核心基类体系)
-4. [机器列表（19 台）](#4-机器列表19-台)
+4. [机器列表（20 台）](#4-机器列表20-台)
 5. [RecipeMap 列表（9 个）](#5-recipemap-列表9-个)
 6. [Mixin 列表（9 个）](#6-mixin-列表9-个)
 7. [Hub-Node 系统架构](#7-hub-node-系统架构)
@@ -72,9 +72,9 @@ com.miaokatze.gtsr/
 │   │   ├── SteamEntangledSingularity.java — 蒸汽纠缠奇点
 │   │   └── VeinPyrolyzerChip.java       — 矿脉裂解器芯片 T1/T2/T3
 │   │
-│   ├── machine/                         # 机器实现（19 台多方块 + 2 单方块节点）
+│   ├── machine/                         # 机器实现（20 台多方块 + 2 单方块节点）
 │   │   ├── [9 台 SteamMultiBlockBase 体系机器]
-│   │   ├── [10 台 EnhancedMultiBlockBase 体系机器]
+│   │   ├── [11 台 EnhancedMultiBlockBase 体系机器]
 │   │   ├── MTESingularityMinerNode.java — 奇点采矿节点
 │   │   └── MTESingularityDrillingNode.java — 奇点钻井节点
 │   │
@@ -128,7 +128,7 @@ com.miaokatze.gtsr/
 
 ## 3. 核心基类体系
 
-GTSR 的 19 台多方块机器分为两大体系，分别继承自不同的基类。
+GTSR 的 20 台多方块机器分为两大体系，分别继承自不同的基类。
 
 ### A. MTESteamMultiBlockBase 体系（9 台）— 双级蒸汽多方块
 
@@ -160,7 +160,7 @@ MTESteamMultiBlockBase<T> (GT5U v2.9.0)
 | 冷却产物（过热） | 推入耐压冷却仓（1:1 比率） |
 | 冷却产物（普通） | 累积后产出冷却水（160 蒸汽:1 水） |
 
-### B. MTEEnhancedMultiBlockBase 体系（10 台）— 增强多方块
+### B. MTEEnhancedMultiBlockBase 体系（11 台）— 增强多方块
 
 继承自 GTNH 的 `MTEEnhancedMultiBlockBase<T>`，支持钢级/多级 overclock，不使用蒸汽消耗机制（除特殊说明外）。
 
@@ -176,7 +176,8 @@ MTEEnhancedMultiBlockBase<T> (GTNH)
 ├── MTELargeSolarOverpressureArray 大型太阳能超压阵列 (LSOA)
 ├── MTEKineticProcessingArray   动力加工阵列 (KPA)
 ├── MTEGearSteamCompressor      自驱式机械蒸汽压缩机 (GSC)
-└── MTEAmmoniaPlant             制氨工厂 (AP)
+├── MTEAmmoniaPlant             制氨工厂 (AP)
+└── MTEReinforcedBrickBlastFurnace 加固砖高炉 (RBBF)
 ```
 
 ### 单方块节点体系
@@ -197,9 +198,9 @@ MetaTileEntity (GregTech)
 
 ---
 
-## 4. 机器列表（19 台）
+## 4. 机器列表（20 台）
 
-下表列出全部 19 台多方块机器，含中文名、英文名、缩写、基类与等级数。
+下表列出全部 20 台多方块机器，含中文名、英文名、缩写、基类与等级数。
 
 | # | 类名 | 中文名 | 英文名 | 缩写 | 基类 | 等级数 |
 |---|---|---|---|---|---|---|
@@ -222,8 +223,9 @@ MetaTileEntity (GregTech)
 | 17 | MTEAirCompressor | 空气压缩机 | Air Compressor | AC | SteamMultiBase | 2 |
 | 18 | MTEAtmosphericCentrifuge | 空气离心机 | Atmospheric Centrifuge | ATC | SteamMultiBase | 2 |
 | 19 | MTESteamSingularityCompressor | 蒸汽奇点压缩机 | Steam Singularity Compressor | SSC | SteamMultiBase | 1 |
+| 20 | MTEReinforcedBrickBlastFurnace | 加固砖高炉 | Reinforced Brick Blast Furnace | RBBF | Enhanced | 1 |
 
-> **统计：** Enhanced 体系 10 台 + SteamMultiBase 体系 9 台 = 19 台多方块机器。另有 4 个缓存节点 + 2 个远程工作节点 = 6 个单方块节点。
+> **统计：** Enhanced 体系 11 台 + SteamMultiBase 体系 9 台 = 20 台多方块机器。另有 4 个缓存节点 + 2 个远程工作节点 = 6 个单方块节点。
 
 ---
 

@@ -9,7 +9,7 @@ This page provides an architecture overview of the GTSR project, for agents or d
 1. [Project Architecture Overview](#1-project-architecture-overview)
 2. [Source Package Structure](#2-source-package-structure)
 3. [Core Base Class Hierarchy](#3-core-base-class-hierarchy)
-4. [Machine List (19)](#4-machine-list-19)
+4. [Machine List (20)](#4-machine-list-20)
 5. [RecipeMap List (9)](#5-recipemap-list-9)
 6. [Mixin List (9)](#6-mixin-list-9)
 7. [Hub-Node System Architecture](#7-hub-node-system-architecture)
@@ -72,9 +72,9 @@ com.miaokatze.gtsr/
 │   │   ├── SteamEntangledSingularity.java — Steam entangled singularity
 │   │   └── VeinPyrolyzerChip.java       — Vein pyrolyzer chip T1/T2/T3
 │   │
-│   ├── machine/                         # Machine implementations (19 multiblocks + 2 single-block nodes)
+│   ├── machine/                         # Machine implementations (20 multiblocks + 2 single-block nodes)
 │   │   ├── [9 SteamMultiBlockBase-system machines]
-│   │   ├── [10 EnhancedMultiBlockBase-system machines]
+│   │   ├── [11 EnhancedMultiBlockBase-system machines]
 │   │   ├── MTESingularityMinerNode.java — Singularity Miner Node
 │   │   └── MTESingularityDrillingNode.java — Singularity Drilling Node
 │   │
@@ -128,7 +128,7 @@ com.miaokatze.gtsr/
 
 ## 3. Core Base Class Hierarchy
 
-The 19 multiblock machines of GTSR fall into two major systems, inheriting from different base classes.
+The 20 multiblock machines of GTSR fall into two major systems, inheriting from different base classes.
 
 ### A. MTESteamMultiBlockBase System (9 machines) — Dual-tier Steam Multiblock
 
@@ -160,7 +160,7 @@ MTESteamMultiBlockBase<T> (GT5U v2.9.0)
 | Cooling Products (superheated) | Pushed to pressure cooling hatch (1:1 ratio) |
 | Cooling Products (normal) | Accumulated then produces cooling water (160 steam : 1 water) |
 
-### B. MTEEnhancedMultiBlockBase System (10 machines) — Enhanced Multiblock
+### B. MTEEnhancedMultiBlockBase System (11 machines) — Enhanced Multiblock
 
 Inherits from GTNH's `MTEEnhancedMultiBlockBase<T>`, supports Steel-tier/multi-tier overclock, does not use the steam consumption mechanism (unless specifically noted).
 
@@ -176,7 +176,8 @@ MTEEnhancedMultiBlockBase<T> (GTNH)
 ├── MTELargeSolarOverpressureArray Large Solar Overpressure Array (LSOA)
 ├── MTEKineticProcessingArray   Kinetic Processing Array (KPA)
 ├── MTEGearSteamCompressor      Gear Steam Compressor (GSC)
-└── MTEAmmoniaPlant             Ammonia Plant (AP)
+├── MTEAmmoniaPlant             Ammonia Plant (AP)
+└── MTEReinforcedBrickBlastFurnace Reinforced Brick Blast Furnace (RBBF)
 ```
 
 ### Single-block Node System
@@ -197,9 +198,9 @@ MetaTileEntity (GregTech)
 
 ---
 
-## 4. Machine List (19)
+## 4. Machine List (20)
 
-The table below lists all 19 multiblock machines, including Chinese name, English name, abbreviation, base class, and tier count.
+The table below lists all 20 multiblock machines, including Chinese name, English name, abbreviation, base class, and tier count.
 
 | # | Class | Chinese Name | English Name | Abbr. | Base Class | Tiers |
 |---|---|---|---|---|---|---|
@@ -222,8 +223,9 @@ The table below lists all 19 multiblock machines, including Chinese name, Englis
 | 17 | MTEAirCompressor | 空气压缩机 | Air Compressor | AC | SteamMultiBase | 2 |
 | 18 | MTEAtmosphericCentrifuge | 空气离心机 | Atmospheric Centrifuge | ATC | SteamMultiBase | 2 |
 | 19 | MTESteamSingularityCompressor | 蒸汽奇点压缩机 | Steam Singularity Compressor | SSC | SteamMultiBase | 1 |
+| 20 | MTEReinforcedBrickBlastFurnace | 加固砖高炉 | Reinforced Brick Blast Furnace | RBBF | Enhanced | 1 |
 
-> **Statistics:** Enhanced system 10 machines + SteamMultiBase system 9 machines = 19 multiblock machines. Additionally, 4 cache nodes + 2 remote worker nodes = 6 single-block nodes.
+> **Statistics:** Enhanced system 11 machines + SteamMultiBase system 9 machines = 20 multiblock machines. Additionally, 4 cache nodes + 2 remote worker nodes = 6 single-block nodes.
 
 ---
 

@@ -136,6 +136,17 @@ Buttons on the right of each row:
 
 Renaming works the same as in the cache hub terminal. Custom names also appear in the WAILA tooltip header and the node's own GUI title (v1.8.3).
 
+#### 5.2.1 Node Teleportation (Phase Teleport)
+
+Each bound node row in the drilling hub status terminal also provides a **teleport button** that instantly moves the player to the corresponding node:
+
+- **Target location**: Directly above the node block at y+1. If that position is unsafe (not air or no solid ground below), the search continues upward for the nearest safe air block.
+- **Dimensional support**: Same-dimension teleport closes the GUI and sets the player position directly; cross-dimensional travel uses the GT5U dimension transfer helper, automatically dismounting, loading chunks, and syncing state.
+- **Singularity cost**: 1 Steam Entangled Singularity is consumed from the player's main inventory **only after** a safe landing spot is found. If no safe spot is found or the player has no singularity, no teleport occurs.
+- **No cooldown**: Each click is evaluated independently with no extra cooldown.
+
+> ℹ️ **Note**: This feature is currently only available through the Singularity Drilling Hub status terminal, allowing players to quickly reach remote working nodes.
+
 ---
 
 ## 6. Transfer Mechanism
