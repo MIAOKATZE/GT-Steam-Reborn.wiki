@@ -326,6 +326,8 @@
 
 **内置洁净室**：KineticCleanroom（cleanness=10000），无需外接洁净室即可处理需洁净度的配方。
 
+**Crafting/ME 输入兼容**：支持 Crafting Input Bus/Buffer/Proxy（ME），并将电解、离心、化学反应配方映射为多方块兼容配方表。
+
 **仅过热蒸汽**：必须供给过热蒸汽，通过 PressureSteamInput 输入，PressureSteamCooling 冷却。
 
 > **提示：** 蒸汽消耗率随 Tier 提升而降低（LV=4.0× → ZPM=0.1×），鼓励提升 Tier 运行以降低蒸汽成本。

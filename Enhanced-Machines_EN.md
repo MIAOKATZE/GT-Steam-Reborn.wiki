@@ -326,6 +326,8 @@ The Kinetic Processing Array is a general-purpose recipe processing machine that
 
 **Built-in Cleanroom**: KineticCleanroom (cleanness=10000), no external cleanroom needed for recipes requiring cleanliness.
 
+**Crafting/ME Input Compatibility**: Supports Crafting Input Bus/Buffer/Proxy (ME), and maps Electrolyzer, Centrifuge, and Chemical Reactor recipes to multiblock-compatible recipe maps.
+
 **Superheated Steam Only**: Must be supplied with superheated steam, input via PressureSteamInput, cooled via PressureSteamCooling.
 
 > **Tip:** Steam consumption rate decreases with Tier (LV=4.0× → ZPM=0.1×), encouraging higher-Tier operation to reduce steam costs.
