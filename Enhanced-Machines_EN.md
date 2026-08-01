@@ -324,6 +324,8 @@ The Kinetic Processing Array is a general-purpose recipe processing machine that
 
 **Steam Consumption**: Indexed by mMachineTier; LV is most expensive (4.0×), LuV/ZPM cheapest (0.1×). Encourages high-Tier operation.
 
+**Temporary Recipe Voltage Boost**: Right-click the controller with a Steam Entanglement Node to raise the recipe voltage limit by one tier for 1200 seconds.
+
 **Built-in Cleanroom**: KineticCleanroom (cleanness=10000), no external cleanroom needed for recipes requiring cleanliness.
 
 **Crafting/ME Input Compatibility**: Supports Crafting Input Bus/Buffer/Proxy (ME), and maps Electrolyzer, Centrifuge, and Chemical Reactor recipes to multiblock-compatible recipe maps.

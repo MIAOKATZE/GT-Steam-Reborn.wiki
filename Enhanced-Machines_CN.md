@@ -324,6 +324,8 @@
 
 **蒸汽消耗**：按 mMachineTier 索引，LV 最贵（4.0×），LuV/ZPM 最便宜（0.1×）。鼓励高 Tier 运行。
 
+**临时配方电压提升**：手持蒸汽纠缠节点右击控制器，可将配方电压上限提高一级，持续 1200 秒。
+
 **内置洁净室**：KineticCleanroom（cleanness=10000），无需外接洁净室即可处理需洁净度的配方。
 
 **Crafting/ME 输入兼容**：支持 Crafting Input Bus/Buffer/Proxy（ME），并将电解、离心、化学反应配方映射为多方块兼容配方表。
