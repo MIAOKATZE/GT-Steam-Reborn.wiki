@@ -281,7 +281,7 @@ The Gear Steam Compressor (GSC, 自驱式机械蒸汽压缩机) compresses regul
 | RecipeMap Registration | `src/main/java/com/miaokatze/gtsr/api/recipe/GTSRRecipeMaps.java` |
 | Recipe Loading | `src/main/java/com/miaokatze/gtsr/loader/GTSRRecipeLoader.java` |
 | Registration Timing | PostInit phase (`GTSRRecipeLoader.run()`) |
-| Registration Order | Coke Oven → Siemens-Martin → Ammonia → Air Compressor → Centrifuge → Chips → Catalysts → Cache Nodes → Remote Nodes → Workbench Recipes → Assembler Recipes → Hatch Recipes → Singularity Compressor Pseudo-recipe → Geothermal Boiler Pseudo-recipe → Fluid Drill Pseudo-recipe → Gear Compressor Pseudo-recipe |
+| Registration Order | Coke Oven → Siemens-Martin → Ammonia → Air Compressor → Centrifuge → Chips → Catalysts → Cache Nodes → Remote Nodes → Workbench Recipes → Assembler Recipes → Hatch Recipes → Distilled Water Hatch Recipe → Singularity Compressor Pseudo-recipe → Geothermal Boiler Pseudo-recipe → Fluid Drill Pseudo-recipe → Gear Compressor Pseudo-recipe |
 
 ### 11.2 Null Safety Mechanism
 

@@ -12,9 +12,9 @@
 
 ## 项目简介 / Introduction
 
-GT-Steam-Reborn (GTSR) 是一个 GregTech New Horizons (GTNH) 扩展模组，**补充蒸汽时代并显著拓展蒸汽用途**，提供 20 台多方块蒸汽机器、6 个单方块节点、15 种仓室、3 种存储单元、9 个 RecipeMap 与 9 个 Mixin 机制，以及一套枢纽-节点绑定系统。它填补了 GTNH 蒸汽阶段到电力阶段之间的玩法空白，让蒸汽成为一条可行且有深度的进阶路线，而非过渡阶段。
+GT-Steam-Reborn (GTSR) 是一个 GregTech New Horizons (GTNH) 扩展模组，**补充蒸汽时代并显著拓展蒸汽用途**，提供 20 台多方块蒸汽机器、6 个单方块节点、16 种仓室、3 种存储单元、9 个 RecipeMap 与 9 个 Mixin 机制，以及一套枢纽-节点绑定系统。它填补了 GTNH 蒸汽阶段到电力阶段之间的玩法空白，让蒸汽成为一条可行且有深度的进阶路线，而非过渡阶段。
 
-GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplements the Steam Age and significantly expands steam usage**, providing 20 multiblock steam machines, 6 single-block nodes, 15 hatches, 3 storage units, 9 RecipeMaps, 9 Mixin mechanisms, and a Hub-Node binding system. It fills the gameplay gap between the steam age and the electric age in GTNH, making steam a viable and deep progression path rather than a transient phase.
+GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplements the Steam Age and significantly expands steam usage**, providing 20 multiblock steam machines, 6 single-block nodes, 16 hatches, 3 storage units, 9 RecipeMaps, 9 Mixin mechanisms, and a Hub-Node binding system. It fills the gameplay gap between the steam age and the electric age in GTNH, making steam a viable and deep progression path rather than a transient phase.
 
 > ⚠️ 这是一个非官方模组，请避免在 GTNH 官方论坛讨论。  
 > ⚠️ This is an unofficial mod. Please avoid discussing it in official GTNH forums.
@@ -79,7 +79,7 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 | 🔗 Hub-Node 系统 / Hub-Node System | 3 个枢纽 + 6 个节点，跨区块/跨维度流体传输与远程采矿钻井 / 3 hubs + 6 nodes, cross-chunk/dimensional fluid transfer and remote mining/drilling |
 | ⚡ 过热蒸汽加速 / Superheated Steam Acceleration | 消耗 4 倍蒸汽、处理时间 ÷4（4 倍速），冷却产物自动分配 / Consumes 4x steam, processing time ÷4 (4x speed), cooling products auto-distributed |
 | 🔧 9 个 Mixin 机制 / 9 Mixin Mechanisms | 注入 GT5U/GT++，增强蒸汽仓室、自动输入、冷却分配 / Injected into GT5U/GT++, enhancing steam hatches, auto-input, cooling distribution |
-| 📦 15 种仓室 / 15 Hatches | 蒸汽输入/输出/冷却、耐压系列、枢纽专用仓室 / Steam input/output/cooling, pressure series, hub-specific hatches |
+| 📦 16 种仓室 / 16 Hatches | 蒸汽输入/输出/冷却、耐压系列、枢纽专用仓室、蒸馏水仓 / Steam input/output/cooling, pressure series, hub-specific hatches, distilled water hatch |
 | 🧪 9 个 RecipeMap / 9 RecipeMaps | 自定义配方映射，含 NEI 伪配方与特殊格式化器 / Custom recipe maps, including NEI pseudo-recipes and special formatters |
 
 ---

@@ -4,7 +4,7 @@
 
 **GT-Steam-Reborn (GTSR)** is a GregTech New Horizons (GTNH) expansion mod that **supplements the Steam Age and significantly expands steam usage**.
 
-The mod provides 20 multiblock steam machines, 6 single-block nodes, 15 hatches, 3 storage units, 9 RecipeMaps, 9 Mixin mechanisms, and a Hub-Node binding system. It fills the gameplay gap between the steam age and the electric age in GTNH, making steam a viable and deep progression path rather than a transient phase.
+The mod provides 20 multiblock steam machines, 6 single-block nodes, 16 hatches, 3 storage units, 9 RecipeMaps, 9 Mixin mechanisms, and a Hub-Node binding system. It fills the gameplay gap between the steam age and the electric age in GTNH, making steam a viable and deep progression path rather than a transient phase.
 
 - 20 multiblock machines cover smelting, compressing, coking, steelmaking, geothermal, turbines, solar, kinetic processing, ammonia, primitive blast furnace, drilling, and more
 - 3 hubs (Steam / Water / Singularity Drilling) + 6 nodes (Steam Cache / Reinforced Steam / Overpressure Steam / Water Cache / Miner / Drilling), enabling cross-chunk/dimensional fluid transfer and remote work

@@ -186,7 +186,7 @@
 | 基础配方时间 | 60 ticks / 加热 200(Bronze)/100(Steel) ticks |
 | 岩浆消耗/次 | 1,000 mB |
 | 蒸汽/水比 | 160:1 |
-| 结垢 | CALCIFICATION_DECAY_FACTOR=2.333，CALCIFICATION_DELAY_TICKS=72,000（普通水才结垢，Bronze 10h/Steel 5h 满） |
+| 结垢 | 延迟 1 小时（CALCIFICATION_DELAY_TICKS=72,000）；Bronze 12h / Steel 4h / Steel+过热芯片 2h 满垢；满垢后产出降至 1%，每 10 分钟向所有者发送提醒；蒸馏水不结垢 |
 | RecipeMap | GTSRRecipeMaps.geothermalSteamBoilerRecipes |
 | 副产物（无芯片 9 种） | 黑曜石 45% / 灰烬 15% / 硫 10% / 钽铁矿粉 8% / 氧化铝粉 6% / 铜 2% / 锡 1% / 银 0.5% / 金 0.35% |
 | 副产物（有芯片 12 种） | 额外+磷 0.1% / 金红石粉 0.05% / 白钨矿粉 0.02% |
@@ -198,7 +198,7 @@
 
 **产出**：Bronze 最高 60,000 L/s，Steel 最高 150,000 L/s。每次消耗 1,000 mB 岩浆，基础配方时间 60 ticks。
 
-**结垢机制**：使用普通水会结垢，CALCIFICATION_DELAY_TICKS=72,000（1 小时）。Bronze 10 小时满垢，Steel 5 小时满垢。使用蒸馏水不结垢。
+**结垢机制**：使用普通水会结垢，延迟 1 小时（CALCIFICATION_DELAY_TICKS=72,000）。Bronze 12 小时满垢，Steel 4 小时满垢，Steel 装入过热芯片 2 小时满垢。满垢后蒸汽产出降至 1%，并每 10 分钟向所有者发送聊天窗提醒。使用蒸馏水不结垢。
 
 **副产物**：无芯片时产出 9 种副产物（黑曜石 45% 为主）。装入 GeothermalOverheatChip（仅 Steel）后额外产出 3 种稀有副产物（磷、金红石粉、白钨矿粉），共 12 种。
 
@@ -266,10 +266,10 @@
 | 结构尺寸 | 13×4×13 |
 | Tier | 3-tier：Bronze(1) / Steel(2) / Nickel(3) |
 | 蒸汽产出类型 | Bronze/Steel=普通 / Nickel=超热蒸汽 |
-| 基础产出 | T1=24,000 L/s / T2,T3=60,000 L/s |
+| 基础产出 | T1=24,000 L/s / T2,T3=60,000 L/s（最大增幅产出 T1=72,000 / T2,T3=180,000 L/s） |
 | 蒸汽/水比 | 160:1 |
-| 结垢 | T1=24h, T2=12h, T3=8h（满）；蒸馏水不结垢；CALCIFICATION_FACTOR=3 |
-| 太阳能助推器 | HP_Solar +2.0x，Bronze_Boiler_Solar +1.0x（最多 3.0x） |
+| 结垢 | 延迟 1 小时；T1=12h, T2=4h, T3=2h（满）；满垢后产出降至 1%，每 10 分钟向所有者发送提醒；蒸馏水不结垢 |
+| 太阳能锅炉增幅 | 控制器槽位放置单方块太阳能锅炉：高级太阳能锅炉（Advanced Solar Boiler）每满组 64 台 +2.0x，简单太阳能锅炉（Simple Solar Boiler）每满组 64 台 +1.0x（最多 3.0x） |
 | 导体 tier | Electrum(Metal6:10) / Gold(金块) / Aluminium(Metal5:4) |
 | 玻璃 tier | 普通玻璃 / GT5U 强化玻璃(sBlockGlass1:10) |
 | 天气要求 | 需晴天+白天+见天 |
@@ -279,11 +279,11 @@
 
 大型太阳能超压阵列利用太阳能蒸发水产出蒸汽，是环保的蒸汽源。需晴天、白天、见天（无遮挡）才能运行。
 
-**产出**：T1 产出 24,000 L/s 普通蒸汽，T2/T3 产出 60,000 L/s。Nickel tier（T3）直接产出超热蒸汽。
+**产出**：T1 产出 24,000 L/s 普通蒸汽，T2/T3 产出 60,000 L/s。Nickel tier（T3）直接产出超热蒸汽。搭配太阳能锅炉增幅（最多 3.0x）时，最大产出可达 T1=72,000 L/s、T2/T3=180,000 L/s。
 
-**太阳能助推器**：HP_Solar 提供 +2.0x 加成，Bronze_Boiler_Solar 提供 +1.0x，最多叠加至 3.0x。
+**太阳能锅炉增幅**：在 GUI 控制器槽位放置单方块太阳能锅炉即可增幅蒸汽产出——高级太阳能锅炉（Advanced Solar Boiler，即 HP Solar Boiler）每满组 64 台 +2.0x，简单太阳能锅炉（Simple Solar Boiler，即 Bronze Solar Boiler）每满组 64 台 +1.0x，最多叠加至 3.0x。
 
-**结垢**：使用普通水会结垢，T1 24 小时满垢，T2 12 小时，T3 8 小时。蒸馏水不结垢。可在 GUI 内手动除钙。
+**结垢**：使用普通水会结垢，延迟 1 小时后开始沉积；T1 12 小时满垢，T2 4 小时，T3 2 小时。满垢后蒸汽产出降至 1%，并每 10 分钟向所有者发送聊天窗提醒。蒸馏水不结垢。可在 GUI 内手动除钙。
 
 **导体与玻璃**：结构需配置导体方块（Electrum/Gold/Aluminium）和玻璃（普通或 GT5U 强化玻璃 sBlockGlass1:10）。
 

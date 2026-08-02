@@ -281,7 +281,7 @@ NEI 显示的配方为伪配方，实际机制如下：
 | RecipeMap 注册 | `src/main/java/com/miaokatze/gtsr/api/recipe/GTSRRecipeMaps.java` |
 | 配方加载 | `src/main/java/com/miaokatze/gtsr/loader/GTSRRecipeLoader.java` |
 | 注册时机 | PostInit 阶段（`GTSRRecipeLoader.run()`） |
-| 注册顺序 | 焦炉 → 平炉 → 制氨 → 空压机 → 离心机 → 芯片 → 催化剂 → 缓存节点 → 远程节点 → 工作台配方 → 组装机配方 → 仓室配方 → 奇点压缩机伪配方 → 地热锅炉伪配方 → 流体钻井伪配方 → 齿轮压缩机伪配方 |
+| 注册顺序 | 焦炉 → 平炉 → 制氨 → 空压机 → 离心机 → 芯片 → 催化剂 → 缓存节点 → 远程节点 → 工作台配方 → 组装机配方 → 仓室配方 → 蒸馏水仓配方 → 奇点压缩机伪配方 → 地热锅炉伪配方 → 流体钻井伪配方 → 齿轮压缩机伪配方 |
 
 ### 11.2 空值安全机制
 

@@ -186,7 +186,7 @@ The Siemens-Martin Furnace is the core machine for steelmaking and must be suppl
 | Base Recipe Time | 60 ticks / heating 200(Bronze)/100(Steel) ticks |
 | Lava Consumption per Operation | 1,000 mB |
 | Steam/Water Ratio | 160:1 |
-| Calcification | CALCIFICATION_DECAY_FACTOR=2.333, CALCIFICATION_DELAY_TICKS=72,000 (only normal water calcifies; Bronze 10h/Steel 5h full) |
+| Calcification | 1h delay (CALCIFICATION_DELAY_TICKS=72,000); Bronze 12h / Steel 4h / Steel+Overheat Chip 2h to full; output drops to 1% when fully calcified, owner reminded every 10 minutes; distilled water does not calcify |
 | RecipeMap | GTSRRecipeMaps.geothermalSteamBoilerRecipes |
 | Byproducts (no chip, 9 types) | Obsidian 45% / Ash 15% / Sulfur 10% / Tantalite Dust 8% / Alumina Dust 6% / Copper 2% / Tin 1% / Silver 0.5% / Gold 0.35% |
 | Byproducts (with chip, 12 types) | Additional + Phosphorus 0.1% / Rutile Dust 0.05% / Scheelite Dust 0.02% |
@@ -198,7 +198,7 @@ The Large Geothermal Steam Boiler consumes lava to produce steam and is the main
 
 **Output**: Bronze up to 60,000 L/s, Steel up to 150,000 L/s. Each operation consumes 1,000 mB of lava; base recipe time 60 ticks.
 
-**Calcification Mechanism**: Using normal water causes calcification; CALCIFICATION_DELAY_TICKS=72,000 (1 hour). Bronze fills with calcification in 10 hours, Steel in 5 hours. Using distilled water does not calcify.
+**Calcification Mechanism**: Using normal water causes calcification, with a 1-hour delay (CALCIFICATION_DELAY_TICKS=72,000). Bronze fills with calcification in 12 hours, Steel in 4 hours, and Steel with the Overheat Chip in 2 hours. When fully calcified, steam output drops to 1% and the owner receives a chat reminder every 10 minutes. Using distilled water does not calcify.
 
 **Byproducts**: Without a chip, produces 9 byproducts (Obsidian 45% as main). With GeothermalOverheatChip (Steel only), produces 3 additional rare byproducts (Phosphorus, Rutile Dust, Scheelite Dust), totaling 12.
 
@@ -266,10 +266,10 @@ The Mega Steam Turbine Array is GTSR's main power generation machine, supporting
 | Structure Size | 13×4×13 |
 | Tier | 3-tier: Bronze(1) / Steel(2) / Nickel(3) |
 | Steam Output Type | Bronze/Steel=Normal / Nickel=Superheated Steam |
-| Base Output | T1=24,000 L/s / T2,T3=60,000 L/s |
+| Base Output | T1=24,000 L/s / T2,T3=60,000 L/s (max boosted output T1=72,000 / T2,T3=180,000 L/s) |
 | Steam/Water Ratio | 160:1 |
-| Calcification | T1=24h, T2=12h, T3=8h (full); distilled water does not calcify; CALCIFICATION_FACTOR=3 |
-| Solar Booster | HP_Solar +2.0x, Bronze_Boiler_Solar +1.0x (up to 3.0x) |
+| Calcification | 1h delay; T1=12h, T2=4h, T3=2h (full); output drops to 1% when fully calcified, owner reminded every 10 minutes; distilled water does not calcify |
+| Solar Boiler Boost | Place single-block solar boilers in the controller slot: Advanced Solar Boiler +2.0x per full stack of 64, Simple Solar Boiler +1.0x per full stack of 64 (up to 3.0x) |
 | Conductor Tier | Electrum(Metal6:10) / Gold(Gold Block) / Aluminium(Metal5:4) |
 | Glass Tier | Normal Glass / GT5U Reinforced Glass (sBlockGlass1:10) |
 | Weather Requirement | Requires clear weather + daytime + sky visible |
@@ -279,11 +279,11 @@ The Mega Steam Turbine Array is GTSR's main power generation machine, supporting
 
 The Large Solar Overpressure Array uses solar energy to evaporate water and produce steam, an eco-friendly steam source. Requires clear weather, daytime, and sky visibility (no obstruction) to operate.
 
-**Output**: T1 produces 24,000 L/s normal steam, T2/T3 produce 60,000 L/s. Nickel tier (T3) directly produces superheated steam.
+**Output**: T1 produces 24,000 L/s normal steam, T2/T3 produce 60,000 L/s. Nickel tier (T3) directly produces superheated steam. With the solar boiler boost (up to 3.0x), max output reaches T1=72,000 L/s and T2/T3=180,000 L/s.
 
-**Solar Booster**: HP_Solar provides +2.0x bonus, Bronze_Boiler_Solar provides +1.0x, stacking up to 3.0x.
+**Solar Boiler Boost**: Place single-block solar boilers in the GUI controller slot to amplify steam output — the Advanced Solar Boiler (HP Solar Boiler) provides +2.0x per full stack of 64, while the Simple Solar Boiler (Bronze Solar Boiler) provides +1.0x per full stack of 64, stacking up to 3.0x.
 
-**Calcification**: Using normal water causes calcification; T1 fills in 24 hours, T2 in 12 hours, T3 in 8 hours. Distilled water does not calcify. Manual decalcification available in GUI.
+**Calcification**: Using normal water causes calcification after a 1-hour delay; T1 fills in 12 hours, T2 in 4 hours, T3 in 2 hours. When fully calcified, steam output drops to 1% and the owner receives a chat reminder every 10 minutes. Distilled water does not calcify. Manual decalcification is available in the GUI.
 
 **Conductor and Glass**: Structure requires conductor blocks (Electrum/Gold/Aluminium) and glass (normal or GT5U reinforced glass sBlockGlass1:10).
 
