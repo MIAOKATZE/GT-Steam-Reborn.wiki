@@ -228,6 +228,7 @@ Binding consumption is marked via the `gtsr.singularity_consumed` NBT tag, **nev
 | tier 1 (Reinforced I) | OreDrill1 | OilDrill2 | 16 |
 | tier 2 (Reinforced II) | OreDrill2 | OilDrill3 | 32 |
 | tier 3 (Reinforced III) | OreDrill3 | OilDrill4 | 64 |
+| tier 4 (Reinforced IV, Miner only) | OreDrill4 | — | 256 |
 
 > ⚠️ **Warning:** Upgrades must be done tier by tier (no skipping).
 
@@ -237,7 +238,7 @@ Binding consumption is marked via the `gtsr.singularity_consumed` NBT tag, **nev
 - Base consumption: 8,000 L/s (fixed cost for hub to stay active)
 - Each active working node consumes extra (by node tier):
   - Drilling Node: tier0=2000, tier1=6000, tier2=12000, tier3=20000 L/s
-  - Miner Node: tier0=2000, tier1=5000, tier2=12000, tier3=20000 L/s
+  - Miner Node: tier0=5000, tier1=10000, tier2=20000, tier3=80000, tier4=240000 L/s
 - **Note**: Steam is consumed only when the node is actually working. A non-working node (e.g. missing drilling pipe, not yet at bedrock) does not consume its share.
 - **No 4× speed bonus** (explicitly disabled)
 
@@ -249,19 +250,21 @@ Binding consumption is marked via the `gtsr.singularity_consumed` NBT tag, **nev
 
 1. Needs IC2 mining pipe (`miningPipe`) in the input slot
 2. Node drills downward, placing mining pipe tip (`miningPipeTip`)
-3. After reaching bedrock, scans ores within radius (by tier 24×24/48×48/64×64/96×96)
+3. After reaching bedrock, scans ores within radius (by tier 64×64/96×96/128×128/192×192/288×288)
 4. Uses FakePlayer to mine ores; drops are pushed to hub OutputBus
-5. Work cycle: 8s/5s/3s/1s (by tier)
-6. Fortune: normal ores 2/3/4/5, small ores 5/5/6/7
+5. Work cycle: 3s/1s/12t/6t/1t (by tier)
+6. Fortune: same for normal & small ores (6/7/8/9/12, by tier)
+7. **Chunk loading**: binding to a hub automatically force-loads the node's own and work-range chunks for stable remote operation
 
 By tier parameter table:
 
-| Tier | Mining Radius | Range | Fortune (normal) | Fortune (small vein) | Work Cycle | Steam Cost/tick |
-|---|---|---|---|---|---|---|
-| 0 (base) | 12 | 25×25 | 2 | 5 | 160t (8s) | 2,000 |
-| 1 (Reinforced I) | 24 | 49×49 | 3 | 5 | 100t (5s) | 5,000 |
-| 2 (Reinforced II) | 32 | 65×65 | 4 | 6 | 60t (3s) | 12,000 |
-| 3 (Reinforced III) | 48 | 97×97 | 5 | 7 | 20t (1s) | 20,000 |
+| Tier | Mining Radius | Range | Fortune | Work Cycle | Steam Cost L/s |
+|---|---|---|---|---|---|
+| 0 (base) | 32 | 64×64 | VI | 60t (3s) | 5,000 |
+| 1 (Reinforced I) | 48 | 96×96 | VII | 20t (1s) | 10,000 |
+| 2 (Reinforced II) | 64 | 128×128 | VIII | 12t | 20,000 |
+| 3 (Reinforced III) | 96 | 192×192 | IX | 6t | 80,000 |
+| 4 (Reinforced IV) | 144 | 288×288 | XII | 1t | 240,000 |
 
 ### 8.2 Singularity Drilling Node
 
@@ -273,6 +276,7 @@ By tier parameter table:
 6. Fluid lock: The fluid type of the first extraction is locked; only the same fluid is extracted afterwards
 7. Auto-disables and retracts mining pipe when fluid is depleted
 8. Output is pushed to hub OutputHatch
+9. **Chunk loading**: binding to a hub automatically force-loads the node's own and work-range chunks for stable remote operation
 
 By tier parameter table:
 
