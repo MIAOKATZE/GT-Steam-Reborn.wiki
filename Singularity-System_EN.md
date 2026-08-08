@@ -32,7 +32,7 @@ The seven parameters are stored in the `gtsrSingularity` compound tag of the til
 | Duration | `duration` | int | Lifetime in ticks; `NA` means infinite (-1) | NA → -1; otherwise [1, 360000] |
 | Attribute | `attribute` | int | Special state (see [Section 3](#3-special-states)) | null=-1 / onlypull=-2 / nullplus=-3 / nature=-4; otherwise [0, 999] |
 | Color | `color` | string | One of 16 vanilla dye colors, visual only | Default `white` |
-| FX Radius | `fxRadius` | double | Light sheet/glow visual radius, independent of absorption radius | [0.5, 128], default 10 (command default 2) |
+| FX Radius | `fxRadius` | double | Light sheet/glow visual radius, independent of absorption radius | [0.5, 128], default 10 (command default 10) |
 
 ## 3. Special States
 
@@ -52,6 +52,7 @@ The seven parameters are stored in the `gtsrSingularity` compound tag of the til
   - Light sheet = 1.5 × glow = fxRadius × 0.3 × af
   - Accretion disk = 6 + glow (`nullplus` state: 3 + glow)
   - Arc endpoint = absorption range (`range` × af, unchanged)
+  - Particle scaling (v1.10.35): accretion disk particle size = original × (1 + min(fxRadius, 30) / 30 × 2) — capped at 3× when fxRadius = 30, flat above 30; `GTSRSingularityFX.spawnDisk` gained a `scaleFactor` parameter, computed and passed by `SingularityClientFXHandler`
 - Reference visuals at fxRadius = 10: glow 2 / light sheet 3 / accretion disk 8 blocks, roughly matching the old default look.
 - v1.10.35 background: the FX base is compressed to fxRadius × 0.2, removing the former ~8× overall magnification (the v1.10.34 "light sheet ×200%, glow ×100%" conversion is deprecated); machine-side FX radii were scaled down accordingly (see Section 5), so same-parameter visuals are significantly smaller.
 - Active factor af: 1.0 for infinite (NA) singularities; for finite lifetimes it is 1.0 for the first 80% of the lifetime, then linearly decays to 0 over the final 20%, and is 0 after expiry.
@@ -62,14 +63,14 @@ Parameter combinations currently used by GTSR machines (column order: range / sp
 
 | Usage | Range | Speed | Damage | Duration | Special State | Color | FX Radius |
 |---|---|---|---|---|---|---|---|
-| SSE (Steam Singularity Entangler) | 9 | 0 | 0 | NA | null | white | 5 |
-| CSC (Critical Singularity Compressor) | 9 | 0 | 0 | NA | null | gray | 5 |
-| DSM left (Dense State Steam Manipulator) | 14 | 0 | 0 | NA | nullplus | white | 3 |
-| DSM right (Dense State Steam Manipulator) | 8 | 0 | 0 | NA | nullplus | gray | 2 |
-| CMA basic | 6 | 0 | 1 | NA | onlypull | black | 2 |
-| CMA steam entangled | 8 | 0 | 2 | NA | onlypull | black | 2.5 |
-| CMA critical | 12 | 0 | 4 | NA | onlypull | black | 3 |
-| Natural spawn (WorldGenRunawaySingularity, overworld + nether, ~1 per 24×24 = 576 chunks) | 8–16 | 1–3 | 0 | NA | nature | white | 2.5 |
+| SSE (Steam Singularity Entangler) | 9 | 0 | 0 | NA | null | white | 40 |
+| CSC (Critical Singularity Compressor) | 9 | 0 | 0 | NA | null | gray | 40 |
+| DSM left (Dense State Steam Manipulator) | 14 | 0 | 0 | NA | nullplus | white | 30 |
+| DSM right (Dense State Steam Manipulator) | 8 | 0 | 0 | NA | nullplus | gray | 10 |
+| CMA basic | 6 | 0 | 1 | NA | onlypull | black | 10 |
+| CMA steam entangled | 8 | 0 | 2 | NA | onlypull | black | 15 |
+| CMA critical | 12 | 0 | 4 | NA | onlypull | black | 20 |
+| Natural spawn (WorldGenRunawaySingularity, overworld + nether, ~1 per 24×24 = 576 chunks) | 8–16 | 1–3 | 0 | NA | nature | white | 10–25 random (`10.0D + random.nextInt(16)`) |
 
 ## 6. /gtsr Command
 
@@ -80,7 +81,7 @@ Spawns a runaway singularity at the sender's position. Requires OP permission le
 ```
 
 - The first 5 parameters are required (the `singularity` subcommand counts as the 6th segment): range, speed (blocks absorbed per 20 ticks), damage (per 20 ticks), duration (ticks; `NA` = infinite), special state (numeric or `null`/`onlypull`/`nullplus`/`nature`).
-- The last 2 are optional: `color`, one of 16 vanilla dye colors (default `white`); `fxRadius` (default 2).
+- The last 2 are optional: `color`, one of 16 vanilla dye colors (default `white`); `fxRadius` (default 10).
 - Clamps match the NBT rules: range [0.5,128], speed [0,100], damage [0,1000], duration NA or [1,360000], special `null`/`onlypull`/`nullplus`/`nature` or [0,999], fxRadius [0.5,128].
 - On success the chat echoes all parameters (duration as NA/ticks, special state by readable name).
 - Tab completion suggests `NA`/`0`/`null`/`onlypull`/`nullplus`/`nature` for the 5th parameter and the 16 dye colors for the 6th.
