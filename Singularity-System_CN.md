@@ -30,27 +30,30 @@
 | 吸收速度 | `speed` | double | 每 20 tick 吸收的方块数 | [0, 100] |
 | 伤害 | `damage` | double | 每 20 tick 对实体造成的伤害 | [0, 1000] |
 | 持续时间 | `duration` | int | 存活 tick 数；`NA` 表示无限（-1） | NA → -1；否则 [1, 360000] |
-| 特殊效果 | `attribute` | int | 特殊状态（见 [§3](#3-特殊状态)） | null=-1 / onlypull=-2 / nullplus=-3；否则 [0, 999] |
+| 特殊效果 | `attribute` | int | 特殊状态（见 [§3](#3-特殊状态)） | null=-1 / onlypull=-2 / nullplus=-3 / nature=-4；否则 [0, 999] |
 | 颜色 | `color` | string | 16 原版染料色之一，仅影响视觉 | 缺省 `white` |
-| 光效半径 | `fxRadius` | double | 光片/辉光视觉半径，与吸收半径独立 | [0.5, 128]，缺省 10 |
+| 光效半径 | `fxRadius` | double | 光片/辉光视觉半径，与吸收半径独立 | [0.5, 128]，缺省 10（`/gtsr` 命令缺省 2） |
 
 ## 3. 特殊状态
 
 | 特殊状态 | 值 | 语义 |
 |---|---|---|
 | `null` | -1 | 纯动画：不吸引/不破坏/不吸收任何方块与实体 |
-| `onlypull` | -2 | 只牵引不吸收：无电弧、不吸方块、不吸不毁掉落物，牵引力度减半，伤害照常 |
-| `nullplus` | -3 | 在 null 基础上无电弧无粒子（吸积盘/电弧跳过），光片/辉光保留 |
+| `onlypull` | -2 | 只牵引不吸收：仅取消电弧（粒子/光片/辉光保留）、不吸方块、不吸不毁掉落物，牵引力度减半，伤害照常 |
+| `nullplus` | -3 | 仅取消电弧：吸积盘粒子保留（半径 3+辉光），光片/辉光保留 |
+| `nature` | -4 | 自然生成专用（v1.10.35 新增）：不吸引/不伤害实体，只牵引破坏掉落物并吸收方块；方块硬度位置感知 4（空手可挖）；挖除后触发 explodeNature：TNT 视觉、不破坏方块、不伤 HP、仅击退，产 0-1 个蒸汽纠缠奇点 |
 | 0-999 | — | 常规数值状态 |
 
 ## 4. 光效半径与光效换算
 
 - `fxRadius` 仅影响视觉（光片/辉光），与吸收/牵引半径 `range` 相互独立。
-- 换算关系（af 为活跃系数）：
-  - 吸积盘半径 = 光效半径 × af
-  - 光片 = 光效半径 × af × 200%
-  - 辉光 = 光效半径 × af × 100%
-  - 电弧终点 = 吸收范围（`range` × af）
+- 换算基准（v1.10.35）：glowBase = fxRadius × 0.2，再按活跃系数 af 缩放：
+  - 辉光 = glowBase × af = fxRadius × 0.2 × af
+  - 光片 = 1.5 × 辉光 = fxRadius × 0.3 × af
+  - 吸积盘 = 6 + 辉光（`nullplus` 状态下为 3 + 辉光）
+  - 电弧终点 = 吸收范围（`range` × af，不变）
+- fxRadius = 10 参考视觉：辉光 2 / 光片 3 / 吸积盘 8 格，与旧默认视觉基本一致。
+- v1.10.35 调整背景：光效基准压缩为 fxRadius × 0.2，消除原先约 8 倍的整体放大（v1.10.34 的「光片 ×200%、辉光 ×100%」换算已废弃）；§5 机器侧光效半径同步下调，同参数视觉半径显著缩小。
 - 活跃系数 af：无限（NA）恒为 1；有限时长在寿命前 80% 为 1，最后 20% 线性衰减至 0，过期为 0。
 
 ## 5. 已使用组合登记表
@@ -59,31 +62,33 @@ GTSR 机器当前使用的奇点参数组合（列序：作用半径 / 吸收速
 
 | 用途 | 作用半径 | 吸收速度 | 伤害 | 持续时间 | 特殊状态 | 颜色 | 光效半径 |
 |---|---|---|---|---|---|---|---|
-| SSE（蒸汽奇点纠缠器） | 9 | 0 | 0 | NA | null | white | 25 |
-| CSC（临界奇点压缩机） | 9 | 0 | 0 | NA | null | gray | 25 |
-| DSM 左（致密态蒸汽操纵器） | 14 | 0 | 0 | NA | nullplus | white | 15 |
-| DSM 右（致密态蒸汽操纵器） | 8 | 0 | 0 | NA | nullplus | gray | 8 |
-| 聚合器 基础 | 6 | 0 | 1 | NA | onlypull | black | 10 |
-| 聚合器 蒸汽纠缠 | 8 | 0 | 2 | NA | onlypull | black | 12 |
-| 聚合器 临界 | 12 | 0 | 4 | NA | onlypull | black | 16 |
+| SSE（蒸汽奇点纠缠器） | 9 | 0 | 0 | NA | null | white | 5 |
+| CSC（临界奇点压缩机） | 9 | 0 | 0 | NA | null | gray | 5 |
+| DSM 左（致密态蒸汽操纵器） | 14 | 0 | 0 | NA | nullplus | white | 3 |
+| DSM 右（致密态蒸汽操纵器） | 8 | 0 | 0 | NA | nullplus | gray | 2 |
+| 聚合器 基础 | 6 | 0 | 1 | NA | onlypull | black | 2 |
+| 聚合器 蒸汽纠缠 | 8 | 0 | 2 | NA | onlypull | black | 2.5 |
+| 聚合器 临界 | 12 | 0 | 4 | NA | onlypull | black | 3 |
+| 自然生成（WorldGenRunawaySingularity，主世界+下界，平均 24×24=576 区块 1 个） | 8–16 | 1–3 | 0 | NA | nature | white | 2.5 |
 
 ## 6. /gtsr 命令
 
 在命令发送者位置生成失控奇点，需要 OP 权限等级 4：
 
 ```
-/gtsr singularity <range> <speed/20tick> <damage/20tick> <durationTicks|NA> <special|null|onlypull> [color] [fxRadius]
+/gtsr singularity <range> <speed/20tick> <damage/20tick> <durationTicks|NA> <special|null|onlypull|nullplus|nature> [color] [fxRadius]
 ```
 
-- 前 5 个参数必选（`singularity` 子命令计入共 6 段）：作用半径、吸收速度（每 20 tick 吸收方块数）、伤害（每 20 tick）、持续时间（tick 数，`NA` 表示无限）、特殊状态（数值或 `null`/`onlypull`/`nullplus`）。
-- 后 2 个可选：`color` 为 16 原版染料色之一（缺省 `white`）；`fxRadius` 光效半径（缺省 10）。
-- 钳制规则与 NBT 一致：range [0.5,128]、speed [0,100]、damage [0,1000]、duration NA 或 [1,360000]、special `null`/`onlypull`/`nullplus` 或 [0,999]、fxRadius [0.5,128]。
+- 前 5 个参数必选（`singularity` 子命令计入共 6 段）：作用半径、吸收速度（每 20 tick 吸收方块数）、伤害（每 20 tick）、持续时间（tick 数，`NA` 表示无限）、特殊状态（数值或 `null`/`onlypull`/`nullplus`/`nature`）。
+- 后 2 个可选：`color` 为 16 原版染料色之一（缺省 `white`）；`fxRadius` 光效半径（缺省 2）。
+- 钳制规则与 NBT 一致：range [0.5,128]、speed [0,100]、damage [0,1000]、duration NA 或 [1,360000]、special `null`/`onlypull`/`nullplus`/`nature` 或 [0,999]、fxRadius [0.5,128]。
 - 生成成功后聊天栏回显全部参数（duration 以 NA/tick 显示，special 以可读名显示）。
-- Tab 补全：第 5 参建议 `NA`/`0`/`null`/`onlypull`/`nullplus`，第 6 参建议 16 种染料色。
+- Tab 补全：第 5 参建议 `NA`/`0`/`null`/`onlypull`/`nullplus`/`nature`，第 6 参建议 16 种染料色。
 
 ## 7. 动画语义简述
 
 - **null**：纯动画——保留主体动画但不产生任何实际效果（不吸引/不破坏/不吸收）。
-- **onlypull**：只牵引不吸收——跳过吸收扫描（不吸方块、不处理掉落物），牵引力度减半，伤害照常。
-- **nullplus**：在 null 基础上跳过吸积盘与电弧（无电弧无粒子），光片/辉光保留。
+- **onlypull**：只牵引不吸收——跳过吸收扫描（不吸方块、不处理掉落物），仅取消电弧（粒子/光片/辉光保留），牵引力度减半，伤害照常。
+- **nullplus**：仅取消电弧——吸积盘粒子保留（半径 3+辉光），光片/辉光保留。
+- **nature**（v1.10.35 新增）：自然生成专用——不吸引/不伤害实体，只牵引破坏掉落物并吸收方块；方块硬度位置感知 4（空手可挖）；挖除后触发 explodeNature：TNT 视觉、不破坏方块、不伤 HP、仅击退，并产出 0-1 个蒸汽纠缠奇点。
 - 无 NBT 默认参数回退为惰性有限时长奇点，绝不摧毁周边机器。
