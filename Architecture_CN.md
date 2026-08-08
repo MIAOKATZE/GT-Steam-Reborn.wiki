@@ -143,7 +143,7 @@ MTESteamMultiBlockBase<T> (GT5U v2.9.0)
 │    - addToMachineList(): 冷却仓自动识别 + 蒸汽总线双注册
 │
 ├── MTECrustSteamBorer           地壳蒸汽掘进机 (CSB)
-├── MTEVoidCrustSteamBorer       奇点地壳蒸汽掘进机 (SCSB)
+├── MTECrustMatterAggregator     地壳物质聚合器 (CMA)
 ├── MTESteamFluidDrill           蒸汽流体钻井 (SFD)
 ├── MTEVeinSteamPyrolyzer        地脉蒸汽热解机 (VSP)
 ├── MTELargeSteamFurnace         大型蒸汽熔炉 (LSF)
@@ -217,12 +217,12 @@ MetaTileEntity (GregTech)
 | 11 | MTEAmmoniaPlant | 制氨工厂 | Ammonia Plant | AP | Enhanced | 1 |
 | 12 | MTESteamFluidDrill | 蒸汽流体钻井 | Steam Fluid Drill | SFD | SteamMultiBase | 2 |
 | 13 | MTECrustSteamBorer | 地壳蒸汽掘进机 | Crust Steam Borer | CSB | SteamMultiBase | 2 |
-| 14 | MTEVoidCrustSteamBorer | 奇点地壳蒸汽掘进机 | Singularity Crust Steam Borer | SCSB | SteamMultiBase | 1 |
+| 14 | MTECrustMatterAggregator | 地壳物质聚合器 | Crust Matter Aggregator | CMA | SingularityMachineBase | 1 |
 | 15 | MTEVeinSteamPyrolyzer | 地脉蒸汽热解机 | Vein Steam Pyrolyzer | VSP | SteamMultiBase | 2 |
 | 16 | MTELargeSteamFurnace | 大型蒸汽熔炉 | Large Steam Furnace | LSF | SteamMultiBase | 2 |
 | 17 | MTEAirCompressor | 空气压缩机 | Air Compressor | AC | SteamMultiBase | 2 |
 | 18 | MTEAtmosphericCentrifuge | 空气离心机 | Atmospheric Centrifuge | ATC | SteamMultiBase | 2 |
-| 19 | MTESteamSingularityCompressor | 蒸汽奇点压缩机 | Steam Singularity Compressor | SSC | SteamMultiBase | 1 |
+| 19 | MTESteamSingularityCompressor | 蒸汽奇点压缩机 | Steam Singularity Compressor | SSC | MTEEnhancedMultiBlockBase | 1 |
 | 20 | MTEReinforcedBrickBlastFurnace | 加固砖高炉 | Reinforced Brick Blast Furnace | RBBF | Enhanced | 1 |
 
 > **统计：** Enhanced 体系 11 台 + SteamMultiBase 体系 9 台 = 20 台多方块机器。另有 4 个缓存节点 + 2 个远程工作节点 = 6 个单方块节点。
@@ -240,10 +240,9 @@ GTSR 定义了 9 个自定义 RecipeMap，均在 `com.miaokatze.gtsr.api.recipe.
 | 3 | ammoniaPlantRecipes | `gtsr.recipe.ammonia_plant` | 0/2, 2/1 | 制氨工厂 |
 | 4 | airCompressorRecipes | `gtsr.recipe.air_compressor` | 0/0, 1/1 | 空气压缩机 |
 | 5 | atmosphericCentrifugeRecipes | `gtsr.recipe.atmospheric_centrifuge` | 0/0, 1/9 | 空气离心机 |
-| 6 | steamSingularityCompressorRecipes | `gtsr.recipe.steam_singularity_compressor` | 0/1, 1/0 | 蒸汽奇点压缩机 |
-| 7 | geothermalSteamBoilerRecipes | `gtsr.recipe.geothermal_steam_boiler` | 0/12, 1/0 | 大型地热蒸汽锅炉 |
-| 8 | steamFluidDrillRecipes | `gtsr.recipe.steam_fluid_drill` | 0/1, 1/0 | 蒸汽流体钻井 |
-| 9 | gearSteamCompressorRecipes | `gtsr.recipe.gear_steam_compressor` | 0/0, 1/2 | 自驱式机械蒸汽压缩机 |
+| 6 | geothermalSteamBoilerRecipes | `gtsr.recipe.geothermal_steam_boiler` | 0/12, 1/0 | 大型地热蒸汽锅炉 |
+| 7 | steamFluidDrillRecipes | `gtsr.recipe.steam_fluid_drill` | 0/1, 1/0 | 蒸汽流体钻井 |
+| 8 | gearSteamCompressorRecipes | `gtsr.recipe.gear_steam_compressor` | 0/0, 1/2 | 自驱式机械蒸汽压缩机 |
 
 > **注意：** `atmosphericCentrifugeRecipes` 使用自定义 Frontend `FluidGridFrontend`。`airCompressorRecipes`、`geothermalSteamBoilerRecipes`、`steamFluidDrillRecipes` 有自定义 NEI 特殊信息格式化器。
 

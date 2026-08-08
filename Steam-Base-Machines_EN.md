@@ -9,7 +9,7 @@ Back to [Machines Overview](Machines-Overview_EN).
 1. [Singularity Drilling Hub](#1-singularity-drilling-hub)
 2. [Steam Fluid Drill](#2-steam-fluid-drill)
 3. [Crust Steam Borer](#3-crust-steam-borer)
-4. [Singularity Crust Steam Borer](#4-singularity-crust-steam-borer)
+4. [Crust Matter Aggregator](#4-crust-matter-aggregator)
 5. [Vein Steam Pyrolyzer](#5-vein-steam-pyrolyzer)
 6. [Large Steam Furnace](#6-large-steam-furnace)
 7. [Air Compressor](#7-air-compressor)
@@ -113,32 +113,46 @@ The Crust Steam Borer is a void mining machine that randomly produces minerals f
 
 ---
 
-## 4. Singularity Crust Steam Borer (奇点地壳蒸汽掘进机, SCB)
+## 4. Crust Matter Aggregator (地壳物质聚合器, CMA)
 
-<img src="images/MTEVoidCrustSteamBorer.png" width="400" alt="Singularity Crust Steam Borer">
+<img src="images/MTEVoidCrustSteamBorer.png" width="400" alt="Crust Matter Aggregator">
+(Picture pending update)
 
 | Parameter | Value |
 |---|---|
-| MetaTileEntityID | SINGULARITY_CRUST_STEAM_BORER (21) |
-| Class Name | MTEVoidCrustSteamBorer |
-| Structure Size | 9×12×9 |
+| MetaTileEntityID | CRUST_MATTER_AGGREGATOR (14802) |
+| Class Name | MTECrustMatterAggregator |
+| Registration Name | gtsr.crust.matter.aggregator |
+| Structure Size | 26×26×8 (26 rows × 26 columns × 8 layers) |
+| Base Class | MTESingularityMachineBase |
 | Tier | Steel only |
-| Steam Consumption | lEUt=400, 8,000 L/s |
-| Work Cycle | 100 ticks (5 seconds) |
-| Dimension Selection | Place GTNEIOrePlugin dimension display item in controller slot (mInventory[1]) |
-| Supported Dimension Abbreviations | Ow(0), Ne(-1), ED/EA(1), TF(7) |
-| RecipeMap | None (void mining) |
-| Superheated Acceleration | Supported, 4x speed (isHighPressure=true) |
+| Steam Grades | Normal/Superheated/Supercritical, 24,000 L/s each; Dense variants 240 L/s (1/100) |
+| Work Cycle | 20 seconds (5 seconds with dense steam) |
+| Heat Gain | Dense steam ×2 |
+| Heat Rate | 0.05%/0.1%/0.5% per second (by grade, cap 100%) |
+| Heat Decay | 5% per 20 ticks when off |
+| Output Formula | 10 × heat × steam coefficient (0.5/1/2) × singularity coefficient (none 0.5/entangled 2/critical 5), real-number accumulation |
+| Singularity Mode | Auto-consume singularity fuel from input buses, 200 s per singularity, seamless refill, countdown continues while off |
+| Dimension Selection | Defaults to current dimension; optional GTNEIOrePlugin dimension display item in controller slot |
+| RecipeMap | None (heat-accumulation void mining) |
+| Hatches | Input Hatch / Pressure Steam Hatch / Input Bus (optional); Output Bus (required) |
+| Controller Overlay | OVERLAY_FRONT_ORE_DRILL |
 
 ### Working Mechanism
 
-The Singularity Crust Steam Borer is an upgraded version of the Crust Steam Borer, supporting multi-dimensional void mining. Place the corresponding GTNEIOrePlugin display item in the controller slot to select the mining dimension.
+The Crust Matter Aggregator (renamed from "Singularity Crust Steam Borer" in v1.10.33; the old machine is kept as `MTEVoidCrustSteamBorerOLD`) is the ultimate upgrade of the Crust Steam Borer. It leaves the `MTESteamMultiBlockBase` steam base class and now extends **MTESingularityMachineBase**. It is a giant 8-layer × 26 × 26 void-mining machine (26 rows × 26 columns × 8 layers): A Solid Steel Casing (`casings2:0`, replaceable by hatches) / B Steel Gearbox (`casings2:3`) / C Steel Pipe (`casings2:13`) / D Steel Frame (`frames:305`) / E Reinforced Glass (`glass1:10`) / F Cobblestone position ×1 (runaway singularity node) / G Dirt positions ×54 (work particles) / H Grass positions ×36 (heat particles).
 
-**Dimension Selection**: Supports Ow (Overworld 0), Ne (Nether -1), ED/EA (End 1), TF (Twilight Forest 7). Different dimensions yield different mineral distributions.
+**Steam Grades and Heat**: Normal/Superheated/Supercritical steam are each consumed at 24,000 L/s. When dense variants are supplied, consumption drops to 240 L/s (1/100), heat gain ×2, and the cycle shortens from 20 seconds to 5 seconds. Heat rises at 0.05%/0.1%/0.5% per second by grade (cap 100%); it decays 5% per 20 ticks when the machine is off.
 
-**Work Cycle**: 100 ticks (5 seconds), much faster than the regular version. Supplying superheated steam can further accelerate to 4x speed.
+**Output Formula**: Output = 10 × heat × steam coefficient (Normal 0.5/Superheated 1/Supercritical 2) × singularity coefficient (none 0.5/entangled 2/critical 5), accumulated as real numbers (NBT-persisted).
 
-**Steam Consumption**: 8,000 L/s, higher consumption but significantly improved efficiency.
+**Singularity Mode** (mega steam turbine style): singularity fuel in input buses is consumed automatically — 200 seconds per singularity with seamless refill; the countdown continues while the machine is off; the runaway singularity is always rendered during this mode.
+
+**Dimension Logic**: Defaults to the current dimension when no GT NEI Ore Plugin dimension display item is present.
+
+**Hatch Rules**: Input Hatch / Pressure Steam Hatch / Input Bus are optional; Output Bus is required.
+
+**Particles**: G positions (dirt) render work particles; H positions (grass) render heat particles.
 
 ---
 
@@ -274,32 +288,35 @@ The Atmospheric Centrifuge separates air into various gas components and is the 
 | MetaTileEntityID | STEAM_SINGULARITY_COMPRESSOR (5) |
 | Class Name | MTESteamSingularityCompressor |
 | Structure Size | 11×11×11 |
-| Tier | Steel only |
-| lEUt | -4,000 |
-| Steam Consumption | 80,000 L/s |
-| Work Cycle | 20 ticks |
-| Heat Increment per Recipe | +0.02% (0.0002) |
+| Tier | 1/2 (Tier 2: Advanced Rhodium Plated Palladium blocks) |
+| Power | None (no lEUt) |
+| Work Cycle | One full cycle per recipe check (20-tick progress on success, immediately rechecked, continuous loop) |
+| Tier 1 Blocks | Solid Steel Casing x175, Steel Pipe x16, Steel Gearbox x73, Reinforced Glass x252, Steel Frame x144 |
+| Tier 2 Blocks | Advanced Rhodium Plated Palladium Casing x264, LuV+ Glass x252, Rhodium Plated Palladium Frame x144 |
+| Tier 1 Heat Formula | y=0.005x/(x+200000), cap 0.5%/s |
+| Tier 2 Heat Formula | y=0.002x/(x+1000), cap 0.2%/s |
+| Steam Coefficients | Steam/DenseSteam 0.5, Superheated/DenseSuperheated 1, Supercritical/DenseSupercritical 2 |
+| Heat Decay | 1%/s whenever the machine is off (incl. soft-hammer shutdown) or starved |
 | Singularity Output Threshold | 100% (1.0) |
-| Shutdown Decay Rate | 0.1%/tick (0.001), decays immediately on shutdown (no 1200 tick threshold) |
-| Output | SteamEntangledSingularity |
-| RecipeMap | GTSRRecipeMaps.steamSingularityCompressorRecipes (NEI display, does not query recipes) |
-| isHighPressure | true |
-| Superheated Acceleration | Supported, 4x speed (output time ÷ 4 ≈ 21 minutes) |
-| Hatch | 1 Steam Input Hatch + 1 Output Bus; Cooling Hatch optional |
+| Output | Steam Entangled Singularity (Tier 1) / Critical Steam Entangled Singularity (Tier 2) |
+| Three Modes | Tier 2, screwdriver toggle (switchable while running), entering Compression/Decompression auto-clears heat; 1 singularity fuels 600s |
+| Hatches | Input Hatch / Steam Input Hatch / Pressure Steam Hatch / Mega Overpressure Steam Input Hatch (ME OK); Output Bus / Steam Output Bus (ME OK); Output Hatch (ME OK) |
 
 ### Working Mechanism
 
-The Steam Singularity Compressor continuously runs to accumulate heat; when heat reaches 100%, it produces a **SteamEntangledSingularity**. Steam consumption is extremely high (80,000 L/s), making it one of GTSR's ultimate machines.
+The Steam Singularity Compressor devours the **highest-grade** steam in the input hatches (Tier 1: Steam/Superheated/Supercritical; Tier 2: also all dense variants) without any EU cost, raising heat via logarithmic equations. At 100% (1.0) heat it resets and produces 1 singularity (Steam Entangled Singularity on Tier 1, Critical Steam Entangled Singularity on Tier 2).
 
-**Heat Accumulation**: Each completed recipe adds 0.02% heat. After reaching 100% (1.0), it outputs a singularity and resets heat.
+**Heat Accumulation**: Each cycle drains the full amount of the highest-grade steam present; heat gain = steam coefficient x y(x), where Tier 1 y=0.005x/(x+200000) (cap 0.5%/s) and Tier 2 y=0.002x/(x+1000) (cap 0.2%/s). When multiple steam types coexist, only the highest grade is recognized.
 
-**Shutdown Decay**: Once operation stops (insufficient steam), heat immediately decays at 0.1%/tick, with no 1200 tick grace period. Continuous steam supply is required — no interruptions.
+**Heat Decay**: Heat drops 1%/s whenever the machine is off (structure broken or soft-hammer/redstone shutdown) or no steam is present. Continuous steam supply is required.
 
-**Output Cycle**: Requires about 5000 recipes (about 83 minutes of uninterrupted operation). With superheated steam supply, 4x speed shortens output time to about 21 minutes.
+**Three-Mode System (Tier 2)**: Use a screwdriver to cycle between three modes - Singularity Entanglement (devours steam to raise heat, produces a singularity at 100%) / Steam Compression (steam/superheated/supercritical compressed into the matching dense fluid at a 1000:1 ratio, output hatch) / Steam Decompression (dense steam/dense superheated/dense supercritical expanded into the matching normal steam at a 1:1000 ratio). Switching only requires Tier 2 and works while the machine is running; entering Compression/Decompression auto-clears heat, and switching any mode resets the Singularity Duration, with the GUI showing Singularity Duration instead of heat in Compression/Decompression modes. Each Steam Entangled Singularity in an input bus / ME bus / crafting input hatch fuels 600s - **the duration keeps burning even when the machine is off**, with seamless auto-refill when the countdown expires; when no singularity is present the GUI prompts "Insert a Steam Entangled Singularity". Both Compression and Decompression use floating-point accumulation (same mechanism as steam cooling): same-type steam accumulates, a different type resets it.
 
-**Cooling Hatch**: Optional configuration, used to reduce heat or change behavior (see source code for details).
+**ME Compatibility (v1.10.4)**: The steam input hatch slot accepts ME Input Hatches (MTEHatchInputME, configure the fluid in its slots), ME Output Hatches are supported for fluid output (into the ME network cache), and the singularity fuel works with ME Input Buses and Crafting Input Hatches.
 
-> ⚠️ **Warning:** Heat decays immediately after shutdown, with no grace period. Continuous steam supply must be ensured; otherwise, previously accumulated heat will be lost quickly.
+**Hatch Compatibility**: Input side accepts Input Hatch / Steam Input Hatch / Pressure Steam Hatch / Mega Overpressure Steam Input Hatch (ME hatches OK); output side accepts Output Bus / Steam Output Bus / Output Hatch (ME hatches OK). The Pressure Steam Hatch only accepts steam and superheated steam.
+
+> ⚠️ **Warning:** The singularity products (normal/critical) explode by themselves when dropped - do not drop them!
 
 ---
 

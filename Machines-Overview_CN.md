@@ -28,12 +28,12 @@ GTSR 模组共包含 **20 台多方块机器**，分属 **2 大基类体系**。
 | 11 | [MTEAmmoniaPlant](Enhanced-Machines_CN#10-制氨工厂-ammonia-plant) | 制氨工厂 | Ammonia Plant | 13×14×10 | Enhanced | Steel | 普通蒸汽 | ammoniaPlantRecipes | 7 级催化剂 |
 | 12 | [MTESteamFluidDrill](Steam-Base-Machines_CN#2-蒸汽流体钻井-steam-fluid-drill) | 蒸汽流体钻井 | Steam Fluid Drill | 5×6×5 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | steamFluidDrillRecipes | N/A |
 | 13 | [MTECrustSteamBorer](Steam-Base-Machines_CN#3-地壳蒸汽掘进机-crust-steam-borer) | 地壳蒸汽掘进机 | Crust Steam Borer | 9×11×9 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | 无 | N/A |
-| 14 | [MTEVoidCrustSteamBorer](Steam-Base-Machines_CN#4-奇点地壳蒸汽掘进机-void-crust-steam-borer) | 奇点地壳蒸汽掘进机 | Singularity Crust Steam Borer | 9×12×9 | SteamMultiBase | Steel | 普通蒸汽 | 无 | N/A |
+| 14 | [MTECrustMatterAggregator](Steam-Base-Machines_CN#4-地壳物质聚合器-crust-matter-aggregator) | 地壳物质聚合器 | Crust Matter Aggregator | 26×26×8 | SingularityMachineBase | Steel | 普通/过热/超临界/致密 | 无（热量+奇点产出） | N/A |
 | 15 | [MTEVeinSteamPyrolyzer](Steam-Base-Machines_CN#5-地脉蒸汽热解机-vein-steam-pyrolyzer) | 地脉蒸汽热解机 | Vein Steam Pyrolyzer | 5×7×5 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | 无 | N/A |
 | 16 | [MTELargeSteamFurnace](Steam-Base-Machines_CN#6-大型蒸汽熔炉-large-steam-furnace) | 大型蒸汽熔炉 | Large Steam Furnace | 3×5×5 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | furnaceRecipes | 24/48 |
 | 17 | [MTEAirCompressor](Steam-Base-Machines_CN#7-空气压缩机-air-compressor) | 空气压缩机 | Air Compressor | 5×4×3 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | airCompressorRecipes | 1/4 |
 | 18 | [MTEAtmosphericCentrifuge](Steam-Base-Machines_CN#8-空气离心机-atmospheric-centrifuge) | 空气离心机 | Atmospheric Centrifuge | 7×4×7 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | atmosphericCentrifugeRecipes | 4/16 |
-| 19 | [MTESteamSingularityCompressor](Steam-Base-Machines_CN#9-蒸汽奇点压缩机-steam-singularity-compressor) | 蒸汽奇点压缩机 | Steam Singularity Compressor | 11×11×11 | SteamMultiBase | Steel | 普通蒸汽 | steamSingularityCompressorRecipes | N/A |
+| 19 | [MTESteamSingularityCompressor](Steam-Base-Machines_CN#9-蒸汽奇点压缩机-steam-singularity-compressor) | 蒸汽奇点压缩机 | Steam Singularity Compressor | 11×11×11 | MTEEnhancedMultiBlockBase | Steel/镀铑钯 | 蒸汽/过热/超临界（等级2含致密） | None | N/A |
 | 20 | [MTEReinforcedBrickBlastFurnace](Enhanced-Machines_CN#11-加固砖高炉-reinforced-brick-blast-furnace) | 加固砖高炉 | Reinforced Brick Blast Furnace | 3×3×5 | Enhanced | 单级 | 无需供能 | primitiveBlastRecipes | 1-4 |
 
 ## 3. 分类说明
@@ -46,7 +46,7 @@ GTSR 模组共包含 **20 台多方块机器**，分属 **2 大基类体系**。
 - **过热蒸汽 4 倍速**：当 `isHighPressure` 为 true 且供给过热蒸汽（`ic2superheatedsteam`）时，工作速度提升至 4 倍。
 - **Tier 分级**：多数支持 Bronze(1) / Steel(2) 两档，少数仅 Steel。
 
-包含机器：[奇点钻井枢纽](Steam-Base-Machines_CN#1-奇点钻井枢纽-singularity-drilling-hub)、[蒸汽流体钻井](Steam-Base-Machines_CN#2-蒸汽流体钻井-steam-fluid-drill)、[地壳蒸汽掘进机](Steam-Base-Machines_CN#3-地壳蒸汽掘进机-crust-steam-borer)、[奇点地壳蒸汽掘进机](Steam-Base-Machines_CN#4-奇点地壳蒸汽掘进机-void-crust-steam-borer)、[地脉蒸汽热解机](Steam-Base-Machines_CN#5-地脉蒸汽热解机-vein-steam-pyrolyzer)、[大型蒸汽熔炉](Steam-Base-Machines_CN#6-大型蒸汽熔炉-large-steam-furnace)、[空气压缩机](Steam-Base-Machines_CN#7-空气压缩机-air-compressor)、[空气离心机](Steam-Base-Machines_CN#8-空气离心机-atmospheric-centrifuge)、[蒸汽奇点压缩机](Steam-Base-Machines_CN#9-蒸汽奇点压缩机-steam-singularity-compressor)。
+包含机器：[奇点钻井枢纽](Steam-Base-Machines_CN#1-奇点钻井枢纽-singularity-drilling-hub)、[蒸汽流体钻井](Steam-Base-Machines_CN#2-蒸汽流体钻井-steam-fluid-drill)、[地壳蒸汽掘进机](Steam-Base-Machines_CN#3-地壳蒸汽掘进机-crust-steam-borer)、[地壳物质聚合器](Steam-Base-Machines_CN#4-地壳物质聚合器-crust-matter-aggregator)、[地脉蒸汽热解机](Steam-Base-Machines_CN#5-地脉蒸汽热解机-vein-steam-pyrolyzer)、[大型蒸汽熔炉](Steam-Base-Machines_CN#6-大型蒸汽熔炉-large-steam-furnace)、[空气压缩机](Steam-Base-Machines_CN#7-空气压缩机-air-compressor)、[空气离心机](Steam-Base-Machines_CN#8-空气离心机-atmospheric-centrifuge)、[蒸汽奇点压缩机](Steam-Base-Machines_CN#9-蒸汽奇点压缩机-steam-singularity-compressor)。
 
 ### MTEEnhancedMultiBlockBase 体系（11 台）
 
@@ -102,7 +102,7 @@ GTSR 模组共包含 **20 台多方块机器**，分属 **2 大基类体系**。
 - [奇点钻井枢纽](Steam-Base-Machines_CN#1-奇点钻井枢纽-singularity-drilling-hub)
 - [蒸汽流体钻井](Steam-Base-Machines_CN#2-蒸汽流体钻井-steam-fluid-drill)
 - [地壳蒸汽掘进机](Steam-Base-Machines_CN#3-地壳蒸汽掘进机-crust-steam-borer)
-- [奇点地壳蒸汽掘进机](Steam-Base-Machines_CN#4-奇点地壳蒸汽掘进机-void-crust-steam-borer)
+- [地壳物质聚合器](Steam-Base-Machines_CN#4-地壳物质聚合器-crust-matter-aggregator)
 - [地脉蒸汽热解机](Steam-Base-Machines_CN#5-地脉蒸汽热解机-vein-steam-pyrolyzer)
 - [大型蒸汽熔炉](Steam-Base-Machines_CN#6-大型蒸汽熔炉-large-steam-furnace)
 - [空气压缩机](Steam-Base-Machines_CN#7-空气压缩机-air-compressor)

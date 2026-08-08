@@ -1,0 +1,89 @@
+# Runaway Singularity System
+
+The Runaway Singularity is a placeable special block entity in GTSR, spawned automatically by multiblock machines according to preset specs, or manually via the `/gtsr` command. Its behavior is fully controlled by a seven-parameter NBT payload.
+
+## Table of Contents
+
+1. [Overview](#1-overview)
+2. [NBT Seven Parameters](#2-nbt-seven-parameters)
+3. [Special States](#3-special-states)
+4. [FX Radius and Conversion](#4-fx-radius-and-conversion)
+5. [Registered Combinations](#5-registered-combinations)
+6. [/gtsr Command](#6-gtsr-command)
+7. [Animation Semantics](#7-animation-semantics)
+
+---
+
+## 1. Overview
+
+(Picture pending)
+
+The runaway singularity block (`BlockRunawaySingularity`, tile entity `TileRunawaySingularity`) can be placed in the world. Multiblock machines (Steam Singularity Entangler SSE, Critical Singularity Compressor CSC, Dense State Steam Manipulator DSM, Crust Matter Aggregator CMA) spawn it **lazily** at their locator positions according to per-machine specs: the block is only placed when the position is air (existing NBT is never overwritten); it is lazily removed on the next check when the machine stops, idles, or its structure breaks; removing the controller also cleans up the singularity.
+
+The seven parameters are stored in the `gtsrSingularity` compound tag of the tile entity NBT. If NBT is lost, it falls back to the default `(10 0 0 600 null white 10)` — an inert, finite-lifetime singularity (600 ticks = 30 seconds) that never destroys surrounding machines; the machine re-applies its spec when the parameters do not match (self-heal).
+
+## 2. NBT Seven Parameters
+
+| Parameter | NBT Key | Type | Meaning | Clamp / Default |
+|---|---|---|---|---|
+| Range | `range` | double | Pull/absorption radius | [0.5, 128] |
+| Speed | `speed` | double | Blocks absorbed per 20 ticks | [0, 100] |
+| Damage | `damage` | double | Damage to entities per 20 ticks | [0, 1000] |
+| Duration | `duration` | int | Lifetime in ticks; `NA` means infinite (-1) | NA → -1; otherwise [1, 360000] |
+| Attribute | `attribute` | int | Special state (see [Section 3](#3-special-states)) | null=-1 / onlypull=-2 / nullplus=-3; otherwise [0, 999] |
+| Color | `color` | string | One of 16 vanilla dye colors, visual only | Default `white` |
+| FX Radius | `fxRadius` | double | Light sheet/glow visual radius, independent of absorption radius | [0.5, 128], default 10 |
+
+## 3. Special States
+
+| Special State | Value | Meaning |
+|---|---|---|
+| `null` | -1 | Pure animation: does not attract/break/absorb any blocks or entities |
+| `onlypull` | -2 | Pull-only: no arcs, no block absorption, no item pickup/destruction, pull strength halved, damage still applies |
+| `nullplus` | -3 | Same as null plus no arcs and no particles (accretion disk/arc skipped); light sheet/glow kept |
+| 0-999 | — | Regular numeric states |
+
+## 4. FX Radius and Conversion
+
+- `fxRadius` affects visuals only (light sheet/glow) and is independent of the pull/absorption radius `range`.
+- Conversion (af = active factor):
+  - Accretion disk radius = FX radius × af
+  - Light sheet = FX radius × af × 200%
+  - Glow = FX radius × af × 100%
+  - Arc endpoint = absorption range (`range` × af)
+- Active factor af: 1.0 for infinite (NA) singularities; for finite lifetimes it is 1.0 for the first 80% of the lifetime, then linearly decays to 0 over the final 20%, and is 0 after expiry.
+
+## 5. Registered Combinations
+
+Parameter combinations currently used by GTSR machines (column order: range / speed / damage / duration / special state / color / FX radius):
+
+| Usage | Range | Speed | Damage | Duration | Special State | Color | FX Radius |
+|---|---|---|---|---|---|---|---|
+| SSE (Steam Singularity Entangler) | 9 | 0 | 0 | NA | null | white | 25 |
+| CSC (Critical Singularity Compressor) | 9 | 0 | 0 | NA | null | gray | 25 |
+| DSM left (Dense State Steam Manipulator) | 14 | 0 | 0 | NA | nullplus | white | 15 |
+| DSM right (Dense State Steam Manipulator) | 8 | 0 | 0 | NA | nullplus | gray | 8 |
+| CMA basic | 6 | 0 | 1 | NA | onlypull | black | 10 |
+| CMA steam entangled | 8 | 0 | 2 | NA | onlypull | black | 12 |
+| CMA critical | 12 | 0 | 4 | NA | onlypull | black | 16 |
+
+## 6. /gtsr Command
+
+Spawns a runaway singularity at the sender's position. Requires OP permission level 4:
+
+```
+/gtsr singularity <range> <speed/20tick> <damage/20tick> <durationTicks|NA> <special|null|onlypull> [color] [fxRadius]
+```
+
+- The first 5 parameters are required (the `singularity` subcommand counts as the 6th segment): range, speed (blocks absorbed per 20 ticks), damage (per 20 ticks), duration (ticks; `NA` = infinite), special state (numeric or `null`/`onlypull`/`nullplus`).
+- The last 2 are optional: `color`, one of 16 vanilla dye colors (default `white`); `fxRadius` (default 10).
+- Clamps match the NBT rules: range [0.5,128], speed [0,100], damage [0,1000], duration NA or [1,360000], special `null`/`onlypull`/`nullplus` or [0,999], fxRadius [0.5,128].
+- On success the chat echoes all parameters (duration as NA/ticks, special state by readable name).
+- Tab completion suggests `NA`/`0`/`null`/`onlypull`/`nullplus` for the 5th parameter and the 16 dye colors for the 6th.
+
+## 7. Animation Semantics
+
+- **null**: pure animation — keeps the base animation with no actual effects (no attraction/breaking/absorption).
+- **onlypull**: pull-only — skips the absorption scan (no block absorption, no item handling), pull strength halved, damage still applies.
+- **nullplus**: on top of null, skips the accretion disk and arcs (no arcs, no particles); light sheet/glow kept.
+- The no-NBT fallback is an inert finite-lifetime singularity that never destroys surrounding machines.

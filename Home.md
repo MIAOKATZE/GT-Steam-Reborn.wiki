@@ -35,6 +35,7 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 | 05 | 配方系统 | [Recipes_CN](Recipes_CN) |
 | 06 | Mixin 机制 | [Mixin-Mechanics_CN](Mixin-Mechanics_CN) |
 | 07 | 架构总览 | [Architecture_CN](Architecture_CN) |
+| 08 | 失控奇点系统 | [Singularity-System_CN](Singularity-System_CN) |
 
 ### English Version / 英文版
 
@@ -48,6 +49,7 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 | 05 | Recipes | [Recipes_EN](Recipes_EN) |
 | 06 | Mixin Mechanics | [Mixin-Mechanics_EN](Mixin-Mechanics_EN) |
 | 07 | Architecture | [Architecture_EN](Architecture_EN) |
+| 08 | Runaway Singularity System | [Singularity-System_EN](Singularity-System_EN) |
 
 ---
 
@@ -60,6 +62,7 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 3. **学习枢纽系统**：参考 [Hub-Node 系统](Hub-System_CN) 掌握跨区块流体传输与远程作业
 4. **查阅配方**：进入 [配方系统](Recipes_CN) 了解各机器的输入输出与合成路径
 5. **理解机制**：阅读 [Mixin 机制](Mixin-Mechanics_CN) 理解蒸汽加速、自动输入等增强行为
+6. **了解失控奇点**：阅读 [失控奇点系统](Singularity-System_CN) 了解失控奇点的 NBT 七参数与 /gtsr 命令
 
 ### English
 
@@ -68,6 +71,7 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 3. **Learn Hub system**: Refer to [Hub-Node System](Hub-System_EN) to master cross-chunk fluid transfer and remote work
 4. **Check recipes**: Enter [Recipes](Recipes_EN) to understand each machine's inputs, outputs, and crafting paths
 5. **Understand mechanics**: Read [Mixin Mechanics](Mixin-Mechanics_EN) to understand steam acceleration, auto-input, and other enhanced behaviors
+6. **Learn the runaway singularity**: See [Runaway Singularity System](Singularity-System_EN) for the seven NBT parameters and the /gtsr command
 
 ---
 

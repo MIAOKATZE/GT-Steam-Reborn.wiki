@@ -143,7 +143,7 @@ MTESteamMultiBlockBase<T> (GT5U v2.9.0)
 │    - addToMachineList(): cooling hatch auto-recognition + steam bus dual registration
 │
 ├── MTECrustSteamBorer           Crust Steam Borer (CSB)
-├── MTEVoidCrustSteamBorer       Singularity Crust Steam Borer (SCSB)
+├── MTECrustMatterAggregator     Crust Matter Aggregator (CMA)
 ├── MTESteamFluidDrill           Steam Fluid Drill (SFD)
 ├── MTEVeinSteamPyrolyzer        Vein Steam Pyrolyzer (VSP)
 ├── MTELargeSteamFurnace         Large Steam Furnace (LSF)
@@ -217,12 +217,12 @@ The table below lists all 20 multiblock machines, including Chinese name, Englis
 | 11 | MTEAmmoniaPlant | 制氨工厂 | Ammonia Plant | AP | Enhanced | 1 |
 | 12 | MTESteamFluidDrill | 蒸汽流体钻井 | Steam Fluid Drill | SFD | SteamMultiBase | 2 |
 | 13 | MTECrustSteamBorer | 地壳蒸汽掘进机 | Crust Steam Borer | CSB | SteamMultiBase | 2 |
-| 14 | MTEVoidCrustSteamBorer | 奇点地壳蒸汽掘进机 | Singularity Crust Steam Borer | SCSB | SteamMultiBase | 1 |
+| 14 | MTECrustMatterAggregator | 地壳物质聚合器 | Crust Matter Aggregator | CMA | SingularityMachineBase | 1 |
 | 15 | MTEVeinSteamPyrolyzer | 地脉蒸汽热解机 | Vein Steam Pyrolyzer | VSP | SteamMultiBase | 2 |
 | 16 | MTELargeSteamFurnace | 大型蒸汽熔炉 | Large Steam Furnace | LSF | SteamMultiBase | 2 |
 | 17 | MTEAirCompressor | 空气压缩机 | Air Compressor | AC | SteamMultiBase | 2 |
 | 18 | MTEAtmosphericCentrifuge | 空气离心机 | Atmospheric Centrifuge | ATC | SteamMultiBase | 2 |
-| 19 | MTESteamSingularityCompressor | 蒸汽奇点压缩机 | Steam Singularity Compressor | SSC | SteamMultiBase | 1 |
+| 19 | MTESteamSingularityCompressor | 蒸汽奇点压缩机 | Steam Singularity Compressor | SSC | MTEEnhancedMultiBlockBase | 1 |
 | 20 | MTEReinforcedBrickBlastFurnace | 加固砖高炉 | Reinforced Brick Blast Furnace | RBBF | Enhanced | 1 |
 
 > **Statistics:** Enhanced system 11 machines + SteamMultiBase system 9 machines = 20 multiblock machines. Additionally, 4 cache nodes + 2 remote worker nodes = 6 single-block nodes.
@@ -240,10 +240,9 @@ GTSR defines 9 custom RecipeMaps, all declared in `com.miaokatze.gtsr.api.recipe
 | 3 | ammoniaPlantRecipes | `gtsr.recipe.ammonia_plant` | 0/2, 2/1 | Ammonia Plant |
 | 4 | airCompressorRecipes | `gtsr.recipe.air_compressor` | 0/0, 1/1 | Air Compressor |
 | 5 | atmosphericCentrifugeRecipes | `gtsr.recipe.atmospheric_centrifuge` | 0/0, 1/9 | Atmospheric Centrifuge |
-| 6 | steamSingularityCompressorRecipes | `gtsr.recipe.steam_singularity_compressor` | 0/1, 1/0 | Steam Singularity Compressor |
-| 7 | geothermalSteamBoilerRecipes | `gtsr.recipe.geothermal_steam_boiler` | 0/12, 1/0 | Large Geothermal Steam Boiler |
-| 8 | steamFluidDrillRecipes | `gtsr.recipe.steam_fluid_drill` | 0/1, 1/0 | Steam Fluid Drill |
-| 9 | gearSteamCompressorRecipes | `gtsr.recipe.gear_steam_compressor` | 0/0, 1/2 | Gear Steam Compressor |
+| 6 | geothermalSteamBoilerRecipes | `gtsr.recipe.geothermal_steam_boiler` | 0/12, 1/0 | Large Geothermal Steam Boiler |
+| 7 | steamFluidDrillRecipes | `gtsr.recipe.steam_fluid_drill` | 0/1, 1/0 | Steam Fluid Drill |
+| 8 | gearSteamCompressorRecipes | `gtsr.recipe.gear_steam_compressor` | 0/0, 1/2 | Gear Steam Compressor |
 
 > **Note:** `atmosphericCentrifugeRecipes` uses a custom Frontend `FluidGridFrontend`. `airCompressorRecipes`, `geothermalSteamBoilerRecipes`, and `steamFluidDrillRecipes` have custom NEI special info formatters.
 

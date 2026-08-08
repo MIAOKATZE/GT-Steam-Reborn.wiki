@@ -28,12 +28,12 @@ The table below lists the core parameters of all 20 multiblock machines. Click t
 | 11 | [MTEAmmoniaPlant](Enhanced-Machines_EN#10-ammonia-plant) | 制氨工厂 | Ammonia Plant | 13×14×10 | Enhanced | Steel | Normal Steam | ammoniaPlantRecipes | 7-level catalyst |
 | 12 | [MTESteamFluidDrill](Steam-Base-Machines_EN#2-steam-fluid-drill) | 蒸汽流体钻井 | Steam Fluid Drill | 5×6×5 | SteamMultiBase | Bronze/Steel | Normal Steam | steamFluidDrillRecipes | N/A |
 | 13 | [MTECrustSteamBorer](Steam-Base-Machines_EN#3-crust-steam-borer) | 地壳蒸汽掘进机 | Crust Steam Borer | 9×11×9 | SteamMultiBase | Bronze/Steel | Normal Steam | None | N/A |
-| 14 | [MTEVoidCrustSteamBorer](Steam-Base-Machines_EN#4-singularity-crust-steam-borer) | 奇点地壳蒸汽掘进机 | Singularity Crust Steam Borer | 9×12×9 | SteamMultiBase | Steel | Normal Steam | None | N/A |
+| 14 | [MTECrustMatterAggregator](Steam-Base-Machines_EN#4-crust-matter-aggregator) | 地壳物质聚合器 | Crust Matter Aggregator | 26×26×8 | SingularityMachineBase | Steel | Normal/Superheated/Supercritical/Dense | None (heat + singularity output) | N/A |
 | 15 | [MTEVeinSteamPyrolyzer](Steam-Base-Machines_EN#5-vein-steam-pyrolyzer) | 地脉蒸汽热解机 | Vein Steam Pyrolyzer | 5×7×5 | SteamMultiBase | Bronze/Steel | Normal Steam | None | N/A |
 | 16 | [MTELargeSteamFurnace](Steam-Base-Machines_EN#6-large-steam-furnace) | 大型蒸汽熔炉 | Large Steam Furnace | 3×5×5 | SteamMultiBase | Bronze/Steel | Normal Steam | furnaceRecipes | 24/48 |
 | 17 | [MTEAirCompressor](Steam-Base-Machines_EN#7-air-compressor) | 空气压缩机 | Air Compressor | 5×4×3 | SteamMultiBase | Bronze/Steel | Normal Steam | airCompressorRecipes | 1/4 |
 | 18 | [MTEAtmosphericCentrifuge](Steam-Base-Machines_EN#8-atmospheric-centrifuge) | 空气离心机 | Atmospheric Centrifuge | 7×4×7 | SteamMultiBase | Bronze/Steel | Normal Steam | atmosphericCentrifugeRecipes | 4/16 |
-| 19 | [MTESteamSingularityCompressor](Steam-Base-Machines_EN#9-steam-singularity-compressor) | 蒸汽奇点压缩机 | Steam Singularity Compressor | 11×11×11 | SteamMultiBase | Steel | Normal Steam | steamSingularityCompressorRecipes | N/A |
+| 19 | [MTESteamSingularityCompressor](Steam-Base-Machines_EN#9-steam-singularity-compressor) | 蒸汽奇点压缩机 | Steam Singularity Compressor | 11×11×11 | MTEEnhancedMultiBlockBase | Steel/RPP | Steam/Superheated/Supercritical (Tier 2: dense) | None | N/A |
 | 20 | [MTEReinforcedBrickBlastFurnace](Enhanced-Machines_EN#11-reinforced-brick-blast-furnace) | 加固砖高炉 | Reinforced Brick Blast Furnace | 3×3×5 | Enhanced | Single-tier | No power required | primitiveBlastRecipes | 1-4 |
 
 ## 3. Classification Description
@@ -46,7 +46,7 @@ Steam consumption multiblock machines that use steam as their primary energy sou
 - **4x Superheated Steam Speed**: When `isHighPressure` is true and superheated steam (`ic2superheatedsteam`) is supplied, work speed increases to 4x.
 - **Tier Grading**: Most support Bronze(1) / Steel(2) tiers, with a few being Steel only.
 
-Included machines: [Singularity Drilling Hub](Steam-Base-Machines_EN#1-singularity-drilling-hub), [Steam Fluid Drill](Steam-Base-Machines_EN#2-steam-fluid-drill), [Crust Steam Borer](Steam-Base-Machines_EN#3-crust-steam-borer), [Singularity Crust Steam Borer](Steam-Base-Machines_EN#4-singularity-crust-steam-borer), [Vein Steam Pyrolyzer](Steam-Base-Machines_EN#5-vein-steam-pyrolyzer), [Large Steam Furnace](Steam-Base-Machines_EN#6-large-steam-furnace), [Air Compressor](Steam-Base-Machines_EN#7-air-compressor), [Atmospheric Centrifuge](Steam-Base-Machines_EN#8-atmospheric-centrifuge), [Steam Singularity Compressor](Steam-Base-Machines_EN#9-steam-singularity-compressor).
+Included machines: [Singularity Drilling Hub](Steam-Base-Machines_EN#1-singularity-drilling-hub), [Steam Fluid Drill](Steam-Base-Machines_EN#2-steam-fluid-drill), [Crust Steam Borer](Steam-Base-Machines_EN#3-crust-steam-borer), [Crust Matter Aggregator](Steam-Base-Machines_EN#4-crust-matter-aggregator), [Vein Steam Pyrolyzer](Steam-Base-Machines_EN#5-vein-steam-pyrolyzer), [Large Steam Furnace](Steam-Base-Machines_EN#6-large-steam-furnace), [Air Compressor](Steam-Base-Machines_EN#7-air-compressor), [Atmospheric Centrifuge](Steam-Base-Machines_EN#8-atmospheric-centrifuge), [Steam Singularity Compressor](Steam-Base-Machines_EN#9-steam-singularity-compressor).
 
 ### MTEEnhancedMultiBlockBase System (11 machines)
 
@@ -102,7 +102,7 @@ See [Steam Base Machines (9 machines)](Steam-Base-Machines_EN), including:
 - [Singularity Drilling Hub](Steam-Base-Machines_EN#1-singularity-drilling-hub)
 - [Steam Fluid Drill](Steam-Base-Machines_EN#2-steam-fluid-drill)
 - [Crust Steam Borer](Steam-Base-Machines_EN#3-crust-steam-borer)
-- [Singularity Crust Steam Borer](Steam-Base-Machines_EN#4-singularity-crust-steam-borer)
+- [Crust Matter Aggregator](Steam-Base-Machines_EN#4-crust-matter-aggregator)
 - [Vein Steam Pyrolyzer](Steam-Base-Machines_EN#5-vein-steam-pyrolyzer)
 - [Large Steam Furnace](Steam-Base-Machines_EN#6-large-steam-furnace)
 - [Air Compressor](Steam-Base-Machines_EN#7-air-compressor)
