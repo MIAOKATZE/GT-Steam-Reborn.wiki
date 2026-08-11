@@ -1,17 +1,20 @@
 # 多方块机器总览
 
-GTSR 模组共包含 **20 台多方块机器**，分属 **2 大基类体系**。本页提供总览表、分类说明、术语表与通用规范，各机器的详细参数请参阅对应详情页。
+GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。本页提供总览表、分类说明、术语表与通用规范，各机器的详细参数请参阅对应详情页。
 
 ## 1. 概述
 
-20 台多方块机器按基类分为两大体系：
+22 台多方块机器按基类分为三大体系：
 
-- **MTESteamMultiBlockBase 体系（9 台）**：蒸汽消耗型机器，以蒸汽为主要能源，支持过热蒸汽 4 倍速加速。详见 [蒸汽基座机器](Steam-Base-Machines_CN)。
+- **MTESteamMultiBlockBase 体系（7 台）**：蒸汽消耗型机器，以蒸汽为主要能源，支持过热蒸汽 4 倍速加速。详见 [蒸汽基座机器](Steam-Base-Machines_CN)。
 - **MTEEnhancedMultiBlockBase 体系（11 台）**：增强型机器，大多不直接消耗蒸汽（除特殊说明外），具备更复杂的运行机制。详见 [强化加工机器](Enhanced-Machines_CN)。
+- **MTESingularityMachineBase 体系（4 台）**：奇点机制机器，基于蒸汽纠缠奇点运行，含热量累积/奇点产出与跨维度虚空采矿等高级机制。详见对应详情页。
+
+> 注：地壳物质聚合器（CMA）v1.10.50 起脱离 MTESteamMultiBlockBase，改归 MTESingularityMachineBase 体系；蒸汽奇点压缩机（SSC）已废弃，功能拆分为 SSE/CSC/DSM 三台奇点机器。
 
 ## 2. 总览表
 
-下表列出全部 20 台多方块机器的核心参数。点击类名可跳转到对应详情页。
+下表列出全部 22 台多方块机器的核心参数。点击类名可跳转到对应详情页。
 
 | # | 类名 | 中文名 | 英文名 | 尺寸 | 基类 | Tier | 蒸汽类型 | RecipeMap | 并行数 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -28,17 +31,19 @@ GTSR 模组共包含 **20 台多方块机器**，分属 **2 大基类体系**。
 | 11 | [MTEAmmoniaPlant](Enhanced-Machines_CN#10-制氨工厂-ammonia-plant) | 制氨工厂 | Ammonia Plant | 13×14×10 | Enhanced | Steel | 普通蒸汽 | ammoniaPlantRecipes | 7 级催化剂 |
 | 12 | [MTESteamFluidDrill](Steam-Base-Machines_CN#2-蒸汽流体钻井-steam-fluid-drill) | 蒸汽流体钻井 | Steam Fluid Drill | 5×6×5 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | steamFluidDrillRecipes | N/A |
 | 13 | [MTECrustSteamBorer](Steam-Base-Machines_CN#3-地壳蒸汽掘进机-crust-steam-borer) | 地壳蒸汽掘进机 | Crust Steam Borer | 9×11×9 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | 无 | N/A |
-| 14 | [MTECrustMatterAggregator](Steam-Base-Machines_CN#4-地壳物质聚合器-crust-matter-aggregator) | 地壳物质聚合器 | Crust Matter Aggregator | 26×26×8 | SingularityMachineBase | Steel | 普通/过热/超临界/致密 | 无（热量+奇点产出） | N/A |
+| 14 | [MTECrustMatterAggregator](Steam-Base-Machines_CN#4-地壳物质聚合器-crust-matter-aggregator) | 地壳物质聚合器 | Crust Matter Aggregator | 26×26×8 | SingularityMachineBase | Steel | 普通/过热/超临界/致密 | 无（跨维度虚空采矿） | N/A |
 | 15 | [MTEVeinSteamPyrolyzer](Steam-Base-Machines_CN#5-地脉蒸汽热解机-vein-steam-pyrolyzer) | 地脉蒸汽热解机 | Vein Steam Pyrolyzer | 5×7×5 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | 无 | N/A |
 | 16 | [MTELargeSteamFurnace](Steam-Base-Machines_CN#6-大型蒸汽熔炉-large-steam-furnace) | 大型蒸汽熔炉 | Large Steam Furnace | 3×5×5 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | furnaceRecipes | 24/48 |
 | 17 | [MTEAirCompressor](Steam-Base-Machines_CN#7-空气压缩机-air-compressor) | 空气压缩机 | Air Compressor | 5×4×3 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | airCompressorRecipes | 1/4 |
 | 18 | [MTEAtmosphericCentrifuge](Steam-Base-Machines_CN#8-空气离心机-atmospheric-centrifuge) | 空气离心机 | Atmospheric Centrifuge | 7×4×7 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | atmosphericCentrifugeRecipes | 4/16 |
-| 19 | [MTESteamSingularityCompressor](Steam-Base-Machines_CN#9-蒸汽奇点压缩机-steam-singularity-compressor) | 蒸汽奇点压缩机 | Steam Singularity Compressor | 11×11×11 | MTEEnhancedMultiBlockBase | Steel/镀铑钯 | 蒸汽/过热/超临界（等级2含致密） | None | N/A |
+| 19 | [MTESteamSingularityEntangler](Enhanced-Machines_CN#12-蒸汽奇点纠缠装置-steam-singularity-entangler) | 蒸汽奇点纠缠装置 | Steam Singularity Entangler | 24×30×23 | SingularityMachineBase | Steel | 蒸汽/过热/超临界 | steamSingularityEntanglerRecipes | N/A |
 | 20 | [MTEReinforcedBrickBlastFurnace](Enhanced-Machines_CN#11-加固砖高炉-reinforced-brick-blast-furnace) | 加固砖高炉 | Reinforced Brick Blast Furnace | 3×3×5 | Enhanced | 单级 | 无需供能 | primitiveBlastRecipes | 1-4 |
+| 21 | [MTECriticalSingularityCompressor](Enhanced-Machines_CN#13-临界纠缠奇点稳定装置-critical-entangled-singularity-stabilizer) | 临界纠缠奇点稳定装置 | Critical Entangled Singularity Stabilizer | 27×27×21 | SingularityMachineBase | Steel | 蒸汽/致密变体（等级2） | criticalSingularityCompressorRecipes | N/A |
+| 22 | [MTEDenseStateManipulator](Enhanced-Machines_CN#14-致密态蒸汽操控装置-dense-state-steam-manipulator) | 致密态蒸汽操控装置 | Dense State Steam Manipulator | 21×30×11 | SingularityMachineBase | Steel | 蒸汽/致密 | denseStateManipulatorRecipes | N/A |
 
 ## 3. 分类说明
 
-### MTESteamMultiBlockBase 体系（9 台）
+### MTESteamMultiBlockBase 体系（7 台）
 
 蒸汽消耗型多方块机器，以蒸汽为主要能源。核心特性：
 
@@ -46,7 +51,7 @@ GTSR 模组共包含 **20 台多方块机器**，分属 **2 大基类体系**。
 - **过热蒸汽 4 倍速**：当 `isHighPressure` 为 true 且供给过热蒸汽（`ic2superheatedsteam`）时，工作速度提升至 4 倍。
 - **Tier 分级**：多数支持 Bronze(1) / Steel(2) 两档，少数仅 Steel。
 
-包含机器：[奇点钻井枢纽](Steam-Base-Machines_CN#1-奇点钻井枢纽-singularity-drilling-hub)、[蒸汽流体钻井](Steam-Base-Machines_CN#2-蒸汽流体钻井-steam-fluid-drill)、[地壳蒸汽掘进机](Steam-Base-Machines_CN#3-地壳蒸汽掘进机-crust-steam-borer)、[地壳物质聚合器](Steam-Base-Machines_CN#4-地壳物质聚合器-crust-matter-aggregator)、[地脉蒸汽热解机](Steam-Base-Machines_CN#5-地脉蒸汽热解机-vein-steam-pyrolyzer)、[大型蒸汽熔炉](Steam-Base-Machines_CN#6-大型蒸汽熔炉-large-steam-furnace)、[空气压缩机](Steam-Base-Machines_CN#7-空气压缩机-air-compressor)、[空气离心机](Steam-Base-Machines_CN#8-空气离心机-atmospheric-centrifuge)、[蒸汽奇点压缩机](Steam-Base-Machines_CN#9-蒸汽奇点压缩机-steam-singularity-compressor)。
+包含机器：[奇点钻井枢纽](Steam-Base-Machines_CN#1-奇点钻井枢纽-singularity-drilling-hub)、[蒸汽流体钻井](Steam-Base-Machines_CN#2-蒸汽流体钻井-steam-fluid-drill)、[地壳蒸汽掘进机](Steam-Base-Machines_CN#3-地壳蒸汽掘进机-crust-steam-borer)、[地脉蒸汽热解机](Steam-Base-Machines_CN#5-地脉蒸汽热解机-vein-steam-pyrolyzer)、[大型蒸汽熔炉](Steam-Base-Machines_CN#6-大型蒸汽熔炉-large-steam-furnace)、[空气压缩机](Steam-Base-Machines_CN#7-空气压缩机-air-compressor)、[空气离心机](Steam-Base-Machines_CN#8-空气离心机-atmospheric-centrifuge)。
 
 ### MTEEnhancedMultiBlockBase 体系（11 台）
 
@@ -57,6 +62,16 @@ GTSR 模组共包含 **20 台多方块机器**，分属 **2 大基类体系**。
 - **特殊供能**：平炉需过热蒸汽、制氨工厂需蒸汽+炼油气、动力加工阵列需过热蒸汽、机械蒸汽压缩机消耗普通蒸汽产出超热蒸汽。
 
 包含机器：[蒸汽枢纽阵列](Enhanced-Machines_CN#1-蒸汽枢纽阵列-steam-hub-array)、[蓄水枢纽阵列](Enhanced-Machines_CN#2-蓄水枢纽阵列-water-hub-array)、[大型焦炉](Enhanced-Machines_CN#3-大型焦炉-large-coke-oven)、[平炉](Enhanced-Machines_CN#4-平炉-siemens-martin-furnace)、[大型地热蒸汽锅炉](Enhanced-Machines_CN#5-大型地热蒸汽锅炉-large-geothermal-steam-boiler)、[巨型蒸汽轮机机组](Enhanced-Machines_CN#6-巨型蒸汽轮机机组-mega-steam-turbine-array)、[大型太阳能超压阵列](Enhanced-Machines_CN#7-大型太阳能超压阵列-large-solar-overpressure-array)、[动力加工阵列](Enhanced-Machines_CN#8-动力加工阵列-kinetic-processing-array)、[自驱式机械蒸汽压缩机](Enhanced-Machines_CN#9-自驱式机械蒸汽压缩机-gear-steam-compressor)、[制氨工厂](Enhanced-Machines_CN#10-制氨工厂-ammonia-plant)、[加固砖高炉](Enhanced-Machines_CN#11-加固砖高炉-reinforced-brick-blast-furnace)。
+
+### MTESingularityMachineBase 体系（4 台）
+
+奇点机制多方块机器，基于蒸汽纠缠奇点运行。核心特性：
+
+- **奇点消耗/产出**：消耗奇点燃料或累积热量产出奇点（蒸汽纠缠奇点/临界蒸汽纠缠奇点）。
+- **高级机制**：热量累积公式、蒸汽压缩/解压双模式、跨维度虚空采矿等。
+- **无 4 倍速**：本体系不享受 SteamMultiBlockBase 的过热蒸汽 4 倍速加速。
+
+包含机器：[地壳物质聚合器](Steam-Base-Machines_CN#4-地壳物质聚合器-crust-matter-aggregator)（详见蒸汽基座机器页）、[蒸汽奇点纠缠装置](Enhanced-Machines_CN#12-蒸汽奇点纠缠装置-steam-singularity-entangler)、[临界纠缠奇点稳定装置](Enhanced-Machines_CN#13-临界纠缠奇点稳定装置-critical-entangled-singularity-stabilizer)、[致密态蒸汽操控装置](Enhanced-Machines_CN#14-致密态蒸汽操控装置-dense-state-steam-manipulator)（详见强化加工机器页）。
 
 ## 4. 术语表
 
@@ -97,7 +112,7 @@ GTSR 模组共包含 **20 台多方块机器**，分属 **2 大基类体系**。
 
 ### SteamMultiBase 体系
 
-详见 [蒸汽基座机器（9 台）](Steam-Base-Machines_CN)，包含：
+详见 [蒸汽基座机器（8 台在役 + 1 台废弃）](Steam-Base-Machines_CN)，包含：
 
 - [奇点钻井枢纽](Steam-Base-Machines_CN#1-奇点钻井枢纽-singularity-drilling-hub)
 - [蒸汽流体钻井](Steam-Base-Machines_CN#2-蒸汽流体钻井-steam-fluid-drill)
@@ -107,11 +122,11 @@ GTSR 模组共包含 **20 台多方块机器**，分属 **2 大基类体系**。
 - [大型蒸汽熔炉](Steam-Base-Machines_CN#6-大型蒸汽熔炉-large-steam-furnace)
 - [空气压缩机](Steam-Base-Machines_CN#7-空气压缩机-air-compressor)
 - [空气离心机](Steam-Base-Machines_CN#8-空气离心机-atmospheric-centrifuge)
-- [蒸汽奇点压缩机](Steam-Base-Machines_CN#9-蒸汽奇点压缩机-steam-singularity-compressor)
+- [蒸汽奇点压缩机（已废弃）](Steam-Base-Machines_CN#9-蒸汽奇点压缩机-steam-singularity-compressor)
 
 ### EnhancedMultiBlockBase 体系
 
-详见 [强化加工机器（11 台）](Enhanced-Machines_CN)，包含：
+详见 [强化加工机器（14 台）](Enhanced-Machines_CN)，包含：
 
 - [蒸汽枢纽阵列](Enhanced-Machines_CN#1-蒸汽枢纽阵列-steam-hub-array)
 - [蓄水枢纽阵列](Enhanced-Machines_CN#2-蓄水枢纽阵列-water-hub-array)
@@ -124,6 +139,11 @@ GTSR 模组共包含 **20 台多方块机器**，分属 **2 大基类体系**。
 - [自驱式机械蒸汽压缩机](Enhanced-Machines_CN#9-自驱式机械蒸汽压缩机-gear-steam-compressor)
 - [制氨工厂](Enhanced-Machines_CN#10-制氨工厂-ammonia-plant)
 - [加固砖高炉](Enhanced-Machines_CN#11-加固砖高炉-reinforced-brick-blast-furnace)
+- [蒸汽奇点纠缠装置](Enhanced-Machines_CN#12-蒸汽奇点纠缠装置-steam-singularity-entangler)
+- [临界纠缠奇点稳定装置](Enhanced-Machines_CN#13-临界纠缠奇点稳定装置-critical-entangled-singularity-stabilizer)
+- [致密态蒸汽操控装置](Enhanced-Machines_CN#14-致密态蒸汽操控装置-dense-state-steam-manipulator)
 
 ---
+
+> 最后核对版本: v1.10.57 | 核对日期: 2026-08-11
 

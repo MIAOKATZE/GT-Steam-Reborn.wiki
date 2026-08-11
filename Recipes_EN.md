@@ -1,6 +1,6 @@
 # Recipes Overview
 
-This page details the **9 RecipeMaps** of the GTSR mod and all their recipes. The GTSR recipe system consists of two classes: `GTSRRecipeMaps` (RecipeMap registration) and `GTSRRecipeLoader` (recipe loading), covering machine processing recipes, NEI display pseudo-recipes, and related catalyst and chip crafting recipes.
+This page details the **11 RecipeMaps** of the GTSR mod and all their recipes. The GTSR recipe system consists of two classes: `GTSRRecipeMaps` (RecipeMap registration) and `GTSRRecipeLoader` (recipe loading), covering machine processing recipes, NEI display pseudo-recipes, and related catalyst and chip crafting recipes.
 
 > ℹ️ **Data Declaration:** All recipe data on this page has been verified one-by-one against the source code `GTSRRecipeMaps.java` and `GTSRRecipeLoader.java`. If any data is inconsistent with in-game NEI display, please refer to the source code as authoritative and submit an issue.
 
@@ -12,7 +12,7 @@ This page details the **9 RecipeMaps** of the GTSR mod and all their recipes. Th
 4. [Ammonia Plant Recipes](#4-ammonia-plant-recipes-ap)
 5. [Air Compressor Recipes](#5-air-compressor-recipes-ac)
 6. [Atmospheric Centrifuge Recipes](#6-atmospheric-centrifuge-recipes-ac)
-7. [Steam Singularity Compressor Recipes](#7-steam-singularity-compressor-recipes-ssc)
+7. [Steam Singularity Entangler Recipes](#7-steam-singularity-entangler-recipes-sse)
 8. [Large Geothermal Steam Boiler Recipes](#8-large-geothermal-steam-boiler-recipes-lgsb)
 9. [Steam Fluid Drill Recipes](#9-steam-fluid-drill-recipes-sfd)
 10. [Gear Steam Compressor Recipes](#10-gear-steam-compressor-recipes-gsc)
@@ -22,7 +22,7 @@ This page details the **9 RecipeMaps** of the GTSR mod and all their recipes. Th
 
 ## 1. Recipe System Overview
 
-GTSR defines a total of **9 RecipeMaps**, each bound to one or more multiblock machines. Recipes are registered uniformly during the PostInit phase via `GTSRRecipeLoader.run()`.
+GTSR defines a total of **11 RecipeMaps**, each bound to one or more multiblock machines. Recipes are registered uniformly during the PostInit phase via `GTSRRecipeLoader.run()`.
 
 ### 1.1 RecipeMap Overview Table
 
@@ -33,17 +33,19 @@ GTSR defines a total of **9 RecipeMaps**, each bound to one or more multiblock m
 | 3 | `ammoniaPlantRecipes` | Ammonia Plant (制氨工厂, AP) | Refinery Gas + Nitrogen → Ammonia | 0 / 2, 2 / 1 |
 | 4 | `airCompressorRecipes` | Air Compressor (空气压缩机, AC) | Produces Air / Nether Air | 0 / 0, 1 / 1 |
 | 5 | `atmosphericCentrifugeRecipes` | Atmospheric Centrifuge (空气离心机, AC) | Separates air into Nitrogen, Oxygen and rare gases | 0 / 0, 1 / 9 |
-| 6 | `steamSingularityCompressorRecipes` | Steam Singularity Compressor (蒸汽奇点压缩机, SSC) | Steam → Steam Entangled Singularity (NEI display) | 0 / 1, 1 / 0 |
-| 7 | `geothermalSteamBoilerRecipes` | Large Geothermal Steam Boiler (大型地热蒸汽锅炉, LGSB) | Lava byproduct display (NEI display) | 0 / 12, 1 / 0 |
-| 8 | `steamFluidDrillRecipes` | Steam Fluid Drill (蒸汽流体钻井, SFD) | Water / Distilled Water / Saltwater / Lava output display | 0 / 1, 1 / 0 |
-| 9 | `gearSteamCompressorRecipes` | Gear Steam Compressor (自驱式机械蒸汽压缩机, GSC) | Steam → Superheated Steam + Distilled Water (NEI display) | 0 / 0, 1 / 2 |
+| 6 | `steamSingularityEntanglerRecipes` | Steam Singularity Entangler (蒸汽奇点纠缠装置, SSE) | Steam / Superheated / Supercritical → Steam Entangled Singularity (3 NEI display recipes) | 0 / 1, 1 / 0 |
+| 7 | `criticalSingularityCompressorRecipes` | Critical Singularity Compressor (临界纠缠奇点稳定装置, CSC) | Dense Steam / Dense Superheated / Dense Supercritical → Critical Steam Entangled Singularity (3 NEI display recipes) | 0 / 1, 1 / 0 |
+| 8 | `denseStateManipulatorRecipes` | Dense State Manipulator (致密态操纵装置, DSM) | Steam ↔ Dense Steam, compress / decompress (6 NEI display recipes) | 0 / 0, 1 / 1 |
+| 9 | `geothermalSteamBoilerRecipes` | Large Geothermal Steam Boiler (大型地热蒸汽锅炉, LGSB) | Lava byproduct display (NEI display) | 0 / 12, 1 / 0 |
+| 10 | `steamFluidDrillRecipes` | Steam Fluid Drill (蒸汽流体钻井, SFD) | Water / Distilled Water / Saltwater / Lava output display | 0 / 0, 0 / 1 |
+| 11 | `gearSteamCompressorRecipes` | Gear Steam Compressor (自驱式机械蒸汽压缩机, GSC) | Steam → Superheated Steam + Distilled Water (NEI display) | 0 / 0, 1 / 2 |
 
 ### 1.2 Recipe Lookup and Execution Mechanism
 
 GTSR RecipeMaps fall into two categories:
 
 - **Actual processing recipes** (#1~#3): Machines query the RecipeMap via `checkProcessing()` and execute actual processing with real input consumption and output production.
-- **NEI display recipes** (#4~#9): Machines do not query the RecipeMap at runtime; instead, they produce output based on built-in logic. Recipes registered in the RecipeMap are only used for NEI interface display to help players understand output content.
+- **NEI display recipes** (#4~#11): Machines do not query the RecipeMap at runtime; instead, they produce output based on built-in logic. Recipes registered in the RecipeMap are only used for NEI interface display to help players understand output content.
 
 > ℹ️ **Note:** Although the Air Compressor and Atmospheric Centrifuge register NEI display recipes, the actual machine output is determined by Tier (Bronze/Steel) and parallel count. The values in the recipes are baseline values only.
 
@@ -53,7 +55,9 @@ GTSR RecipeMaps fall into two categories:
 
 - `AIR_COMPRESSOR_FORMATTER`: In Air Compressor recipes, if output contains `netherair`, appends a Nether recipe tooltip.
 - `GEOTHERMAL_CHIP_FORMATTER`: In Geothermal Boiler recipes, if output exceeds 8 items (i.e., chip recipe), appends a chip requirement tooltip.
-- `STEAM_FLUID_DRILL_FORMATTER`: In Fluid Drill recipes, appends efficiency tooltips based on output fluid type (Saltwater/Distilled Water 10%, Lava 0.5%).
+- `STEAM_FLUID_DRILL_FORMATTER`: In Fluid Drill recipes, appends efficiency tooltips based on output fluid type (Distilled Water 20%, Saltwater 10%, Lava 0.5% / 5% in Nether).
+- `STEAM_SINGULARITY_ENTANGLER_FORMATTER`: In SSE recipes, appends a blue tooltip explaining how the singularity is obtained.
+- `CRITICAL_SINGULARITY_COMPRESSOR_FORMATTER`: In CSC recipes, appends a blue tooltip explaining how the critical singularity is obtained.
 
 ---
 
@@ -65,9 +69,9 @@ The Large Coke Oven (LCO, 大型焦炉) is the multiblock-enhanced version of th
 
 | Input | Output | Processing Time | EU/t | Notes |
 |---|---|---|---|---|
-| Coal ×1 `gregtech:gemCoal` | Coke ×1 `fuelCoke`<br>Creosote 500 mB `gregtech:creosote` | 1800 ticks (90 sec) | 0 | Base recipe; parallel Bronze=8 / Steel=16 |
+| Coal ×1 `gregtech:gemCoal` | Coke ×1 `fuelCoke`<br>Creosote 500 mB `gregtech:creosote` | 1800 ticks (90 sec) | 0 | Base recipe; parallel Bronze=24 / Steel=64 |
 
-> ℹ️ **Note:** The base recipe time is 90 seconds (1800 ticks). The Large Coke Oven features a heat system; at full heat, actual processing time can be reduced to approximately 800 seconds (this is a machine runtime behavior, not a recipe attribute). See the Large Coke Oven machine page for details.
+> ℹ️ **Note:** The base recipe time is 90 seconds (1800 ticks). The Large Coke Oven features a heat system and base speed bonus: Bronze tier base speed 120% (duration × 1/1.2), Steel tier base speed 200% (duration × 1/2.0, 90 sec → 45 sec); at full heat (mHeat=1.0) processing time is further reduced by × 1/(1+mHeat), at most halved again (e.g., Steel at full heat 45 sec → 22.5 sec). This is a machine runtime behavior, not a recipe attribute. See the Large Coke Oven machine page for details.
 
 ---
 
@@ -163,33 +167,57 @@ The Atmospheric Centrifuge's chip mechanism is controlled by the `RareGasSeparat
 - **Bronze tier ignores chip**, always runs basic recipes.
 - **Only Steel tier** (`mSetTier >= 2`) activates the chip.
 
-> ⚠️ **Warning:** The Rare Gas Separation Chip is crafted via the Assembler, requiring Steam Entangled Singularity ×16 + Stainless Steel Double Plate ×32 + HV Circuit ×8 + Stainless Steel Screw ×64 + HV Electric Motor ×32, with Soldering Alloy 4 ingots as flux, taking 40 sec (HV).
+> ⚠️ **Warning:** The Rare Gas Separation Chip is crafted via the Assembler, requiring Steam Entangled Singularity ×16 + Stainless Steel Double Plate ×32 + HV Circuit ×8 + Stainless Steel Screw ×64 + HV Electric Motor ×32, with Soldering Alloy 6 ingots as flux, taking 40 sec (HV).
 
 ---
 
-## 7. Steam Singularity Compressor Recipes (SSC)
+## 7. Steam Singularity Entangler Recipes (SSE)
 
-The Steam Singularity Compressor (SSC, 蒸汽奇点压缩机) accumulates heat through continuous operation, producing a **Steam Entangled Singularity** when heat reaches 100%. This is one of GTSR's ultimate machines.
-
-### NEI Display Recipe
-
-| Input | Output | Processing Time | EU/t | Notes |
-|---|---|---|---|---|
-| Steam 600,000,000 mB `gregtech:steam` | Steam Entangled Singularity ×1 | 100000 ticks (5000 sec) | 0 | NEI pseudo-recipe, for display of total consumption only |
+The Steam Singularity Entangler (SSE, 蒸汽奇点纠缠装置) and its family machines (Critical Singularity Compressor CSC, Dense State Manipulator DSM) register NEI display pseudo-recipes. The machines do not query the RecipeMap for actual processing; instead, they devour steam to accumulate heat and produce a singularity when heat reaches 100%. These are among GTSR's ultimate machines.
 
 ### 7.1 Heat Mechanism Description
 
-The NEI display recipe is a pseudo-recipe. The actual mechanism is as follows:
+- **Heat gain**: Each cycle (20 ticks) drains the full amount of the highest-grade steam present; heat gain = steam coefficient x y(x).
+- **Heat formula**: Tier 1 (SSE) y=0.005x/(x+200000) (cap 0.5%/s); Tier 2 (CSC) y=0.002x/(x+1000) (cap 0.2%/s).
+- **Steam coefficients**: Steam/DenseSteam 0.5, Superheated/DenseSuperheated 1, Supercritical/DenseSupercritical 2 (SSE accepts only normal steam variants; CSC additionally accepts dense variants).
+- **Output threshold**: At `100%` (1.0) heat, produces 1 singularity (Steam Entangled Singularity on Tier 1 / Critical Steam Entangled Singularity on Tier 2) and resets heat.
+- **Heat decay**: 1% (0.01) per second whenever the machine is off (incl. soft-hammer shutdown) or starved.
+- **Mode switching**: SSE/CSC are fixed aggregation modes with no screwdriver mode switching; the Dense State Manipulator (DSM) can be switched between Steam Compression / Steam Decompression at any time with a screwdriver (requires Tier 2 structure, see the [machine page](Steam-Base-Machines_EN) for details).
 
-- **Heat increment**: Each recipe completion (20 tick cycle) increases heat by `0.02%` (0.0002).
-- **Output threshold**: When heat reaches `100%` (1.0), produces 1 singularity and resets heat.
-- **Required runs**: 5000 recipe completions.
-- **Required time**: Approximately 5000 seconds (83.3 minutes) of continuous operation.
-- **Shutdown decay**: Once operation stops (insufficient steam), heat immediately decays at `0.1%/tick` (0.001), with no 1200 tick grace period.
-- **Steam consumption**: 80,000 L/s.
-- **Superheated steam acceleration**: When supplied with superheated steam, 4× speed, reducing output time to approximately 21 minutes.
+> ⚠️ **Key Reminder:** Heat decay has no grace period - stopping steam supply immediately begins decay. Ensure continuous stable steam supply, otherwise previous accumulation will rapidly reset to zero.
 
-> ⚠️ **Key Reminder:** Heat decay has no grace period — stopping steam supply immediately begins decay. Ensure continuous stable steam supply, otherwise previous accumulation will rapidly reset to zero.
+### 7.2 SSE NEI Display Recipes (3)
+
+The Steam Singularity Entangler (SSE) registers `steamSingularityEntanglerRecipes` with 3 NEI display recipes for display only. Actual output is computed by the machine's `checkProcessing()` based on the heat mechanism (fluid input amount is not written):
+
+| # | Input (Fluid) | Output (Item) | Processing Time | EU/t | Notes |
+|---|---|---|---|---|---|
+| 1 | Steam `gregtech:steam` | Steam Entangled Singularity ×1 | 20 ticks | 0 | NEI display recipe; blue tooltip |
+| 2 | Superheated Steam `ic2superheatedsteam` | Steam Entangled Singularity ×1 | 20 ticks | 0 | Same as above |
+| 3 | Supercritical Steam `supercriticalsteam` | Steam Entangled Singularity ×1 | 20 ticks | 0 | Same as above |
+
+### 7.3 CSC (Critical Singularity Compressor) NEI Display Recipes (3)
+
+The Critical Singularity Compressor (CSC, 临界纠缠奇点稳定装置) is a Tier 2 machine registering `criticalSingularityCompressorRecipes` with 3 NEI display recipes for display only. CSC accepts dense steam variants (Dense Steam / Dense Superheated / Dense Supercritical), uses the heat formula y=0.002x/(x+1000) (cap 0.2%/s), and produces a **Critical Steam Entangled Singularity** at 100% heat; the structure requires an input bus and an output bus:
+
+| # | Input (Fluid) | Output (Item) | Processing Time | EU/t | Notes |
+|---|---|---|---|---|---|
+| 1 | Dense Steam `densesteam` | Critical Steam Entangled Singularity ×1 | 20 ticks | 0 | NEI display recipe; blue tooltip |
+| 2 | Dense Superheated Steam `densesuperheatedsteam` | Critical Steam Entangled Singularity ×1 | 20 ticks | 0 | Same as above |
+| 3 | Dense Supercritical Steam `densesupercriticalsteam` | Critical Steam Entangled Singularity ×1 | 20 ticks | 0 | Same as above |
+
+### 7.4 DSM (Dense State Manipulator) NEI Display Recipes (6)
+
+The Dense State Manipulator (DSM, 致密态操纵装置) is a Tier 2 machine registering `denseStateManipulatorRecipes` with 6 NEI display recipes (3 compress + 3 decompress). The compress/decompress ratio is always **1000:1**; switch modes with a screwdriver:
+
+| # | Mode | Input (Fluid) | Output (Fluid) | Processing Time | EU/t | Notes |
+|---|---|---|---|---|---|---|
+| 1 | Compress | Steam 1000 mB | Dense Steam 1 mB | 20 ticks | 0 | NEI display recipe |
+| 2 | Compress | Superheated Steam 1000 mB | Dense Superheated Steam 1 mB | 20 ticks | 0 | NEI display recipe |
+| 3 | Compress | Supercritical Steam 1000 mB | Dense Supercritical Steam 1 mB | 20 ticks | 0 | NEI display recipe |
+| 4 | Decompress | Dense Steam 1 mB | Steam 1000 mB | 20 ticks | 0 | NEI display recipe |
+| 5 | Decompress | Dense Superheated Steam 1 mB | Superheated Steam 1000 mB | 20 ticks | 0 | NEI display recipe |
+| 6 | Decompress | Dense Supercritical Steam 1 mB | Supercritical Steam 1000 mB | 20 ticks | 0 | NEI display recipe |
 
 ---
 
@@ -243,16 +271,16 @@ The Steam Fluid Drill (SFD, 蒸汽流体钻井) extracts underground fluids. NEI
 | # | Input | Output | Processing Time | EU/t | Notes |
 |---|---|---|---|---|---|
 | 1 | (none) | Water 2000 mB `gregtech:water` | 0 | 0 | Water mode; Bronze/Steel both available |
-| 2 | (none) | Distilled Water 200 mB `ic2distilledwater` | 0 | 0 | 10% efficiency; NEI appends gold tooltip; requires Steel tier |
+| 2 | (none) | Distilled Water 400 mB `ic2distilledwater` | 0 | 0 | 20% efficiency; NEI appends gold tooltip; requires Steel tier |
 | 3 | (none) | Saltwater 200 mB `gregtech:saltwater` | 0 | 0 | 10% efficiency; NEI appends gold tooltip; requires Steel tier |
-| 4 | (none) | Lava 10 mB `minecraft:lava` | 0 | 0 | 0.5% efficiency; NEI appends gold tooltip; requires Steel tier |
+| 4 | (none) | Lava 10 mB `minecraft:lava` | 0 | 0 | 0.5% efficiency (5% in Nether); NEI appends gold tooltip; requires Steel tier |
 
 ### 9.1 Dimension/Mode Output Description
 
 - **Water mode** (Bronze/Steel): Produces water; efficiency accumulates over working time. Bronze +33/tick, Steel +3/tick.
-- **Distilled Water mode** (Steel only): 10% of water mode efficiency, switch with screwdriver right-click.
+- **Distilled Water mode** (Steel only): 20% of water mode efficiency, switch with screwdriver right-click.
 - **Saltwater mode** (Steel only): 10% of water mode efficiency.
-- **Lava mode** (Steel only): Extremely low efficiency (0.5%), requires large steam supply (4000 L/s).
+- **Lava mode** (Steel only): Extremely low efficiency (0.5%, 5% in Nether), requires large steam supply (4000 L/s).
 
 > ℹ️ **Mode Switching:** Only Steel tier supports screwdriver right-click to switch modes. Bronze is locked to Water mode. Switching modes resets efficiency accumulation.
 
@@ -281,7 +309,7 @@ The Gear Steam Compressor (GSC, 自驱式机械蒸汽压缩机) compresses regul
 | RecipeMap Registration | `src/main/java/com/miaokatze/gtsr/api/recipe/GTSRRecipeMaps.java` |
 | Recipe Loading | `src/main/java/com/miaokatze/gtsr/loader/GTSRRecipeLoader.java` |
 | Registration Timing | PostInit phase (`GTSRRecipeLoader.run()`) |
-| Registration Order | Coke Oven → Siemens-Martin → Ammonia → Air Compressor → Centrifuge → Chips → Catalysts → Cache Nodes → Remote Nodes → Workbench Recipes → Assembler Recipes → Hatch Recipes → Distilled Water Hatch Recipe → Singularity Compressor Pseudo-recipe → Geothermal Boiler Pseudo-recipe → Fluid Drill Pseudo-recipe → Gear Compressor Pseudo-recipe |
+| Registration Order | Coke Oven → Siemens-Martin → Ammonia → Air Compressor → Centrifuge → Chips → Catalysts → Cache Nodes → Tiny Planet → Hub Terminal → Node NBT Clear → Nodes → Multiblock Workbench → Multiblock Assembler → Hatches → Distilled Water Hatch → Geothermal Boiler Display → Fluid Drill Display → GSC Display → SSE Display → CSC Display → DSM Display → Reinforced Brick Blast Furnace → Legacy Conversion |
 
 ### 11.2 Null Safety Mechanism
 
@@ -300,4 +328,6 @@ GTSRRecipeLoader implements comprehensive null safety to ensure recipe registrat
 
 ---
 
-[Back to Home](Home_EN) | [中文](Recipes_CN)
+> ℹ️ **Last verified version: v1.10.57 | Verification date: 2026-08-11**
+
+[Back to Home](Home) | [中文](Recipes_CN)

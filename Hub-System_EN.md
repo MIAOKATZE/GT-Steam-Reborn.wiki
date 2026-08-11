@@ -33,8 +33,8 @@ The table below lists the core parameters of the three hub multiblock machines i
 
 | Hub | Chinese Name | English Name | Size | Tier | Accepted Nodes | Fluid Type | Steam Consumption |
 |---|---|---|---|---|---|---|---|
-| `MTESteamHubArray` | 蒸汽枢纽阵列 | Steam Hub Array (SHA) | 9×9×3-5 | Bronze/Steel/TungstenSteel | Steam/Reinforced/Overpressure Steam Cache Node | steam (+dense/supercritical, requires reinforced chip) | None |
-| `MTEWaterHubArray` | 蓄水枢纽阵列 | Water Hub Array (WHA) | 7×7×2-4 | Bronze/Steel | Water Cache Node | water, ic2distilledwater | None |
+| `MTESteamHubArray` | 蒸汽枢纽阵列 | Steam Hub Array (SHA) | 9×9×3-32 | Bronze/Steel/TungstenSteel | Steam/Reinforced/Overpressure Steam Cache Node | steam (+dense/supercritical, requires reinforced chip) | None |
+| `MTEWaterHubArray` | 蓄水枢纽阵列 | Water Hub Array (WHA) | 7×7×2-31 | Bronze/Steel | Water Cache Node | water, ic2distilledwater | None |
 | `MTESingularityDrillingHub` | 奇点钻井枢纽 | Singularity Drilling Hub (SDH) | 12×12×12 | Steel (only) | Singularity Miner/Drilling Node | None (driver type) | 8000 + node tier consumption L/s superheated steam |
 
 ---
@@ -45,10 +45,10 @@ The table below lists the core parameters of the six node types in GTSR.
 
 | Node | Chinese Name | English Name | Bound Hub | Self Capacity | Auto Output Rate | Hub Interaction Rate | Binding Singularity Cost |
 |---|---|---|---|---|---|---|---|
-| `MTESteamCacheNode` | 蒸汽缓存节点 | Steam Cache Node | Steam Hub | 16,000,000 L | 1,000,000 L/s | 1,000,000 L/s | 0 |
-| `MTEReinforcedSteamCacheNode` | 强化蒸汽缓存节点 | Reinforced Steam Cache Node | Steam Hub | 16,000,000 L | 1,000,000 L/s | 1,000,000 L/s | 1 |
-| `MTEOverpressureSteamCacheNode` | 超压蒸汽缓存节点 | Overpressure Steam Cache Node | Steam Hub (requires reinforced chip + tier 3) | 256,000,000 L | 32,000,000 L/s | 32,000,000 L/s | 8 |
-| `MTEWaterCacheNode` | 水缓存节点 | Water Cache Node | Water Hub | 128,000 L | 8,000 L/s | 8,000 L/s | 0 |
+| `MTESteamCacheNode` | 蒸汽缓存节点 | Steam Cache Node | Steam Hub | 16,000,000 L | 2,000,000 L/s | 2,000,000 L/s | 0 |
+| `MTEReinforcedSteamCacheNode` | 强化蒸汽缓存节点 | Reinforced Steam Cache Node | Steam Hub | 16,000,000 L | 2,000,000 L/s | 2,000,000 L/s | 1 |
+| `MTEOverpressureSteamCacheNode` | 超压蒸汽缓存节点 | Overpressure Steam Cache Node | Steam Hub (requires reinforced chip + tier 3) | 256,000,000 L | 64,000,000 L/s | 64,000,000 L/s | 8 |
+| `MTEWaterCacheNode` | 水缓存节点 | Water Cache Node | Water Hub | 128,000 L | 16,000 L/s | 16,000 L/s | 0 |
 | `MTESingularityMinerNode` | 奇点采矿节点 | Singularity Miner Node | Singularity Drilling Hub | — | — | — | 1 |
 | `MTESingularityDrillingNode` | 奇点钻井节点 | Singularity Drilling Node | Singularity Drilling Hub | — | — | — | 1 |
 
@@ -106,6 +106,8 @@ The **Hub Terminal** is a handheld remote management device (added in v1.8.2), c
 
 ![Cache Hub Status Terminal](images/HubTerminalCacheStatus.png)
 
+(Image pending: this image exists only in the README/ directory; missing from plan/wiki/images/)
+
 Lists all bound cache nodes, one row per node: node icon, custom name (default name if unnamed), coordinates + dimension, fluid type, storage/capacity (K/M/G formatted, 2 decimals).
 
 Three 16×16 icon buttons on the right of each row (hover for tooltips):
@@ -123,6 +125,8 @@ Each row also has a rename text field + confirm button (≤24 chars, trimmed ser
 ### 5.2 Drilling Hub Status Terminal (Singularity Drilling Hub)
 
 ![Drilling Hub Status Terminal](images/HubTerminalDrillingStatus.png)
+
+(Image pending: this image exists only in the README/ directory; missing from plan/wiki/images/)
 
 Lists all bound miner/drilling nodes: icon, custom name, tier (Mk1~4), status (running/idle/stopped), coordinates + dimension.
 
@@ -151,20 +155,20 @@ Each bound node row in the drilling hub status terminal also provides a **telepo
 
 ## 6. Transfer Mechanism
 
-### 5.1 Steam Hub
+### 6.1 Steam Hub
 
 - **Cross-dimensional supported**: Gets target dimension via `DimensionManager.getWorld(dim)`
 - Transfer frequency: Every 20 ticks (1 second)
 - Transfer direction: Bidirectional (output mode hub → node, input mode node → hub)
-- Auto output: Pushes to front pipe via `SteamHubOutputHatch` at rate 2,000,000 L/s
+- Auto output: Pushes to front pipe via `SteamHubOutputHatch` at rate 20,000,000 L/s
 
-### 5.2 Water Hub
+### 6.2 Water Hub
 
 - **Same dimension only**: `if (node.dimensionId != dimId) continue;`
 - Transfer frequency: Every 20 ticks
-- Auto output rate: 128,000 L/s
+- Auto output rate: 1,280,000 L/s
 
-### 5.3 Singularity Drilling Hub
+### 6.3 Singularity Drilling Hub
 
 - **Cross-dimensional supported**: Nodes can be in any dimension
 - Node work is driven by the node itself; the hub only consumes steam to stay active
@@ -174,14 +178,14 @@ Each bound node row in the drilling hub status terminal also provides a **telepo
 
 ## 7. Capacity System
 
-### 6.1 Steam Hub Capacity
+### 7.1 Steam Hub Capacity
 
 ```
-Total capacity = normal units×16,000,000 + reinforced units×64,000,000 + overpressure units×512,000,000
-Reinforced chip bonus (tier 3 only): total capacity × 10
+Total capacity = normal units×320,000,000 + reinforced units×1,280,000,000 + overpressure units×20,480,000,000
+Chip bonus: Hub Singularity Chip ×5 total; Reinforced chip (tier 3 only) ×20 total
 ```
 
-Storage unit limit scales with structure layers: `25 × mStackCount` (1-3 layers = 25-75 units)
+Storage unit limit scales with structure layers: `25 × mStackCount` (1-30 layers = 25-750 units)
 
 **Tier and storage unit strict correspondence**:
 
@@ -189,18 +193,18 @@ Storage unit limit scales with structure layers: `25 × mStackCount` (1-3 layers
 - Steel: Can only use reinforced storage units
 - TungstenSteel: Must use overpressure storage units (at least 1)
 
-### 6.2 Water Hub Capacity
+### 7.2 Water Hub Capacity
 
 ```
-Total capacity = normal units×64,000 + reinforced units×256,000
+Total capacity = normal units×1,280,000 + reinforced units×5,120,000
 ```
 
-Storage unit limit: `9 × mStackCount` (1-3 layers = 9-27 units)
+Storage unit limit: `9 × mStackCount` (1-30 layers = 9-270 units)
 
 - Bronze: Can only use normal hub storage units
 - Steel: Can only use reinforced hub storage units
 
-### 6.3 Singularity Drilling Hub
+### 7.3 Singularity Drilling Hub
 
 No internal fluid storage, does not use storage units. Output is pushed directly to OutputBus/OutputHatch.
 
@@ -208,7 +212,7 @@ No internal fluid storage, does not use storage units. Output is pushed directly
 
 ## 8. Singularity Consumption Mechanism
 
-### 7.1 Binding Consumption
+### 8.1 Binding Consumption
 
 | Node | Cost | Notes |
 |---|---|---|
@@ -221,7 +225,7 @@ No internal fluid storage, does not use storage units. Output is pushed directly
 
 Binding consumption is marked via the `gtsr.singularity_consumed` NBT tag, **never cleared** (the same node item will not consume again on re-binding).
 
-### 7.2 Node Upgrade Consumption (Miner/Drilling Node)
+### 8.2 Node Upgrade Consumption (Miner/Drilling Node)
 
 | Upgrade to tier | Miner Node Upgrade Item | Drilling Node Upgrade Item | Singularity Cost |
 |---|---|---|---|
@@ -232,7 +236,7 @@ Binding consumption is marked via the `gtsr.singularity_consumed` NBT tag, **nev
 
 > ⚠️ **Warning:** Upgrades must be done tier by tier (no skipping).
 
-### 7.3 Singularity Drilling Hub Steam Consumption
+### 8.3 Singularity Drilling Hub Steam Consumption
 
 - **Must use superheated steam** (`ic2superheatedsteam`)
 - Base consumption: 8,000 L/s (fixed cost for hub to stay active)
@@ -246,31 +250,32 @@ Binding consumption is marked via the `gtsr.singularity_consumed` NBT tag, **nev
 
 ## 9. Node Operation Details
 
-### 8.1 Singularity Miner Node
+### 9.1 Singularity Miner Node
 
 1. Needs IC2 mining pipe (`miningPipe`) in the input slot
 2. Node drills downward, placing mining pipe tip (`miningPipeTip`)
 3. After reaching bedrock, scans ores within radius (by tier 64×64/96×96/128×128/192×192/288×288)
 4. Uses FakePlayer to mine ores; drops are pushed to hub OutputBus
-5. Work cycle: 3s/1s/12t/6t/1t (by tier)
-6. Fortune: same for normal & small ores (6/7/8/9/12, by tier)
-7. **Chunk loading**: binding to a hub automatically force-loads the node's own and work-range chunks for stable remote operation
+5. Work cycle: 4s/3s/2s/1s/10t (by tier)
+6. Fortune (both modes unified, truncation removed since v1.10.54): same for normal & small ores (6/7/8/9/10, by tier); GT5U `GTOreAdapter` truncates fortune>3 to 3, so since v1.10.54 both raw/crushed modes first take the GT ore base drops (1 raw normal / 2 raw rich, `isNatural` forced), then append vanilla formula extras `max(0, nextInt(fortune+2)-1)` — 6~10 fully effective; non-GT ores use `block.getDrops(fortune)` directly
+7. Crushed mode (v1.10.54): toggled by screwdriver right-click (NBT-persisted); when on, ore drops are replaced with the matching crushed ore, quantity = original count × macerator recipe primary output × 1.5 (no recipe falls back to ×3 legacy behavior); already-processed forms or ores without a matching crushed product keep their original drops
+8. **Chunk loading**: binding to a hub automatically force-loads the node's own and work-range chunks for stable remote operation
 
 By tier parameter table:
 
 | Tier | Mining Radius | Range | Fortune | Work Cycle | Steam Cost L/s |
 |---|---|---|---|---|---|
-| 0 (base) | 32 | 64×64 | VI | 60t (3s) | 5,000 |
-| 1 (Reinforced I) | 48 | 96×96 | VII | 20t (1s) | 10,000 |
-| 2 (Reinforced II) | 64 | 128×128 | VIII | 12t | 20,000 |
-| 3 (Reinforced III) | 96 | 192×192 | IX | 6t | 80,000 |
-| 4 (Reinforced IV) | 144 | 288×288 | XII | 1t | 240,000 |
+| 0 (base) | 32 | 64×64 | VI | 80t (4s) | 5,000 |
+| 1 (Reinforced I) | 48 | 96×96 | VII | 60t (3s) | 10,000 |
+| 2 (Reinforced II) | 64 | 128×128 | VIII | 40t (2s) | 20,000 |
+| 3 (Reinforced III) | 96 | 192×192 | IX | 20t (1s) | 80,000 |
+| 4 (Reinforced IV) | 144 | 288×288 | X | 10t | 240,000 |
 
-### 8.2 Singularity Drilling Node
+### 9.2 Singularity Drilling Node
 
 1. Needs IC2 mining pipe in input slots (3 slots)
 2. Node drills downward to bedrock
-3. After reaching bedrock, extracts underground fluid once every 8 work cycles (about 8 seconds)
+3. After reaching bedrock, extracts underground fluid once every 8 ticks (0.4 seconds)
 4. Extraction range: 1×1/2×2/4×4/8×8 chunks (by tier)
 5. Extraction coefficient: 10.0/12.0/15.0/18.0 (by tier)
 6. Fluid lock: The fluid type of the first extraction is locked; only the same fluid is extracted afterwards
@@ -291,19 +296,19 @@ By tier parameter table:
 
 ## 10. Chip Functions
 
-### 9.1 HubSingularityChip (Hub Singularity Chip)
+### 10.1 HubSingularityChip (Hub Singularity Chip)
 
-- Steam Hub: **Required** to enable node transfer
+- Steam Hub: **Required** to enable node transfer; hub total capacity ×5 when installed (same on Water Hub)
 - Water Hub: **Required** to enable node transfer
 - Singularity Drilling Hub: Optional, only for debugging (right-click hub to send binding debug info)
 - ~~Right-click node while held: Adjust transfer rate percentage~~ (removed in v1.8.3; use Hub Terminal right-click on node / terminal UI button instead)
 
-### 9.2 ReinforcedHubSingularityChip (Reinforced Hub Singularity Upgrade Chip)
+### 10.2 ReinforcedHubSingularityChip (Reinforced Hub Singularity Upgrade Chip)
 
 - **Only effective on tier 3 (TungstenSteel) Steam Hub**
 - Functions:
   - Enables dense/supercritical steam compatibility
-  - Capacity ×10
+  - Capacity ×20
   - Allows Overpressure Steam Cache Node binding
   - Backward compatible with all `HubSingularityChip` functions
 - Not effective on non-tier-3 hubs (GUI shows red "Requires higher hub tier")
@@ -341,4 +346,6 @@ Hold a `HubSingularityChip` and right-click any hub to send binding debug info t
 
 ---
 
-[Back to Home](Home_EN) | [中文](Hub-System_CN)
+[Back to Home](Home) | [中文](Hub-System_CN)
+
+> Last verified: v1.10.57 | Date: 2026-08-11

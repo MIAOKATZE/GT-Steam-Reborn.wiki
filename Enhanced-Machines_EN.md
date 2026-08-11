@@ -1,6 +1,6 @@
-# Enhanced Machines (11 machines)
+# Enhanced Machines (14 machines)
 
-This page details the 11 multiblock machines of the **MTEEnhancedMultiBlockBase** base class. These are enhanced machines, most of which do not directly consume steam (unless specifically noted), featuring complex mechanisms such as heat systems, catalyst grading, and hub-node transmission.
+This page details the 14 multiblock machines of the **MTEEnhancedMultiBlockBase** base class. These are enhanced machines, most of which do not directly consume steam (unless specifically noted), featuring complex mechanisms such as heat systems, catalyst grading, and hub-node transmission.
 
 Back to [Machines Overview](Machines-Overview_EN).
 
@@ -17,6 +17,9 @@ Back to [Machines Overview](Machines-Overview_EN).
 9. [Gear Steam Compressor](#9-gear-steam-compressor)
 10. [Ammonia Plant](#10-ammonia-plant)
 11. [Reinforced Brick Blast Furnace](#11-reinforced-brick-blast-furnace)
+12. [Steam Singularity Entangler](#12-steam-singularity-entangler)
+13. [Critical Entangled Singularity Stabilizer](#13-critical-entangled-singularity-stabilizer)
+14. [Dense State Steam Manipulator](#14-dense-state-steam-manipulator)
 
 ---
 
@@ -28,28 +31,31 @@ Back to [Machines Overview](Machines-Overview_EN).
 |---|---|
 | MetaTileEntityID | STEAM_HUB_ARRAY (6) |
 | Class Name | MTESteamHubArray |
-| Structure Size | 9×9×3-5 (CAP+BASE+1-3 STACK, variable height) |
+| Structure Size | 9×9×3-32 (CAP+BASE+1-30 STACK, total height 3~32 layers) |
 | Tier | 3-tier: Bronze(1) / Steel(2) / TungstenSteel(3) |
 | Steam Type | Normal+Dense+Supercritical (Tier 3 + reinforced chip unlocks any steam fluid) |
-| Auto Output Rate | 2,000,000 L/s |
+| Auto Output Rate | 20,000,000 L/tick (= 400,000,000 L/s) |
 | Node Transmission Rate | 1,000,000 L/20tick |
-| Storage Unit Capacity | Normal 16M L / Reinforced 64M L / Overpressure 512M L |
-| Storage Unit Limit | 25 × mStackCount (1-3 layers = 25-75 units) |
+| Storage Unit Capacity | Normal 320M L / Reinforced 1.28G L / Overpressure 20.48G L |
+| Storage Unit Limit | 25 × mStackCount (1-30 layers = 25-750 units) |
+| Max Total Capacity | 307.2T L (750 overpressure units × 20.48G L × reinforced chip ×20) |
 | RecipeMap | None (Hub type) |
 | Parallel Count | N/A |
-| Controller Slot | HubSingularityChip (enables node binding) / ReinforcedHubSingularityChip (Tier 3: capacity×10 + accepts any steam + allows overpressure node binding) |
+| Controller Slot | HubSingularityChip (capacity ×5, enables node binding) / ReinforcedHubSingularityChip (Tier 3: capacity ×20 + accepts any steam + allows overpressure node binding) |
 | Tier-Storage Unit Strict Correspondence | Bronze can only use Normal units / Steel can only use Reinforced units / TungstenSteel must use Overpressure units (at least 1) |
 | Special | Does not consume steam; transmits with bound nodes every 20tick; screwdriver right-click toggles overflow input mode; node binding consumes singularities (Steam 0 / Reinforced 1 / Overpressure 8) |
 
 ### Working Mechanism
 
-The Steam Hub Array is the core hub for steam storage and distribution, supporting variable-height structures (1-3 STACK layers), with capacity scaling linearly with layer count.
+The Steam Hub Array is the core hub for steam storage and distribution, supporting variable-height structures (1-30 STACK layers), with capacity scaling linearly with layer count.
 
-**Storage Units**: Must strictly correspond to Tier. Bronze can only use Normal units (16M L), Steel can only use Reinforced units (64M L), TungstenSteel must use Overpressure units (512M L, at least 1).
+**Storage Units**: Must strictly correspond to Tier. Bronze can only use Normal units (320M L), Steel can only use Reinforced units (1.28G L), TungstenSteel must use Overpressure units (20.48G L, at least 1). Up to 25 units per layer; 1-30 layers can accommodate 25-750 units.
+
+**Capacity Multiplier Chips**: Placing a chip in the controller slot multiplies capacity — HubSingularityChip ×5, ReinforcedHubSingularityChip ×20. Max total capacity = 750 overpressure units × 20.48G L × 20 = 307.2T L.
 
 **Node Binding**: Enabled by placing a chip in the controller slot. Normal chip binds steam nodes (consumes 0 singularities), reinforced chip binds reinforced nodes (consumes 1 singularity), overpressure node binding consumes 8 singularities.
 
-**Tier 3 Privileges**: ReinforcedHubSingularityChip unlocks capacity×10, accepts any steam fluid, and allows overpressure node binding.
+**Tier 3 Privileges**: ReinforcedHubSingularityChip unlocks capacity ×20, accepts any steam fluid, and allows overpressure node binding.
 
 **Does Not Consume Steam**: The hub itself does not consume steam; it only serves as a storage and transmission center. Every 20tick it transmits 1,000,000 L with bound nodes.
 
@@ -63,22 +69,26 @@ The Steam Hub Array is the core hub for steam storage and distribution, supporti
 |---|---|
 | MetaTileEntityID | WATER_HUB_ARRAY (7) |
 | Class Name | MTEWaterHubArray |
-| Structure Size | 7×7×2-4 (BASE+1-3 STACK) |
+| Structure Size | 7×7×2-31 (BASE+1-30 STACK, total height 2~31 layers) |
 | Tier | 2-tier: Bronze(1) / Steel(2) |
-| Auto Output Rate | 128,000 L/s |
+| Auto Output Rate | 1,280,000 L/tick (= 25,600,000 L/s) |
 | Node Transmission Rate | 1,000,000 L/20tick (note: base transmission, but water node's own rate is 8,000 L/s) |
-| Storage Unit Capacity | Normal 64,000 L / Reinforced 256,000 L |
-| Storage Unit Limit | 9 × mStackCount (1-3 layers = 9-27 units) |
+| Storage Unit Capacity | Normal 1.28M L / Reinforced 5.12M L |
+| Storage Unit Limit | 9 × mStackCount (1-30 layers = 9-270 units) |
+| Max Total Capacity | 6.91G L (270 reinforced units × 5.12M L × chip ×5) |
 | Accepted Fluids | water / ic2distilledwater |
 | RecipeMap | None |
 | Cross-Dimension | Same-dimension transmission only |
+| Controller Slot | HubSingularityChip (capacity ×5, enables node binding) |
 | Special | Water buffer node binding consumes 0 singularities |
 
 ### Working Mechanism
 
 The Water Hub Array is the storage and distribution center for water/distilled water, with a structure similar to the Steam Hub Array but smaller in scale. It accepts both `water` and `ic2distilledwater` fluids.
 
-**Storage Units**: Normal unit 64,000 L, Reinforced unit 256,000 L. Up to 9 units per layer; 1-3 layers can accommodate 9-27 units.
+**Storage Units**: Normal unit 1.28M L, Reinforced unit 5.12M L. Up to 9 units per layer; 1-30 layers can accommodate 9-270 units.
+
+**Capacity Multiplier Chip**: Placing a HubSingularityChip in the controller slot multiplies capacity ×5. Max total capacity = 270 reinforced units × 5.12M L × 5 = 6.91G L.
 
 **Transmission Limit**: Only supports same-dimension transmission, not cross-dimension. The transmission rate between hub and nodes is 1,000,000 L/20tick, but the water node's own transmission rate is 8,000 L/s.
 
@@ -179,30 +189,39 @@ The Siemens-Martin Furnace is the core machine for steelmaking and must be suppl
 |---|---|
 | MetaTileEntityID | LARGE_GEOTHERMAL_STEAM_BOILER (16) |
 | Class Name | MTELargeGeothermalSteamBoiler |
-| Structure Size | 7×8×7 |
+| Structure Size | 7×8×7 (8 layers × 7 rows × 7 columns, GTUDK export) |
 | Tier | Bronze(1) / Steel(2) |
-| Max Steam Output | Bronze=60,000 L/s / Steel=150,000 L/s |
-| Heat-up Rate | Bronze=0.006%/s / Steel=0.003%/s |
-| Base Recipe Time | 60 ticks / heating 200(Bronze)/100(Steel) ticks |
-| Lava Consumption per Operation | 1,000 mB |
+| Max Steam Output | Bronze=60,000 L/s / Steel=150,000 L/s (doubled at 200% heat in overpressure mode: 120,000 / 300,000 L/s) |
+| Heat-up Rate | Bronze=0.012%/s / Steel=0.006%/s (overall ×2 since v1.10.42); ×0.2 more in overpressure mode |
+| Cool-down Rate | 0.2%/s (×2 = 0.4%/s in overpressure mode) |
+| Base Recipe Time | 60 ticks; heated: Bronze=200 / Steel=100 / Chip=80 ticks |
+| Lava Consumption | 1,000 mB per operation; cold 333 mB/s, at full heat Bronze=100 / Steel=200 / Chip=250 mB/s |
 | Steam/Water Ratio | 160:1 |
-| Calcification | 1h delay (CALCIFICATION_DELAY_TICKS=72,000); Bronze 12h / Steel 4h / Steel+Overheat Chip 2h to full; output drops to 1% when fully calcified, owner reminded every 10 minutes; distilled water does not calcify |
+| Overpressure Mode | Screwdriver right-click toggle (requires heat ≥100%); heat cap 200%; heat-up ×0.2, cool-down ×2; auto-disables when heat drops below 100% |
+| Calcification | 1h delay (CALCIFICATION_DELAY_TICKS=72,000); Bronze 12h / Steel 4h / Steel+Overheat Chip 2h to full; overpressure + normal water: delay skipped, increment ×20 (full in 1/20 time: 36min / 12min / 6min); output drops to 1% when fully calcified, owner reminded every 10 minutes; distilled water does not calcify |
 | RecipeMap | GTSRRecipeMaps.geothermalSteamBoilerRecipes |
-| Byproducts (no chip, 9 types) | Obsidian 45% / Ash 15% / Sulfur 10% / Tantalite Dust 8% / Alumina Dust 6% / Copper 2% / Tin 1% / Silver 0.5% / Gold 0.35% |
-| Byproducts (with chip, 12 types) | Additional + Phosphorus 0.1% / Rutile Dust 0.05% / Scheelite Dust 0.02% |
-| Chip | GeothermalOverheatChip (Steel only): produces superheated steam, slower heat-up (0.002%/tick, ~0.04%/s), recipe time 80 ticks |
+| Byproducts (no chip, 9 types) | Obsidian 20% / Ash Dust 10% / Sulfur Dust 8% / Tantalite Dust 4% / Alumina Dust 6% / Copper Ingot 2% / Tin Ingot 1% / Silver Ingot 0.5% / Gold Ingot 0.35% |
+| Byproducts (with chip, 12 types) | Additional + Phosphorus Dust 0.1% / Rutile Dust 0.05% / Scheelite Dust 0.02% |
+| Chip | GeothermalOverheatChip (Steel only): produces superheated steam, slower heat-up (0.004%/s), recipe time 80 ticks |
+| Water-Shutdown | Auto-stops when water/distilled water runs out (steam production blocked), requires manual restart (soft hammer or GUI power switch) |
 
 ### Working Mechanism
 
 The Large Geothermal Steam Boiler consumes lava to produce steam and is the main steam source in the steam age. Steam/water ratio is 160:1 (1 unit of water evaporates into 160 units of steam).
 
-**Output**: Bronze up to 60,000 L/s, Steel up to 150,000 L/s. Each operation consumes 1,000 mB of lava; base recipe time 60 ticks.
+**Output**: Bronze up to 60,000 L/s, Steel up to 150,000 L/s. Each operation consumes 1,000 mB of lava; cold state (60 ticks/operation) burns 333 mB/s; at full heat the recipe time shortens — Bronze 100 mB/s, Steel 200 mB/s, Overheat Chip 250 mB/s.
 
-**Calcification Mechanism**: Using normal water causes calcification, with a 1-hour delay (CALCIFICATION_DELAY_TICKS=72,000). Bronze fills with calcification in 12 hours, Steel in 4 hours, and Steel with the Overheat Chip in 2 hours. When fully calcified, steam output drops to 1% and the owner receives a chat reminder every 10 minutes. Using distilled water does not calcify.
+**Heat-up Rates** (v1.10.42 calibration, overall ×2): Bronze 0.012%/s, Steel 0.006%/s, Overheat Chip 0.004%/s; cool-down 0.2%/s when idle.
 
-**Byproducts**: Without a chip, produces 9 byproducts (Obsidian 45% as main). With GeothermalOverheatChip (Steel only), produces 3 additional rare byproducts (Phosphorus, Rutile Dust, Scheelite Dust), totaling 12.
+**Overpressure Mode** (v1.10.50): After heat reaches 100%, toggle with screwdriver right-click. Heat cap opens to 200% (heat-up ×0.2, cool-down ×2), and steam output scales linearly with heat up to 2× (Bronze 120,000 / Steel 300,000 L/s). When heat drops below 100%, overpressure mode auto-disables with a one-time chat notice.
 
-**Overheat Chip**: Steel with GeothermalOverheatChip produces superheated steam, but heat-up is slower (0.002%/tick, ~0.04%/s) and recipe time extended to 80 ticks.
+**Calcification Mechanism**: Using normal water causes calcification, with a 1-hour delay (CALCIFICATION_DELAY_TICKS=72,000). Bronze fills with calcification in 12 hours, Steel in 4 hours, and Steel with the Overheat Chip in 2 hours. In overpressure mode the delay is skipped and the increment is ×20 (full calcification in 1/20 of the time: 36min / 12min / 6min). When fully calcified, steam output drops to 1% and the owner receives a chat reminder every 10 minutes. Using distilled water does not calcify.
+
+**Byproducts**: Without a chip, produces 9 byproducts (Obsidian 20% as main; probabilities calibrated in v1.10.42). With GeothermalOverheatChip (Steel only), produces 3 additional rare byproducts (Phosphorus, Rutile Dust, Scheelite Dust), totaling 12.
+
+**Overheat Chip**: Steel with GeothermalOverheatChip produces superheated steam, but heat-up is slower (0.004%/s) and recipe time extended to 80 ticks (250 mB/s at full heat).
+
+**Water-Shutdown**: When water/distilled water is exhausted, the machine auto-stops (`mWaterStop` blocks steam production and cools down) with a one-time no-water chat notice; it must be manually restarted (soft hammer right-click or GUI power switch).
 
 > **Tip:** Using distilled water avoids calcification issues. It is recommended to prioritize distilled water supply.
 
@@ -229,8 +248,9 @@ The Large Geothermal Steam Boiler consumes lava to produce steam and is the main
 | Singularity Mode Steam Savings | +15% |
 | Tier 6+ Restriction | Required to use Dense/SC variants |
 | Steam Priority | Dense Supercritical > Supercritical > Dense Superheated > Dense > Superheated > Normal |
-| Singularity Mode Trigger | Steam Entangled Singularity in input buses, each lasts 600s (with 5s hidden buffer) |
-| Singularity Mode Effects | Power ×2, max efficiency +100%, steam savings +15% |
+| Cycle Overlimit Chip | SteamTurbineCycleOverlimitChip (controller slot): active when installed AND 4 extra stack groups (max-height structure); steam efficiency factors accumulate within the same steam family (SH 1.0→1.5, SC 1.0→2.5; Dense SH→1.5, Dense SC→2.5), boosting EU per liter |
+| Singularity Mode Trigger | Steam Entangled Singularity / Critical Steam Entangled Singularity in input buses, each lasts 200s (critical consumed first; checked once per second; seamless refill on expiry by current mode's fuel) |
+| Singularity Mode Effects | Steam Entangled: power ×2, max efficiency +100%, steam savings +15%; Critical: power ×5, max efficiency +200%, steam savings +20% |
 | Dynamo | Supports MTEHatchDynamo and MTEHatchDynamoMulti |
 
 ### Working Mechanism
@@ -247,11 +267,13 @@ The Mega Steam Turbine Array is GTSR's main power generation machine, supporting
 
 **Tier 6+ Unlock**: Required to use Dense and SC (supercritical) steam variants.
 
-**Steam Savings Rate**: Base savings depends on global power parameter, plus structural bonuses (+5% per extra group, +2.5% advanced Gear, +2.5% Titanium Pipe, +7.5% TungstenSteel Pipe). In Singularity Mode, additional +15%.
+**Steam Savings Rate**: Base savings depends on global power parameter, plus structural bonuses (+5% per extra group, +2.5% advanced Gear, +2.5% Titanium Pipe, +7.5% TungstenSteel Pipe). In Singularity Mode, Steam Entangled adds +15% and Critical adds +20%.
 
 **Steam Priority**: Automatically prioritizes consuming higher-grade steam (Dense Supercritical > Supercritical > Dense Superheated > Dense > Superheated > Normal).
 
-**Singularity Mode**: When a Steam Entangled Singularity is present in any input bus, checks once per second. Entering the mode consumes 1 singularity and grants 600s duration (stored internally as 605s with 5s hidden buffer). When remaining time drops to ≤5s, attempts to consume another singularity to refresh; if unavailable, the mode ends when the countdown reaches 0. In Singularity Mode: base EU/t ×2, max efficiency cap +100%, steam savings +15%.
+**Cycle Overlimit Chip**: When SteamTurbineCycleOverlimitChip is installed in the controller slot and the structure has 4 extra stack groups (max height), the chip activates: steam efficiency factors accumulate within the same steam family — Superheated 1.0+0.5=1.5, Supercritical 1.0+1.0+0.5=2.5 (Dense family likewise 1.5/2.5), increasing EU generated per liter of steam.
+
+**Singularity Mode**: Checks input buses once per second. When not in a mode, it first consumes 1 Critical Steam Entangled Singularity (mode 2), otherwise 1 Steam Entangled Singularity (mode 1); each singularity lasts 200s (SINGULARITY_DURATION_TICKS=4000). When the countdown expires, it seamlessly refills with the current mode's fuel; only exits the mode if refill fails. Steam Entangled mode: base EU/t ×2, max efficiency cap +100%, steam savings +15%; Critical mode: power ×5, max efficiency +200%, steam savings +20%.
 
 ---
 
@@ -263,29 +285,39 @@ The Mega Steam Turbine Array is GTSR's main power generation machine, supporting
 |---|---|
 | MetaTileEntityID | LARGE_SOLAR_OVERPRESSURE_ARRAY (15) |
 | Class Name | MTELargeSolarOverpressureArray |
-| Structure Size | 13×4×13 |
+| Structure Size | 27×7×30 (v1.10.28 big structure, 810 blocks footprint) |
 | Tier | 3-tier: Bronze(1) / Steel(2) / Nickel(3) |
+| Metal Block Tiers | Gold Block (T1) / Nickel sBlockMetal5:4 (T2) / Silver sBlockMetal6:10 (T3) |
+| Glass | Normal Glass / GT5U Reinforced Glass (sBlockGlass1:10, beta-1 IC2 alloy glass compatible) |
 | Steam Output Type | Bronze/Steel=Normal / Nickel=Superheated Steam |
-| Base Output | T1=24,000 L/s / T2,T3=60,000 L/s (max boosted output T1=72,000 / T2,T3=180,000 L/s) |
+| Base Output | T1=120,000 L/s / T2=180,000 L/s / T3=240,000 L/s |
+| Max Boosted Output | T1=480,000 / T2=720,000 / T3=960,000 L/s (total multiplier ×4.0: base 100% + solar extra up to +200% + overpressure extra up to +100%) |
 | Steam/Water Ratio | 160:1 |
-| Calcification | 1h delay; T1=12h, T2=4h, T3=2h (full); output drops to 1% when fully calcified, owner reminded every 10 minutes; distilled water does not calcify |
-| Solar Boiler Boost | Place single-block solar boilers in the controller slot: Advanced Solar Boiler +2.0x per full stack of 64, Simple Solar Boiler +1.0x per full stack of 64 (up to 3.0x) |
-| Conductor Tier | Electrum(Metal6:10) / Gold(Gold Block) / Aluminium(Metal5:4) |
-| Glass Tier | Normal Glass / GT5U Reinforced Glass (sBlockGlass1:10) |
-| Weather Requirement | Requires clear weather + daytime + sky visible |
-| Decalcification | Manual decalcification available in GUI |
+| Overpressure Mode | Screwdriver right-click toggle (requires heat ≥100%); heat cap 200%; heat-up ×0.2, cool-down ×2; auto-disables when heat drops below 100% |
+| Calcification | 1h delay; T1=12h, T2=4h, T3=2h (full); overpressure + normal water: delay skipped, increment ×20 (full in 1/20 time: 36min / 12min / 6min); output drops to 1% when fully calcified, owner reminded every 10 minutes; distilled water does not calcify |
+| Solar Boiler Boost | Place single-block solar boilers in the controller slot: Advanced Solar Boiler +2.0x per full stack of 64, Simple Solar Boiler +1.0x per full stack of 64 (solar multiplier up to 3.0x, extra +200%) |
+| Amplification Formula | Total multiplier = 1 + solar extra (booster-1) + overpressure extra (heat above 100%) = solarBooster + mHeat - 1.0 (additive) |
+| Weather Requirement | Requires clear weather + daytime + sky visible (top-surface sun ratio affects output and heating; ratio 0 stops heating) |
+| Decalcification | Manual decalcification available in GUI (or sneak right-click) |
+| Water-Shutdown | Auto power-off when water/distilled water runs out (disableWorking), requires manual restart (soft hammer or GUI power switch) |
 
 ### Working Mechanism
 
 The Large Solar Overpressure Array uses solar energy to evaporate water and produce steam, an eco-friendly steam source. Requires clear weather, daytime, and sky visibility (no obstruction) to operate.
 
-**Output**: T1 produces 24,000 L/s normal steam, T2/T3 produce 60,000 L/s. Nickel tier (T3) directly produces superheated steam. With the solar boiler boost (up to 3.0x), max output reaches T1=72,000 L/s and T2/T3=180,000 L/s.
+**Output**: T1 produces 120,000 L/s normal steam, T2 produces 180,000 L/s, and T3 (Nickel) produces 240,000 L/s superheated steam (v1.10.50 calibration).
 
-**Solar Boiler Boost**: Place single-block solar boilers in the GUI controller slot to amplify steam output — the Advanced Solar Boiler (HP Solar Boiler) provides +2.0x per full stack of 64, while the Simple Solar Boiler (Bronze Solar Boiler) provides +1.0x per full stack of 64, stacking up to 3.0x.
+**Solar Boiler Boost**: Place single-block solar boilers in the GUI controller slot to amplify steam output — the Advanced Solar Boiler (HP Solar Boiler) provides +2.0x per full stack of 64, while the Simple Solar Boiler (Bronze Solar Boiler) provides +1.0x per full stack of 64, solar multiplier up to 3.0x (extra +200%).
 
-**Calcification**: Using normal water causes calcification after a 1-hour delay; T1 fills in 12 hours, T2 in 4 hours, T3 in 2 hours. When fully calcified, steam output drops to 1% and the owner receives a chat reminder every 10 minutes. Distilled water does not calcify. Manual decalcification is available in the GUI.
+**Overpressure Mode** (v1.10.50): After heat reaches 100%, toggle with screwdriver right-click. Heat cap opens to 200% (heat-up ×0.2, cool-down ×2); auto-disables when heat drops below 100%.
 
-**Conductor and Glass**: Structure requires conductor blocks (Electrum/Gold/Aluminium) and glass (normal or GT5U reinforced glass sBlockGlass1:10).
+**Amplification Formula** (v1.10.51 additive): Total multiplier = 1 + solar extra boost (booster-1) + overpressure extra boost (heat above 100%) = solarBooster + mHeat - 1.0. Heat at 200% contributes only +100% extra; combined with the 3.0x solar boiler, the max total multiplier is ×4.0 (extra +300%), i.e. T1=480,000 / T2=720,000 / T3=960,000 L/s.
+
+**Calcification**: Using normal water causes calcification after a 1-hour delay; T1 fills in 12 hours, T2 in 4 hours, T3 in 2 hours. In overpressure mode the delay is skipped and the increment is ×20 (full calcification in 1/20 of the time: 36min / 12min / 6min). When fully calcified, steam output drops to 1% and the owner receives a chat reminder every 10 minutes. Distilled water does not calcify. Manual decalcification is available in the GUI (sneak right-click works too).
+
+**Metal Blocks and Glass**: The structure requires tier-matched metal blocks (Gold Block/Nickel/Silver) and glass (normal or GT5U reinforced glass).
+
+**Water-Shutdown**: When water/distilled water is exhausted, the machine auto power-offs (`disableWorking()`) with a one-time no-water chat notice; it must be manually restarted (soft hammer right-click or GUI power switch).
 
 > ⚠️ **Warning:** Must have clear weather, daytime, and sky visibility (no block obstruction) to operate. Recommended to deploy in open-air areas.
 
@@ -403,12 +435,12 @@ The Ammonia Plant synthesizes ammonia via the Haber process, requiring **dual in
 | Catalyst | catalystType | Parallel Count | Reaction Time (seconds) |
 |---|---|---|---|
 | None | 0 | 64 | 64 |
-| Nickel | 1 | 96 | 48 |
-| Platinum | 2 | 128 | 64 |
-| Uranium | 3 | 192 | 24 |
-| Osmium | 4 | 256 | 16 |
-| FeCo | 5 | 256 | 8 |
-| Ruthenium | 6 | 256 | 4 |
+| Nickel | 1 | 64 | 64 |
+| Platinum | 2 | 96 | 48 |
+| Uranium | 3 | 128 | 64 |
+| Osmium | 4 | 192 | 24 |
+| FeCo | 5 | 256 | 16 |
+| Ruthenium | 6 | 256 | 8 |
 | Quantum | 7 | 256 | 1 |
 
 Advanced catalysts significantly increase parallel count and shorten reaction time. The Quantum catalyst (level 7) achieves 256 parallel, 1 second reaction, but requires rare materials to craft.
@@ -458,5 +490,122 @@ The Reinforced Brick Blast Furnace is a single-tier primitive blast furnace that
 
 ---
 
+## 12. Steam Singularity Entangler (蒸汽奇点纠缠装置, SSE)
+
+> 📷 Image pending: in-game screenshot of the Steam Singularity Entangler
+
+| Parameter | Value |
+|---|---|
+| MetaTileEntityID | STEAM_SINGULARITY_ENTANGLER (202) |
+| Class Name | MTESteamSingularityEntangler (extends MTESingularityMachineBase) |
+| Structure Size | 24×30×23 (Tier 1 structure) |
+| Tier | Tier 1 (single-tier, steel) |
+| Structure Materials | Solid Steel Casing (sBlockCasings2:0, hatch positions), Steel Pipe (sBlockCasings2:13), Steel Frame, Reinforced Glass |
+| Heat Formula | y = 0.005x/(x+200000), cap 0.5%/cycle; actual heat = steam coefficient × y |
+| Steam Coefficients | 0.5 (Normal) / 1.0 (Superheated) / 2.0 (Supercritical), normal (non-dense) variants only |
+| Heat Decay | 1%/s (when stopped or no steam, HEAT_DECAY_PER_SECOND=0.01) |
+| Output | At 100% heat, resets to 0 and produces 1 Steam Entangled Singularity |
+| Steam Devouring | Each cycle devours all steam of the highest grade in input hatches (steam cooling disabled) |
+| RecipeMap | GTSRRecipeMaps.steamSingularityEntanglerRecipes (NEI display only, 3 recipes) |
+| Hatch | Input Hatch / Steam Hatch / Pressure Steam Hatch / Mega Overpressure Steam Input Hatch (ME-compatible) + Output Bus (required) |
+| Runaway Singularity | White entanglement singularity animation at the structure core (pure visual, no attraction/destruction/absorption; range 9, fx radius 40) |
+| Singularity Fuel | The produced Steam Entangled Singularity can fuel other machines (e.g., 600s each in the Dense State Steam Manipulator) |
+
+### Working Mechanism
+
+The Steam Singularity Entangler (SSE) is the starting point of the singularity machine line: it devours steam from input hatches, accumulates heat via a saturation function, and produces Steam Entangled Singularities when full. No EU required.
+
+**Heat Accumulation**: One 20-tick cycle devours all steam of the highest grade (Steam/Superheated/Supercritical) in the input hatches; heat gain = steam coefficient × 0.005 × x/(x+200000) (x = devoured amount this cycle, L). Steam coefficients: Normal 0.5, Superheated 1.0, Supercritical 2.0. When multiple grades coexist, only the highest is processed. Heat gain is capped at 0.5%/cycle (1s), so reaching 100% takes ≥200 cycles.
+
+**Heat Decay**: When the machine is stopped (including soft-hammer off) or has no steam, heat decays 1% per second.
+
+**Output**: At 100% heat, heat resets to 0 and 1 Steam Entangled Singularity is output (output bus capacity is probed first; the threshold branch is skipped if it cannot fit, preventing VOIDed singularities).
+
+**NEI Recipes**: 3 display recipes (Steam/Superheated Steam/Supercritical Steam → Steam Entangled Singularity, eut=0; actual logic runs in checkProcessing).
+
+**Singularity Animation**: While running, a white entanglement singularity animation is generated at the structure core (pure visual). It disappears when the machine is stopped, idle, or the structure is destroyed.
+
+---
+
+## 13. Critical Entangled Singularity Stabilizer (临界纠缠奇点稳定装置, CSC)
+
+> 📷 Image pending: in-game screenshot of the Critical Entangled Singularity Stabilizer
+
+| Parameter | Value |
+|---|---|
+| MetaTileEntityID | CRITICAL_SINGULARITY_COMPRESSOR (200) |
+| Class Name | MTECriticalSingularityCompressor (extends MTESingularityMachineBase) |
+| Structure Size | 27×21×27 (Tier 2 structure) |
+| Tier | Tier 2 (reinforced rhodium-plated palladium structure) |
+| Structure Materials | Reinforced Rhodium-Plated Palladium Casing (sBlockCasings8:6, hatch positions), BartWorks Tiered Glass 3 (BW_TieredGlass:3), Rhodium-Plated Palladium Frame (bw.frames:88), etc. |
+| Heat Formula | y = 0.002x/(x+1000), cap 0.2%/cycle; actual heat = steam coefficient × y |
+| Steam Coefficients | 0.5 (Normal) / 1.0 (Superheated) / 2.0 (Supercritical); accepts normal + dense variants (Steam/Dense Steam, Superheated/Dense Superheated, Supercritical/Dense Supercritical) |
+| Heat Decay | 1%/s (when stopped or no steam) |
+| Output | At 100% heat, resets to 0 and produces 1 Critical Steam Entangled Singularity |
+| RecipeMap | GTSRRecipeMaps.criticalSingularityCompressorRecipes (NEI display only, 3 recipes) |
+| Hatch | Input Hatch + Input Bus (required) + Output Bus (required); Output Hatch optional |
+| Runaway Singularity | Gray entanglement singularity animation at the structure core (rendered whenever the structure is formed, even when stopped; range 9, fx radius 40) |
+
+### Working Mechanism
+
+The Critical Entangled Singularity Stabilizer (CSC) is the higher-tier successor of the SSE: it devours higher-grade steam (including dense variants) and produces Critical Steam Entangled Singularities when heat is full.
+
+**Heat Accumulation**: Each 20-tick cycle devours all steam of the highest grade (including dense variants) in the input hatches; heat gain = steam coefficient × 0.002 × x/(x+1000) (x = devoured amount this cycle, L). Steam coefficients: Normal 0.5, Superheated 1.0, Supercritical 2.0 (dense variants share the same grade coefficient). Thanks to the low half-saturation point of only 1,000 L, even small amounts of steam accumulate heat quickly. When multiple grades coexist, only the highest is processed.
+
+**Heat Decay**: When the machine is stopped or has no steam, heat decays 1% per second.
+
+**Output**: At 100% heat, heat resets to 0 and 1 Critical Steam Entangled Singularity is output (output bus capacity is probed first).
+
+**NEI Recipes**: 3 display recipes (Dense Steam/Dense Superheated Steam/Dense Supercritical Steam → Critical Steam Entangled Singularity, eut=0).
+
+**Hatch Requirements**: Input Hatch (steam), Input Bus (requiresInputBus()=true) and Output Bus are all mandatory; Output Hatch is optional.
+
+**Singularity Animation**: The gray entanglement singularity is rendered whenever the structure is formed (overriding the default "only while working" condition) — it also renders while stopped or soft-hammered, and only disappears when the structure is destroyed.
+
+---
+
+## 14. Dense State Steam Manipulator (致密态蒸汽操控装置, DSM)
+
+> 📷 Image pending: in-game screenshot of the Dense State Steam Manipulator
+
+| Parameter | Value |
+|---|---|
+| MetaTileEntityID | DENSE_STATE_MANIPULATOR (201) |
+| Class Name | MTEDenseStateManipulator (extends MTESingularityMachineBase) |
+| Structure Size | 30×11×21 (Tier 2 structure) |
+| Tier | Tier 2 (reinforced rhodium-plated palladium structure) |
+| Structure Materials | Reinforced Rhodium-Plated Palladium Casing (sBlockCasings8:6, hatch positions), BartWorks Tiered Glass 3 (BW_TieredGlass:3), Rhodium-Plated Palladium Frame (bw.frames:88), etc. |
+| Mode | Compress (default) / Decompress, toggled by screwdriver right-click (resets fuel and accumulation on switch) |
+| Compression | 1000:1 — devours normal steam (Steam/Superheated/Supercritical) → outputs the corresponding dense variant (Dense Steam/Dense Superheated/Dense Supercritical) |
+| Decompression | 1:1000 — devours dense steam → outputs the corresponding normal steam |
+| Fuel | Steam Entangled Singularity, 600s each (SINGULARITY_DURATION_TICKS=12000), consumed only when formed and allowed to work |
+| Accumulation | Output accumulates as a real number (NBT-persisted), integer parts are output; grade switches convert proportionally by grade ratio |
+| RecipeMap | GTSRRecipeMaps.denseStateManipulatorRecipes (NEI display only, 6 recipes: 3 compress + 3 decompress) |
+| Hatch | Input Hatch + Input Bus (singularity fuel, required) + Output Hatch (required) |
+| Runaway Singularity | Two locator positions (left white range 14 fx 30 / right gray range 8 fx 10), rendered whenever the structure is formed |
+| Special | Devours all steam in input hatches; no heat system (output unaffected by heat) |
+
+### Working Mechanism
+
+The Dense State Steam Manipulator (DSM) compresses or decompresses between normal steam and dense steam — a Tier 2 steam conversion machine. It supports Steam, Superheated Steam, Supercritical Steam and their dense counterparts, consuming Steam Entangled Singularities to keep running.
+
+**Compression Mode** (default): Each cycle devours all steam of the highest grade in the input hatches and accumulates dense-steam equivalents at 1000:1, outputting the integer part to the Output Hatch (e.g., 1000 L steam → 1 L dense steam).
+
+**Decompression Mode**: Toggle with screwdriver right-click. Each cycle devours all dense steam of the highest grade and accumulates normal-steam equivalents at 1:1000, outputting the integer part (e.g., 1 L dense steam → 1000 L steam). Switching modes resets the fuel countdown and accumulated amount.
+
+**Singularity Fuel**: Running consumes Steam Entangled Singularities (from Input Buses), each providing 600s (SINGULARITY_DURATION_TICKS=12000); fuel is decremented and refilled only when the structure is formed and allowed to work — the machine stops when the countdown expires without fuel.
+
+**NEI Recipes**: 6 display recipes (3 compression: 1000 L normal steam → 1 L dense steam; 3 decompression: 1 L dense steam → 1000 L normal steam, eut=0).
+
+**Hatch Requirements**: Input Hatch (steam), Input Bus (singularity fuel) and Output Hatch (steam output) are all mandatory.
+
+**Singularity Animation**: While running, the two runaway singularity locator positions continuously generate runaway singularity animations (left white, right gray; pure visual); they disappear immediately when the machine stops or the structure fails.
+
+---
+
 [Back to Machines Overview](Machines-Overview_EN)
+
+---
+
+**Last verified version: v1.10.57 | Verification date: 2026-08-11**
 

@@ -22,6 +22,8 @@ The runaway singularity block (`BlockRunawaySingularity`, tile entity `TileRunaw
 
 The seven parameters are stored in the `gtsrSingularity` compound tag of the tile entity NBT. If NBT is lost, it falls back to the default `(10 0 0 600 null white 10)` — an inert, finite-lifetime singularity (600 ticks = 30 seconds) that never destroys surrounding machines; the machine re-applies its spec when the parameters do not match (self-heal).
 
+Since v1.10.56 the block texture is self-contained: the former `gregtech:iconsets/TRANSPARENT` reference (a file not shipped inside the GT5U jar, showing the purple-black missing-texture pattern without a resource pack) was replaced with a vanilla fully-transparent block texture (16×16 alpha all-zero), zero external dependency; resource packs overriding the same name also render fully transparent.
+
 ## 2. NBT Seven Parameters
 
 | Parameter | NBT Key | Type | Meaning | Clamp / Default |
@@ -72,6 +74,8 @@ Parameter combinations currently used by GTSR machines (column order: range / sp
 | CMA critical | 12 | 0 | 4 | NA | onlypull | black | 20 |
 | Natural spawn (WorldGenRunawaySingularity, overworld + nether, ~1 per 24×24 = 576 chunks) | 8–16 | 1–3 | 0 | NA | nature | white | 10–25 random (`10.0D + random.nextInt(16)`) |
 
+> ℹ️ **Directional mode variant (since v1.10.45)**: when the Crust Matter Aggregator (CMA) has directional mode enabled (`mDirectionalMode`), the singularity color of all three states (basic / steam-entangled / critical) switches uniformly from black to **purple** — `MTECrustMatterAggregator` builds the singularity spec with `mDirectionalMode ? "purple" : "black"`; the mode-independent parameters (range/speed/damage/fxRadius) are unchanged.
+
 ## 6. /gtsr Command
 
 Spawns a runaway singularity at the sender's position. Requires OP permission level 4:
@@ -93,3 +97,5 @@ Spawns a runaway singularity at the sender's position. Requires OP permission le
 - **nullplus**: cancels arcs only — accretion disk particles kept (radius 3 + glow); light sheet/glow kept.
 - **nature** (new in v1.10.35): natural-generation only — does not attract/damage entities; only pulls & breaks dropped items and absorbs blocks; block hardness is position-aware 4 (minable by hand); when mined it triggers explodeNature: TNT visuals, no block destruction, no HP damage, knockback only, dropping 0-1 Steam Entangled Singularity.
 - The no-NBT fallback is an inert finite-lifetime singularity that never destroys surrounding machines.
+
+> Last verified: v1.10.57 | Date: 2026-08-11

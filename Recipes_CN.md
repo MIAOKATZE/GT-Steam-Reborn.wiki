@@ -1,6 +1,6 @@
 # 配方总览 / Recipes Overview
 
-本页详细介绍 GTSR 模组的 **9 个 RecipeMap** 及其全部配方。GTSR 的配方系统由 `GTSRRecipeMaps`（RecipeMap 注册）和 `GTSRRecipeLoader`（配方加载）两个类构成，涵盖机器加工配方、NEI 显示用伪配方以及相关的催化剂与芯片合成配方。
+本页详细介绍 GTSR 模组的 **11 个 RecipeMap** 及其全部配方。GTSR 的配方系统由 `GTSRRecipeMaps`（RecipeMap 注册）和 `GTSRRecipeLoader`（配方加载）两个类构成，涵盖机器加工配方、NEI 显示用伪配方以及相关的催化剂与芯片合成配方。
 
 > ℹ️ **数据声明：** 本页所有配方数据均基于源码 `GTSRRecipeMaps.java` 与 `GTSRRecipeLoader.java` 逐一核对，如与游戏内 NEI 显示不一致，请以源码为准并提交 issue。
 
@@ -12,7 +12,7 @@
 4. [制氨工厂配方](#4-制氨工厂配方-ammonia-plant-ap)
 5. [空气压缩机配方](#5-空气压缩机配方-air-compressor-ac)
 6. [空气离心机配方](#6-空气离心机配方-atmospheric-centrifuge-ac)
-7. [蒸汽奇点压缩机配方](#7-蒸汽奇点压缩机配方-steam-singularity-compressor-ssc)
+7. [蒸汽奇点纠缠装置配方](#7-蒸汽奇点纠缠装置配方-steam-singularity-entangler-sse)
 8. [大型地热蒸汽锅炉配方](#8-大型地热蒸汽锅炉配方-large-geothermal-steam-boiler-lgsb)
 9. [蒸汽流体钻井配方](#9-蒸汽流体钻井配方-steam-fluid-drill-sfd)
 10. [自驱式机械蒸汽压缩机配方](#10-自驱式机械蒸汽压缩机配方-gear-steam-compressor-gsc)
@@ -22,7 +22,7 @@
 
 ## 1. 配方系统概述
 
-GTSR 共定义了 **9 个 RecipeMap**，每个 RecipeMap 绑定到一台或多台多方块机器。配方在 PostInit 阶段由 `GTSRRecipeLoader.run()` 统一注册。
+GTSR 共定义了 **11 个 RecipeMap**，每个 RecipeMap 绑定到一台或多台多方块机器。配方在 PostInit 阶段由 `GTSRRecipeLoader.run()` 统一注册。
 
 ### 1.1 RecipeMap 总览表
 
@@ -33,17 +33,19 @@ GTSR 共定义了 **9 个 RecipeMap**，每个 RecipeMap 绑定到一台或多�
 | 3 | `ammoniaPlantRecipes` | 制氨工厂 (AP) | 炼油气 + 氮气 → 氨气 | 0 / 2, 2 / 1 |
 | 4 | `airCompressorRecipes` | 空气压缩机 (AC) | 产出空气 / 下界空气 | 0 / 0, 1 / 1 |
 | 5 | `atmosphericCentrifugeRecipes` | 空气离心机 (AC) | 空气分离为氮、氧及稀有气体 | 0 / 0, 1 / 9 |
-| 6 | `steamSingularityCompressorRecipes` | 蒸汽奇点压缩机 (SSC) | 蒸汽 → 蒸汽纠缠奇点（NEI 显示） | 0 / 1, 1 / 0 |
-| 7 | `geothermalSteamBoilerRecipes` | 大型地热蒸汽锅炉 (LGSB) | 岩浆副产物显示（NEI 显示） | 0 / 12, 1 / 0 |
-| 8 | `steamFluidDrillRecipes` | 蒸汽流体钻井 (SFD) | 水 / 蒸馏水 / 盐水 / 岩浆产出显示 | 0 / 1, 1 / 0 |
-| 9 | `gearSteamCompressorRecipes` | 自驱式机械蒸汽压缩机 (GSC) | 蒸汽 → 过热蒸汽 + 蒸馏水（NEI 显示） | 0 / 0, 1 / 2 |
+| 6 | `steamSingularityEntanglerRecipes` | 蒸汽奇点纠缠装置 (SSE) | 蒸汽 / 过热蒸汽 / 超临界蒸汽 → 蒸汽纠缠奇点（NEI 显示 3 条） | 0 / 1, 1 / 0 |
+| 7 | `criticalSingularityCompressorRecipes` | 临界纠缠奇点稳定装置 (CSC) | 致密蒸汽 / 致密过热 / 致密超临界 → 临界蒸汽纠缠奇点（NEI 显示 3 条） | 0 / 1, 1 / 0 |
+| 8 | `denseStateManipulatorRecipes` | 致密态操纵装置 (DSM) | 蒸汽 ↔ 致密蒸汽，压缩 / 解压（NEI 显示 6 条） | 0 / 0, 1 / 1 |
+| 9 | `geothermalSteamBoilerRecipes` | 大型地热蒸汽锅炉 (LGSB) | 岩浆副产物显示（NEI 显示） | 0 / 12, 1 / 0 |
+| 10 | `steamFluidDrillRecipes` | 蒸汽流体钻井 (SFD) | 水 / 蒸馏水 / 盐水 / 岩浆产出显示 | 0 / 0, 0 / 1 |
+| 11 | `gearSteamCompressorRecipes` | 自驱式机械蒸汽压缩机 (GSC) | 蒸汽 → 过热蒸汽 + 蒸馏水（NEI 显示） | 0 / 0, 1 / 2 |
 
 ### 1.2 配方查找与运行机制
 
 GTSR 的 RecipeMap 分为两类：
 
 - **实际加工配方**（#1~#3）：机器通过 `checkProcessing()` 查询 RecipeMap 并执行实际加工，有真实的输入消耗和产出。
-- **NEI 显示配方**（#4~#9）：机器运行时不查询 RecipeMap，而是按内置逻辑直接产出。RecipeMap 中注册的配方仅用于 NEI 界面展示，方便玩家了解产出内容。
+- **NEI 显示配方**（#4~#11）：机器运行时不查询 RecipeMap，而是按内置逻辑直接产出。RecipeMap 中注册的配方仅用于 NEI 界面展示，方便玩家了解产出内容。
 
 > ℹ️ **注意：** 空气压缩机和空气离心机虽然注册了 NEI 显示配方，但机器实际产出由 Tier（Bronze/Steel）和并行数决定，配方中的数值仅为基准值。
 
@@ -53,7 +55,9 @@ GTSR 的 RecipeMap 分为两类：
 
 - `AIR_COMPRESSOR_FORMATTER`：空气压缩机配方中，若产出含 `netherair`，追加下界配方提示。
 - `GEOTHERMAL_CHIP_FORMATTER`：地热锅炉配方中，若产出超过 8 个物品（即有芯片配方），追加芯片需求提示。
-- `STEAM_FLUID_DRILL_FORMATTER`：流体钻井配方中，根据产出流体类型追加效率提示（盐水/蒸馏水 10%，岩浆 0.5%）。
+- `STEAM_FLUID_DRILL_FORMATTER`：流体钻井配方中，根据产出流体类型追加效率提示（蒸馏水 20%、盐水 10%、岩浆 0.5%／下界 5%）。
+- `STEAM_SINGULARITY_ENTANGLER_FORMATTER`：SSE 配方中追加蓝色提示文本，说明奇点获取方式。
+- `CRITICAL_SINGULARITY_COMPRESSOR_FORMATTER`：CSC 配方中追加蓝色提示文本，说明临界奇点获取方式。
 
 ---
 
@@ -65,9 +69,9 @@ GTSR 的 RecipeMap 分为两类：
 
 | 输入 | 输出 | 处理时间 | EU/t | 备注 |
 |---|---|---|---|---|
-| 煤炭 ×1 `gregtech:gemCoal` | 焦炭 ×1 `fuelCoke`<br>杂酚油 500 mB `gregtech:creosote` | 1800 tick（90 秒） | 0 | 基础配方；并行数 Bronze=8 / Steel=16 |
+| 煤炭 ×1 `gregtech:gemCoal` | 焦炭 ×1 `fuelCoke`<br>杂酚油 500 mB `gregtech:creosote` | 1800 tick（90 秒） | 0 | 基础配方；并行数 Bronze=24 / Steel=64 |
 
-> ℹ️ **注意：** 配方基准时间为 90 秒（1800 tick）。大型焦炉具备热量系统，满热量时实际加工时间可缩短至约 800 秒（此为机器运行时行为，非配方属性）。详见大型焦炉机器页。
+> ℹ️ **注意：** 配方基准时间为 90 秒（1800 tick）。大型焦炉具备热量系统与基础速度加成：青铜 tier 基础速度 120%（duration × 1/1.2），钢 tier 基础速度 200%（duration × 1/2.0，90 秒 → 45 秒）；满热量（mHeat=1.0）时处理时间再按 × 1/(1+mHeat) 缩短，最多再减半（如钢 tier 满热 45 秒 → 22.5 秒）。此为机器运行时行为，非配方属性。详见大型焦炉机器页。
 
 ---
 
@@ -167,29 +171,53 @@ GTSR 的 RecipeMap 分为两类：
 
 ---
 
-## 7. 蒸汽奇点压缩机配方 (Steam Singularity Compressor, SSC)
+## 7. 蒸汽奇点纠缠装置配方 (Steam Singularity Entangler, SSE)
 
-蒸汽奇点压缩机 (SSC) 通过持续运行累积热量，热量达到 100% 时产出 **蒸汽纠缠奇点**（SteamEntangledSingularity）。这是 GTSR 终极机器之一。
-
-### NEI 显示配方
-
-| 输入 | 输出 | 处理时间 | EU/t | 备注 |
-|---|---|---|---|---|
-| 蒸汽 600,000,000 mB `gregtech:steam` | 蒸汽纠缠奇点 ×1 | 100000 tick（5000 秒） | 0 | NEI 伪配方，仅用于显示总消耗 |
+蒸汽奇点纠缠装置 (SSE) 及其家族机器（临界纠缠奇点稳定装置 CSC、致密态操纵装置 DSM）注册了 NEI 显示用伪配方，机器本身不查询 RecipeMap 执行加工，而是通过吞噬蒸汽累积热量，热量达到 100% 时产出奇点。这是 GTSR 终极机器之一。
 
 ### 7.1 热量机制说明
 
-NEI 显示的配方为伪配方，实际机制如下：
-
-- **热量增量**：每次配方完成（20 tick 周期）增加 `0.02%`（0.0002）热量。
-- **产出阈值**：热量达到 `100%`（1.0）时产出 1 个奇点并重置热量。
-- **所需运行次数**：5000 次配方完成。
-- **所需时间**：约 5000 秒（83.3 分钟）不间断运行。
-- **停机衰减**：一旦停止运行（蒸汽不足），热量立即以 `0.1%/tick`（0.001）衰减，无 1200 tick 宽限期。
-- **蒸汽消耗**：80,000 L/s。
-- **过热蒸汽加速**：供给过热蒸汽时 4 倍速，产出时间缩短至约 21 分钟。
+- **热量增量**：每个周期（20 tick）吞噬输入仓中最高等级蒸汽的全部存量，热量增量 = 蒸汽系数 × y(x)。
+- **热量公式**：等级1（SSE）y=0.005x/(x+200000)（上限 0.5%/s）；等级2（CSC）y=0.002x/(x+1000)（上限 0.2%/s）。
+- **蒸汽系数**：蒸汽/致密蒸汽 0.5、过热/致密过热 1、超临界/致密超临界 2（SSE 仅接受普通蒸汽变体，CSC 额外接受致密变体）。
+- **产出阈值**：热量达到 `100%`（1.0）时产出 1 个奇点（等级1 蒸汽纠缠奇点 / 等级2 临界蒸汽纠缠奇点）并重置热量。
+- **热量衰减**：机器关机（含软锤关闭）或无蒸汽时每秒 `1%`（0.01）。
+- **模式切换**：SSE/CSC 为固定聚合模式，无螺丝刀模式切换；致密态操纵装置 (DSM) 可用螺丝刀随时切换 蒸汽压缩 / 蒸汽解压（需等级2 结构，详见[机器页面](Steam-Base-Machines_CN)）。
 
 > ⚠️ **关键提醒：** 热量衰减无宽限期，停止供汽即开始衰减。需确保持续稳定供汽，否则之前的累积将迅速归零。
+
+### 7.2 SSE NEI 显示配方（3 条）
+
+蒸汽奇点纠缠装置 (SSE) 注册了 `steamSingularityEntanglerRecipes`，共 3 条 NEI 显示配方，仅用于 NEI 展示，实际产出由机器 `checkProcessing()` 按热量机制计算（流体输入不写量）：
+
+| # | 输入（流体） | 输出（物品） | 处理时间 | EU/t | 备注 |
+|---|---|---|---|---|---|
+| 1 | 蒸汽 `gregtech:steam` | 蒸汽纠缠奇点 ×1 | 20 tick | 0 | NEI 显示配方；附蓝色提示文本 |
+| 2 | 过热蒸汽 `ic2superheatedsteam` | 蒸汽纠缠奇点 ×1 | 20 tick | 0 | 同上 |
+| 3 | 超临界蒸汽 `supercriticalsteam` | 蒸汽纠缠奇点 ×1 | 20 tick | 0 | 同上 |
+
+### 7.3 CSC（临界纠缠奇点稳定装置）NEI 显示配方（3 条）
+
+临界纠缠奇点稳定装置 (CSC) 为等级2 机器，注册了 `criticalSingularityCompressorRecipes`，共 3 条 NEI 显示配方，仅用于 NEI 展示。CSC 接受致密蒸汽变体（致密蒸汽/致密过热/致密超临界），热量公式 y=0.002x/(x+1000)（上限 0.2%/s），热量 100% 时产出 **临界蒸汽纠缠奇点**；结构需输入总线 + 输出仓：
+
+| # | 输入（流体） | 输出（物品） | 处理时间 | EU/t | 备注 |
+|---|---|---|---|---|---|
+| 1 | 致密蒸汽 `densesteam` | 临界蒸汽纠缠奇点 ×1 | 20 tick | 0 | NEI 显示配方；附蓝色提示文本 |
+| 2 | 致密过热蒸汽 `densesuperheatedsteam` | 临界蒸汽纠缠奇点 ×1 | 20 tick | 0 | 同上 |
+| 3 | 致密超临界蒸汽 `densesupercriticalsteam` | 临界蒸汽纠缠奇点 ×1 | 20 tick | 0 | 同上 |
+
+### 7.4 DSM（致密态操纵装置）NEI 显示配方（6 条）
+
+致密态操纵装置 (DSM) 为等级2 机器，注册了 `denseStateManipulatorRecipes`，共 6 条 NEI 显示配方（3 压缩 + 3 解压），压缩/解压比例恒为 **1000:1**，用螺丝刀切换模式：
+
+| # | 模式 | 输入（流体） | 输出（流体） | 处理时间 | EU/t | 备注 |
+|---|---|---|---|---|---|---|
+| 1 | 压缩 | 蒸汽 1000 mB | 致密蒸汽 1 mB | 20 tick | 0 | NEI 显示配方 |
+| 2 | 压缩 | 过热蒸汽 1000 mB | 致密过热蒸汽 1 mB | 20 tick | 0 | NEI 显示配方 |
+| 3 | 压缩 | 超临界蒸汽 1000 mB | 致密超临界蒸汽 1 mB | 20 tick | 0 | NEI 显示配方 |
+| 4 | 解压 | 致密蒸汽 1 mB | 蒸汽 1000 mB | 20 tick | 0 | NEI 显示配方 |
+| 5 | 解压 | 致密过热蒸汽 1 mB | 过热蒸汽 1000 mB | 20 tick | 0 | NEI 显示配方 |
+| 6 | 解压 | 致密超临界蒸汽 1 mB | 超临界蒸汽 1000 mB | 20 tick | 0 | NEI 显示配方 |
 
 ---
 
@@ -243,16 +271,16 @@ NEI 显示的配方为伪配方，实际机制如下：
 | # | 输入 | 输出 | 处理时间 | EU/t | 备注 |
 |---|---|---|---|---|---|
 | 1 | （无） | 水 2000 mB `gregtech:water` | 0 | 0 | 水模式；Bronze/Steel 均可 |
-| 2 | （无） | 蒸馏水 200 mB `ic2distilledwater` | 0 | 0 | 效率 10%；NEI 追加金色提示；需 Steel tier |
+| 2 | （无） | 蒸馏水 400 mB `ic2distilledwater` | 0 | 0 | 效率 20%；NEI 追加金色提示；需 Steel tier |
 | 3 | （无） | 盐水 200 mB `gregtech:saltwater` | 0 | 0 | 效率 10%；NEI 追加金色提示；需 Steel tier |
-| 4 | （无） | 岩浆 10 mB `minecraft:lava` | 0 | 0 | 效率 0.5%；NEI 追加金色提示；需 Steel tier |
+| 4 | （无） | 岩浆 10 mB `minecraft:lava` | 0 | 0 | 效率 0.5%（下界 5%）；NEI 追加金色提示；需 Steel tier |
 
 ### 9.1 各维度/模式产出说明
 
 - **水模式**（Bronze/Steel）：产出水，效率随工作时间累积增长。Bronze +33/tick，Steel +3/tick。
-- **蒸馏水模式**（仅 Steel）：效率为水模式的 10%，螺丝刀右击切换。
+- **蒸馏水模式**（仅 Steel）：效率为水模式的 20%，螺丝刀右击切换。
 - **盐水模式**（仅 Steel）：效率为水模式的 10%。
-- **岩浆模式**（仅 Steel）：效率极低（0.5%），需大量蒸汽（4000 L/s）。
+- **岩浆模式**（仅 Steel）：效率极低（0.5%，下界 5%），需大量蒸汽（4000 L/s）。
 
 > ℹ️ **模式切换：** 仅 Steel tier 支持螺丝刀右击切换模式。Bronze 锁定为水模式。切换模式会重置效率累积。
 
@@ -281,7 +309,7 @@ NEI 显示的配方为伪配方，实际机制如下：
 | RecipeMap 注册 | `src/main/java/com/miaokatze/gtsr/api/recipe/GTSRRecipeMaps.java` |
 | 配方加载 | `src/main/java/com/miaokatze/gtsr/loader/GTSRRecipeLoader.java` |
 | 注册时机 | PostInit 阶段（`GTSRRecipeLoader.run()`） |
-| 注册顺序 | 焦炉 → 平炉 → 制氨 → 空压机 → 离心机 → 芯片 → 催化剂 → 缓存节点 → 远程节点 → 工作台配方 → 组装机配方 → 仓室配方 → 蒸馏水仓配方 → 奇点压缩机伪配方 → 地热锅炉伪配方 → 流体钻井伪配方 → 齿轮压缩机伪配方 |
+| 注册顺序 | 焦炉 → 平炉 → 制氨 → 空压机 → 离心机 → 芯片 → 催化剂 → 缓存节点 → 魔力环绕器 → 枢纽终端 → 节点清 NBT → 节点 → 多方块工作台 → 多方块组装机 → 仓室 → 蒸馏水仓 → 地热锅炉显示 → 流体钻井显示 → GSC 显示 → SSE 显示 → CSC 显示 → DSM 显示 → 加固砖高炉 → 旧机器转换 |
 
 ### 11.2 空值安全机制
 
@@ -300,4 +328,6 @@ GTSRRecipeLoader 实现了完善的空值防护，确保配方注册不会因依
 
 ---
 
-[返回首页](Home_CN) | [English](Recipes_EN)
+> ℹ️ **最后核对版本: v1.10.57 | 核对日期: 2026-08-11**
+
+[返回首页](Home) | [English](Recipes_EN)

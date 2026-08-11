@@ -1,8 +1,8 @@
 # Mixin 机制
 
-GTSR 通过 SpongePowered Mixin 向 GT5U 与 GT++ 的核心类注入 9 个增强类，在不修改上游源码的前提下扩展蒸汽机器体验。本页从用户视角说明每个 Mixin 带来的行为变化，并在附录提供源码定位供开发者参考。
+GTSR 通过 SpongePowered Mixin 向 GT5U、GT++ 与 GTNL 的核心类注入 11 个增强类，在不修改上游源码的前提下扩展蒸汽机器体验。本页从用户视角说明每个 Mixin 带来的行为变化，并在附录提供源码定位供开发者参考。
 
-> ℹ️ **数据声明：** 本页所有数值与 `src/main/java/com/miaokatze/gtsr/mixin/` 下 9 个源码文件核对。Mixin 配置文件为 `src/main/resources/mixins.gtsr.json`。
+> ℹ️ **数据声明：** 本页所有数值与 `src/main/java/com/miaokatze/gtsr/mixin/` 下 11 个源码文件核对。Mixin 配置文件为 `src/main/resources/mixins.gtsr.json`。
 
 ## 目录
 
@@ -15,35 +15,39 @@ GTSR 通过 SpongePowered Mixin 向 GT5U 与 GT++ 的核心类注入 9 个增强
 7. [MTERockBreakerRecipeBuilderMixin — 配方修正](#7-mterockbreakerrecipebuildermixin--配方修正)
 8. [SteamHatchElementOutputBusMixin — HatchElement 扩展](#8-steamhatchelementoutputbusmixin--hatchelement-扩展)
 9. [CommonMetaTileEntityMixin — 统一自动输入调度](#9-commonmetatileentitymixin--统一自动输入调度)
-10. [附录](#10-附录)
+10. [BaseMetaTileEntityMixin — 空手潜行右击除垢](#10-basemetatileentitymixin--空手潜行右击除垢)
+11. [GTNL 蒸汽机兼容 Mixin](#11-gtnl-蒸汽机兼容-mixin)
+12. [附录](#12-附录)
 
 ---
 
 ## 1. Mixin 系统概述
 
-GTSR 使用 SpongePowered Mixin（GTNH 分支，最低版本 `0.8.5-GTNH`）向 GT5U 与 GT++ 的核心类注入行为。配置文件 `mixins.gtsr.json` 声明所有 9 个 Mixin 类，全部在通用侧加载（无客户端/服务端专属注入）。
+GTSR 使用 SpongePowered Mixin（GTNH 分支，最低版本 `0.8.5-GTNH`）向 GT5U、GT++ 与 GTNL 的核心类注入行为。配置文件 `mixins.gtsr.json` 声明所有 11 个 Mixin 类（`required: true`，任一 Mixin 应用失败即拒绝启动），全部在通用侧加载（无客户端/服务端专属注入）。
 
-### 9 个 Mixin 类总览
+### 11 个 Mixin 类总览
 
 | # | Mixin 类 | 目标类 | 用途 | 来源 |
 |---|---|---|---|---|
-| 1 | [MTESteamMultiBaseMixin](#2-mtesteammultibasemixin--蒸汽多方块核心增强) | `MTESteamMultiBlockBase` | 蒸汽多方块核心增强：过热蒸汽加速、冷却仓支持、标准输出总线兼容 | GT5U |
+| 1 | [MTESteamMultiBaseMixin](#2-mtesteammultibasemixin--蒸汽多方块核心增强) | `MTESteamMultiBlockBase` | 蒸汽多方块核心增强：过热蒸汽加速、冷却仓支持、标准输出总线兼容（全部 @Inject，0 个 @Overwrite） | GT++ |
 | 2 | [MTEHatchCustomFluidBaseMixin](#3-mtehatchcustomfluidbasemixin--流体仓蒸汽兼容) | `MTEHatchCustomFluidBase` | 流体仓蒸汽兼容 + 自动输入 | GT++ |
 | 3 | [MTEHatchInputMixin](#4-mtehatchinputmixin--输入仓-4-状态切换) | `MTEHatchInput` | 输入仓 4 状态正交切换 + 自动输入 | GT5U |
 | 4 | [MTEHatchInputBusMixin](#5-mtehatchinputbusmixin--输入总线-4-状态切换) | `MTEHatchInputBus` | 输入总线 4 状态切换 + Shift 排序/限制 + 自动输入 | GT5U |
 | 5 | [MTEHatchSteamBusInputMixin](#6-蒸汽总线-mixin--自动输出修复) | `MTEHatchSteamBusInput` | 蒸汽输入总线启用自动输出（排除电路槽） | GT++ |
 | 6 | [MTEHatchSteamBusOutputMixin](#6-蒸汽总线-mixin--自动输出修复) | `MTEHatchSteamBusOutput` | 蒸汽输出总线启用自动输出 | GT++ |
 | 7 | [MTERockBreakerRecipeBuilderMixin](#7-mterockbreakerrecipebuildermixin--配方修正) | `MTERockBreaker$RockBreakerRecipe$Builder` | 荧石粉在地狱岩配方中不可消耗 | GT5U |
-| 8 | [SteamHatchElementOutputBusMixin](#8-steamhatchelementoutputbusmixin--hatchelement-扩展) | `MTESteamMultiBlockBase$SteamHatchElement$2` | 扩展蒸汽输出仓 HatchElement 接受冷却仓；修复 NEI 投影 | GT5U |
+| 8 | [SteamHatchElementOutputBusMixin](#8-steamhatchelementoutputbusmixin--hatchelement-扩展) | `MTESteamMultiBlockBase$SteamHatchElement$2` | 扩展蒸汽输出仓 HatchElement 接受冷却仓；修复 NEI 投影 | GT++ |
 | 9 | [CommonMetaTileEntityMixin](#9-commonmetatileentitymixin--统一自动输入调度) | `CommonMetaTileEntity` | 统一自动输入调度（IAutoInputHatch 接口分发） | GT5U |
+| 10 | [BaseMetaTileEntityMixin](#10-basemetatileentitymixin--空手潜行右击除垢) | `BaseMetaTileEntity` | 空手潜行右击除垢（IShiftRightClickDecalcifiable 接口分发） | GT5U |
+| 11 | [SteamMultiMachineBaseGTNLMixin](#11-gtnl-蒸汽机兼容-mixin) | `com.science.gtnl.common.machine.multiMachineBase.SteamMultiMachineBase` | GTNL 蒸汽机过热加速 + 冷却产物推送（@Pseudo 软兼容，配置开关门控） | GTNL |
 
-> ℹ️ **说明：** GT5U v2.9.0 将 `MTESteamMultiBase` 从 GT++ 迁移至 GT5U 原生包并重命名为 `MTESteamMultiBlockBase`。GTSR 的 Mixin 目标已同步更新。9 个 Mixin 的注入目标在 beta-2 (5.09.54.20) 中路径与签名均未变更。
+> ℹ️ **说明：** 核心目标类 `MTESteamMultiBlockBase` 位于 GT++ 包（`gtPlusPlus.xmod.gregtech.api.metatileentity.implementations.base`），GTSR 的 7 台蒸汽多方块机器直接继承该类。GTNL 软兼容采用三层防护：① 核心机器逻辑全部使用 `@Inject`（HEAD cancellable）+ `gtsr$isGTNLMachine()` 守卫，GTNL 子类机器（覆写 `onRunningTick` 且不调用 super）自动走原生行为；② GTNL 专用 Mixin 使用 `@Pseudo` 注解，编译期跳过目标类存在性校验，目标类不存在时静默跳过；③ `GTSRMixinPlugin.shouldApplyMixin()` 在 GTNL 未加载时跳过 `mixin.gtnl` 包，与 `@Pseudo` 形成双重控制。
 
 ---
 
 ## 2. MTESteamMultiBaseMixin — 蒸汽多方块核心增强
 
-这是 GTSR 最核心的 Mixin，向所有蒸汽多方块机器的基类 `MTESteamMultiBlockBase` 注入增强行为。影响所有 9 台继承该基类的蒸汽机器。
+这是 GTSR 最核心的 Mixin，向所有蒸汽多方块机器的基类 `MTESteamMultiBlockBase` 注入增强行为。影响所有 7 台继承该基类的蒸汽机器（SFD、CSB、VSP、LSF、AC、ATC、SDH）。本 Mixin **不使用任何 @Overwrite**（0 个），全部 14 个注入点均为 `@Inject`，且每个注入点都带 `gtsr$isGTNLMachine()` 守卫：GTNL 子类机器（或 `Config.gtnlEnhancement` 关闭时）直接走原生行为。
 
 ### 核心功能
 
@@ -78,32 +82,37 @@ GT5U 5.09.51.482+ 中 `MTESteamMultiBlockBase` 的输出逻辑仅向 `mSteamOutp
 
 #### 双蒸汽类型消耗
 
-`depleteInput()` 覆写后，请求消耗普通蒸汽时会同时检查过热蒸汽仓——过热蒸汽可替代普通蒸汽消耗（1:1 比率）。
+`depleteInput()` 在 HEAD 拦截后（@Inject cancellable），请求消耗普通蒸汽时会同时检查过热蒸汽仓——过热蒸汽可替代普通蒸汽消耗（1:1 比率）。
 
 #### 冷却仓与蒸汽总线双注册
 
-`addToMachineList()` 覆写后：
+`addToMachineList()` 在 HEAD 拦截后（@Inject cancellable，重写 GT++ 原生注册逻辑）：
 
 - 识别 `MTEPressureSteamCoolingHatch` / `MTESteamCoolingHatch` 并加入对应列表，更新贴图为当前机器外壳材质
 - `MTEHatchSteamBusInput` 同时注册到 `mSteamInputs` 和 `mInputBusses`（双列表）
 - `MTEHatchSteamBusOutput` / `MTEHatchVoidBus` 同时注册到 `mSteamOutputs` 和 `mOutputBusses`（双列表）
 - 所有 `MTEHatchCustomFluidBase`（含耐压蒸汽输入仓）注册到 `mSteamInputFluids`
 
-### 注入方法一览
+> ℹ️ **变更：** 早期版本的独立 `addSteamBusInput` TAIL 双注册注入已删除，蒸汽输入总线双注册逻辑并入 `addToMachineList` HEAD 重写。
+
+### 注入方法一览（14 个 @Inject，0 个 @Overwrite）
 
 | 方法 | 注入类型 | 说明 |
 |---|---|---|
-| `onRunningTick` | @Overwrite | 蒸汽消耗 + 过热加速 + 冷却产物推送 |
-| `getAllSteamStacks` | @Overwrite | 遍历所有输入仓检测普通+过热蒸汽 |
-| `depleteInput` | @Overwrite | 支持普通/过热蒸汽双通道消耗 |
-| `addToMachineList` | @Overwrite | 冷却仓识别 + 蒸汽总线双注册 |
+| `onRunningTick` | @Inject HEAD cancellable | 蒸汽消耗 + 过热加速（蒸汽 ×4 消耗、时间 ÷4）+ 冷却产物推送 |
 | `addOutputPartial` | @Inject HEAD cancellable | 标准输出总线兼容 |
-| `addSteamInputFluidHatch` | @Inject TAIL cancellable | 接受耐压蒸汽输入仓（GT5U 原方法会拒绝） |
-| `addSteamBusInput` | @Inject TAIL | 蒸汽输入总线双注册到 mInputBusses |
+| `addToMachineList` | @Inject HEAD cancellable | 仓注册重写：冷却仓识别 + 蒸汽总线双注册 + ME 仓兼容 |
+| `addSteamInputFluidHatch` | @Inject TAIL cancellable | 接受耐压蒸汽输入仓（GT++ 原方法会拒绝） |
 | `addSteamBusOutput` | @Inject TAIL cancellable | 蒸汽输出总线双注册 + 冷却仓注册 |
 | `clearHatches` | @Inject RETURN | 清除冷却仓列表与累积蒸汽 |
 | `saveNBTData` | @Inject RETURN | 持久化 gtsr.accumulatedSteam |
 | `loadNBTData` | @Inject RETURN | 读取 gtsr.accumulatedSteam |
+| `getAllStoredInputs` | @Inject RETURN cancellable | 合并注入：标准输入仓并入配方输入收集 |
+| `getStoredInputsForColor` | @Inject RETURN cancellable | 合并注入：按颜色过滤的标准输入仓并入 |
+| `getOutputBusses` | @Inject RETURN cancellable | 合并注入：标准输出总线并入产物输出收集 |
+| `getStoredFluidsForColor` | @Inject HEAD cancellable | 恢复 ME 输入仓流体在配方收集中的可见性（GT++ 覆写会丢弃 ME 仓） |
+| `getAllSteamStacks` | @Inject HEAD cancellable | 遍历所有输入仓检测普通 + 过热蒸汽 |
+| `depleteInput` | @Inject HEAD cancellable | 蒸汽/过热蒸汽双通道消耗 |
 
 ### 独有字段
 
@@ -123,9 +132,9 @@ GT5U 5.09.51.482+ 中 `MTESteamMultiBlockBase` 的输出逻辑仅向 `mSteamOutp
 
 #### 蒸汽类型兼容输入
 
-当流体仓被锁定为任意蒸汽类型时，**所有蒸汽类型**（`steam` / `ic2steam` / `ic2superheatedsteam`）均可输入。
+当流体仓被锁定为蒸汽类型时，**3 种基础蒸汽类型**（`steam` / `ic2steam` / `ic2superheatedsteam`）均可输入（致密/超临界等特殊蒸汽类型不在放宽范围内）。
 
-> ℹ️ **原版问题：** GT++ 的 `isFluidInputAllowed()` 仅允许精确匹配锁定流体。例如锁定 `ic2steam` 的仓不接受 `steam` 或 `ic2superheatedsteam`。GTSR 在 HEAD 拦截并放宽限制。
+> ℹ️ **原版问题：** GT++ 的 `isFluidInputAllowed()` 仅允许精确匹配锁定流体。例如锁定 `ic2steam` 的仓不接受 `steam` 或 `ic2superheatedsteam`。GTSR 在 HEAD 拦截并放宽至上述 3 种基础蒸汽类型。
 
 #### 自动输入（2 状态切换）
 
@@ -288,22 +297,57 @@ GT5U v2.9.0 的 `OutputBus_Steam.mteClasses()` 仅返回 `MTEHatchSteamBusOutput
 
 ---
 
-## 10. 附录
+## 10. BaseMetaTileEntityMixin — 空手潜行右击除垢
+
+向 GT5U 的 `BaseMetaTileEntity`（所有 MTE 的方块实体基类）注入，为实现了 `IShiftRightClickDecalcifiable` 接口的机器提供空手潜行右击的除垢入口。
+
+| 项 | 值 |
+|---|---|
+| 目标类 | `BaseMetaTileEntity`（GT5U） |
+| 注入方法 | `onRightclick` @Inject HEAD cancellable |
+| 触发条件 | 服务端 + 空手（heldItem == null）+ 潜行 + 目标 MTE 实现 `IShiftRightClickDecalcifiable` |
+| 行为 | 调用 `decalcifiable.onShiftRightClick(...)`，返回 true 时取消默认行为并返回 true |
+| 接口 | `com.miaokatze.gtsr.api.IShiftRightClickDecalcifiable` |
+
+> ℹ️ **当前实现类：** `MTELargeGeothermalSteamBoiler`（LGB）、`MTELargeSolarOverpressureArray`（LSOA）及其 `[OLD]` 版本。该 Mixin 提供通用分发入口，后续机器只需实现接口即可获得除垢交互。
+
+---
+
+## 11. GTNL 蒸汽机兼容 Mixin — SteamMultiMachineBaseGTNLMixin
+
+向 GTNL 的蒸汽机基类 `com.science.gtnl.common.machine.multiMachineBase.SteamMultiMachineBase` 注入，使 GTNL 蒸汽机器在开启配置时获得与 GTSR 蒸汽机器一致的过热加速与冷却产物推送。
+
+| 项 | 值 |
+|---|---|
+| 目标类 | `com.science.gtnl.common.machine.multiMachineBase.SteamMultiMachineBase`（GTNL） |
+| 注解 | `@Pseudo` + `@Mixin(targets=..., remap=false)` |
+| 注入方法 | `onRunningTick` @Inject HEAD cancellable |
+| 配置开关 | `Config.gtnlEnhancement`（默认关闭；关闭时方法体直接 return，Mixin 完全沉默，GTNL 走原生行为） |
+| 增强内容 | 过热蒸汽 4 倍消耗 + 4 倍速（`aSteamVal *= 4`、配方首 tick `mMaxProgresstime /= 4`）+ 冷却舱室产物推送（经 `ICoolingHatchHolder` 接口访问父类注入字段） |
+| 加载控制 | `GTSRMixinPlugin.shouldApplyMixin()` 探测 `com.science.gtnl.ScienceNotLeisure` 类，GTNL 未加载时跳过本 Mixin |
+
+> ℹ️ **设计动机：** GTNL 的 `SteamMultiMachineBase` 覆写了 `onRunningTick` 且不调用 super，Java 虚方法分派使父类 Mixin（注入 `MTESteamMultiBlockBase.onRunningTick` HEAD）对 GTNL 机器不触发。本 Mixin 直接注入 GTNL 子类 `onRunningTick` HEAD，在开关开启时 cancel 原方法体走 GTSR 增强逻辑。GTNL 是可选依赖，不引入编译依赖；`@Pseudo` 与 `GTSRMixinPlugin` 构成双重控制（GTNL 为编译期依赖时 GT5U API 与 beta-1/beta-2 存在冲突风险）。
+
+---
+
+## 12. 附录
 
 ### 源码位置
 
 | 项 | 位置 |
 |---|---|
-| Mixin 源码目录 | `src/main/java/com/miaokatze/gtsr/mixin/` |
+| Mixin 源码目录 | `src/main/java/com/miaokatze/gtsr/mixin/`（含 `mixin/gtnl/` 子包） |
 | 配置文件 | `src/main/resources/mixins.gtsr.json` |
 | Refmap | `mixins.gtsr.refmap.json`（运行时方法/字段映射） |
+| Mixin 插件 | `src/main/java/com/miaokatze/gtsr/mixin/GTSRMixinPlugin.java`（GTNL 加载探测） |
 | IAutoInputHatch 接口 | `src/main/java/com/miaokatze/gtsr/api/IAutoInputHatch.java` |
+| IShiftRightClickDecalcifiable 接口 | `src/main/java/com/miaokatze/gtsr/api/IShiftRightClickDecalcifiable.java` |
 
 ### mixins.gtsr.json 配置
 
 ```json
 {
-  "required": false,
+  "required": true,
   "minVersion": "0.8.5-GTNH",
   "package": "com.miaokatze.gtsr.mixin",
   "target": "@env(DEFAULT)",
@@ -317,8 +361,10 @@ GT5U v2.9.0 的 `OutputBus_Steam.mteClasses()` 仅返回 `MTEHatchSteamBusOutput
     "MTERockBreakerRecipeBuilderMixin",
     "MTEHatchInputMixin",
     "MTEHatchInputBusMixin",
+    "CommonMetaTileEntityMixin",
     "SteamHatchElementOutputBusMixin",
-    "CommonMetaTileEntityMixin"
+    "BaseMetaTileEntityMixin",
+    "gtnl/SteamMultiMachineBaseGTNLMixin"
   ],
   "client": [],
   "server": []
@@ -329,9 +375,9 @@ GT5U v2.9.0 的 `OutputBus_Steam.mteClasses()` 仅返回 `MTEHatchSteamBusOutput
 
 | 注入方式 | 数量 | 涉及 Mixin |
 |---|---|---|
-| @Overwrite | 10 | MTESteamMultiBaseMixin(4), MTEHatchSteamBusInputMixin(1), MTEHatchSteamBusOutputMixin(1), MTERockBreakerRecipeBuilderMixin(1), MTEHatchInputMixin(1), MTEHatchInputBusMixin(1), SteamHatchElementOutputBusMixin(1) |
+| @Overwrite | 6 | MTEHatchInputMixin(1), MTEHatchInputBusMixin(1), MTEHatchSteamBusInputMixin(1), MTEHatchSteamBusOutputMixin(1), MTERockBreakerRecipeBuilderMixin(1), SteamHatchElementOutputBusMixin(1) |
 | 普通方法注入 | 1 | SteamHatchElementOutputBusMixin(mteBlacklist) |
-| @Inject | 13 | MTESteamMultiBaseMixin(7), MTEHatchCustomFluidBaseMixin(3), MTEHatchInputMixin(2), MTEHatchInputBusMixin(3), CommonMetaTileEntityMixin(2) |
+| @Inject | 26 | MTESteamMultiBaseMixin(14), MTEHatchCustomFluidBaseMixin(3), MTEHatchInputMixin(2), MTEHatchInputBusMixin(3), CommonMetaTileEntityMixin(2), BaseMetaTileEntityMixin(1), gtnl/SteamMultiMachineBaseGTNLMixin(1) |
 
 ### 相关页面
 
@@ -339,4 +385,6 @@ GT5U v2.9.0 的 `OutputBus_Steam.mteClasses()` 仅返回 `MTEHatchSteamBusOutput
 
 ---
 
-[返回首页](Home_CN) | [English](Mixin-Mechanics_EN)
+> **最后核对版本：** v1.10.57 | **核对日期：** 2026-08-11
+
+[返回首页](Home) | [English](Mixin-Mechanics_EN)

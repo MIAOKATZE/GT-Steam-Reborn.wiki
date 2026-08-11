@@ -2,16 +2,16 @@
 
 本页为 GTSR 项目的架构概览，供 agent 或开发者快速预览项目结构、包组织、类继承体系与核心接口。所有数据与源码核对。
 
-> ℹ️ **数据声明：** 本页数据核对自 `MetaTileEntityID.java`、`GTSRRecipeMaps.java`、`mixin/` 目录下 9 个源码文件。与 sum 文档不一致处以源码为准。
+> ℹ️ **数据声明：** 本页数据核对自 `MetaTileEntityID.java`、`GTSRRecipeMaps.java`、`mixin/` 目录下 11 个源码文件。与 sum 文档不一致处以源码为准。
 
 ## 目录
 
 1. [项目架构概述](#1-项目架构概述)
 2. [源码包结构](#2-源码包结构)
 3. [核心基类体系](#3-核心基类体系)
-4. [机器列表（20 台）](#4-机器列表20-台)
-5. [RecipeMap 列表（9 个）](#5-recipemap-列表9-个)
-6. [Mixin 列表（9 个）](#6-mixin-列表9-个)
+4. [机器列表（22 台）](#4-机器列表22-台)
+5. [RecipeMap 列表（11 个）](#5-recipemap-列表11-个)
+6. [Mixin 列表（11 个）](#6-mixin-列表11-个)
 7. [Hub-Node 系统架构](#7-hub-node-系统架构)
 8. [开发接口](#8-开发接口)
 9. [附录](#9-附录)
@@ -28,11 +28,11 @@
 | 名称 | GTSteamReborn（GT-Steam-Reborn） |
 | 主包 | `com.miaokatze.gtsr` |
 | 主类 | `com.miaokatze.gtsr.main.GTSteamReborn` |
-| MTE ID 基准 | `BASE = 14620 + Config.metaIdOffset`（默认偏移 0） |
+| MTE ID 基准 | V2 迁移完成：`BASE = 14700 + Config.metaIdOffset`（默认偏移 0）；旧段锚点 `BASE_OLD = 14620` |
 | Java 版本 | Java 17 → 8（jvmDowngrader），源码可用现代语法，编译为 J8 字节码 |
 | MC 版本 | Minecraft 1.7.10 / Forge 10.13.4.1614 |
 | 构建系统 | Gradle + GTNH Convention Plugin（`com.gtnewhorizons.gtnhconvention`） |
-| Mixin | SpongePowered Mixin（GTNH 分支，9 个 Mixin 类） |
+| Mixin | SpongePowered Mixin（GTNH 分支，11 个 Mixin 类，`required: true`） |
 
 ### 依赖关系
 
@@ -55,56 +55,111 @@
 com.miaokatze.gtsr/
 ├── api/
 │   ├── recipe/                          # RecipeMap 定义
-│   │   ├── GTSRRecipeMaps.java          — 9 个 RecipeMap 定义
+│   │   ├── GTSRRecipeMaps.java          — 11 个 RecipeMap 定义
 │   │   └── FluidGridFrontend.java       — 空气离心机专用 Frontend
-│   └── IAutoInputHatch.java             — 自动输入接口（Mixin 用）
+│   ├── compat/                          # 上游兼容层
+│   │   ├── GTVersionCompat.java         — GT5U beta-1/beta-2 版本差异兼容
+│   │   ├── SteamCoolingSupport.java     — 冷却产物推送辅助
+│   │   ├── ICoolingHatchHolder.java     — 冷却仓列表访问接口（Mixin 用）
+│   │   └── GTSRHatchFluidAccess.java    — 仓流体访问辅助
+│   ├── util/
+│   │   └── CasingTierTextureHelper.java — 外壳等级材质辅助
+│   ├── IAutoInputHatch.java             — 自动输入接口（Mixin 用）
+│   └── IShiftRightClickDecalcifiable.java — 除垢交互接口（Mixin 用）
 │
 ├── common/
 │   ├── api/enums/
+│   │   ├── GTSRHatchElement.java        — 仓室元素枚举
 │   │   ├── GTSRItemList.java            — 物品统一索引枚举
-│   │   └── MetaTileEntityID.java        — MTE ID 枚举（BASE=14620）
+│   │   └── MetaTileEntityID.java        — MTE ID 枚举（BASE=14700 / BASE_OLD=14620）
 │   │
-│   ├── items/                           # 物品实现
+│   ├── items/                           # 物品实现（10 个）
 │   │   ├── AmmoniaCatalyst.java         — 制氨催化剂×7 变体
+│   │   ├── CriticalSteamEntangledSingularity.java — 临界纠缠奇点
 │   │   ├── GeothermalOverheatChip.java  — 地热锅炉过热芯片
 │   │   ├── HubSingularityChip.java      — 枢纽奇点升级芯片
+│   │   ├── HubTerminal.java             — 枢纽终端
 │   │   ├── RareGasSeparationChip.java   — 稀有气体分离芯片
+│   │   ├── ReinforcedHubSingularityChip.java — 强化枢纽芯片
 │   │   ├── SteamEntangledSingularity.java — 蒸汽纠缠奇点
+│   │   ├── SteamTurbineCycleOverlimitChip.java — 涡轮循环超限芯片
 │   │   └── VeinPyrolyzerChip.java       — 矿脉裂解器芯片 T1/T2/T3
 │   │
-│   ├── machine/                         # 机器实现（20 台多方块 + 2 单方块节点）
-│   │   ├── [9 台 SteamMultiBlockBase 体系机器]
-│   │   ├── [11 台 EnhancedMultiBlockBase 体系机器]
+│   ├── machine/                         # 机器实现（22 台多方块 + 2 单方块节点 + 3 台 [OLD]）
+│   │   ├── [7 台 MTESteamMultiBlockBase 体系机器]
+│   │   ├── [11 台 MTEEnhancedMultiBlockBase 体系机器]
+│   │   ├── [4 台 MTESingularityMachineBase 体系机器] — CMA/CSC/DSM/SSE
+│   │   ├── [3 台 [OLD] 旧 ID 实机]      — SSC/LSOA/VoidCSB 结构重置保留
 │   │   ├── MTESingularityMinerNode.java — 奇点采矿节点
 │   │   └── MTESingularityDrillingNode.java — 奇点钻井节点
 │   │
 │   ├── machine/base/                    # 机器基类与仓室
 │   │   ├── IHubArray.java              — 枢纽接口
+│   │   ├── MTESingularityMachineBase.java — 奇点机器抽象基类（v1.10.x 新增）
 │   │   ├── MTEFilteredCacheNode.java    — 缓存节点抽象基类
 │   │   ├── MTERemoteWorkerNode.java     — 远程工作节点抽象基类
 │   │   ├── MTESteamStorageUnit.java     — 存储单元抽象基类
-│   │   ├── [3 个 CacheNode 实现]        — Steam/Reinforced/Water
-│   │   ├── [7 个蒸汽 Hatch]             — Input/Output/Generic/Cooling/Pressure 系列
-│   │   ├── [4 个 Hub 专用 Hatch]        — Steam/Water Hub Input/Output
-│   │   └── [2 个 StorageUnit 实现]      — Hub/ReinforcedHub
+│   │   ├── MTELegacyConverter.java      — 旧 ID 占位转换器（40 个实例，首 tick 转换）
+│   │   ├── [4 个 CacheNode 实现]        — Steam/Reinforced/Overpressure/Water
+│   │   ├── [14 个仓室]                  — Input/Output/Generic/Cooling/Pressure/Hub/Distilled/MegaAir 系列
+│   │   ├── [3 个 StorageUnit 实现]      — Hub/ReinforcedHub/OverpressureHub
+│   │   └── VoidMinerUtilityShim.java    — 虚空采矿兼容垫片
+│   │
+│   ├── blocks/                          # 失控奇点方块与 TE
+│   │   ├── BlockRunawaySingularity.java — 失控奇点方块
+│   │   ├── TileRunawaySingularity.java  — 失控奇点方块实体
+│   │   ├── ItemBlockRunawaySingularity.java — 方块物品
+│   │   └── GTSRSingularityFX.java       — 奇点特效（v1.10.56 材质自包含）
+│   │
+│   ├── fx/                              # 粒子特效引擎（GTSRFXEngine）
+│   │   └── GTSRArcFX / GTSRBeamFX / GTSRGlowFX / GTSRFXParticle / GTSRFXVec
+│   │
+│   ├── gui/                             # 机器 GUI 与配置界面工厂
+│   │   ├── MTExxxGui.java               — 各机器 GUI（含 MTESingularityMachineGui 基类 GUI）
+│   │   └── AggregatorConfigGuiFactory / HubStatusGuiFactory 等
+│   │
+│   ├── network/
+│   │   └── GTSRFXNet.java               — FX 网络包（服务端粒子调度）
+│   │
+│   ├── tick/
+│   │   └── SingularityClientFXHandler.java — 客户端奇点特效调度
+│   │
+│   ├── world/
+│   │   └── WorldGenRunawaySingularity.java — 失控奇点自然生成
+│   │
+│   ├── loot/
+│   │   └── LootInjectionRunawaySingularity.java — 蒸汽纠缠奇点战利品注入
+│   │
+│   ├── crossmod/                        # 跨模组兼容
+│   │   ├── postea/PosteaCompat.java     — Postea 旧 ID→新 ID 物品映射
+│   │   └── waila/GTSRWailaCompat.java   — WAILA 兼容
+│   │
+│   ├── commands/
+│   │   └── GTSRCommand.java             — 调试命令
 │   │
 │   └── util/
-│       └── UndergroundOilHelper.java    — 地下油液辅助
+│       ├── UndergroundOilHelper.java    — 地下油液辅助
+│       ├── HubTeleportUtil.java         — 枢纽跨维度传送
+│       ├── OreCrushedUtil.java          — 粗矿产出辅助
+│       ├── CriticalSingularityTexture.java — 临界奇点材质
+│       ├── SingularityDropExplosion.java — 奇点爆炸
+│       └── UnitFormatUtil.java          — 单位格式化
 │
 ├── config/
-│   └── Config.java                      — metaIdOffset 配置
+│   └── Config.java                      — metaIdOffset / gtnlEnhancement 配置
 │
 ├── loader/                              # 注册器
-│   ├── MachineLoader.java              — 机器注册
+│   ├── MachineLoader.java              — 机器注册（含 40 个 LegacyConverter + 3 台 [OLD]）
 │   ├── GTSRRecipeLoader.java           — 配方注册
-│   └── ItemLoader.java                 — 物品注册
+│   ├── ItemLoader.java                 — 物品注册
+│   └── BlockLoader.java                — 方块注册
 │
 ├── main/
 │   ├── GTSteamReborn.java              — @Mod 主类
 │   ├── CommonProxy.java                — 通用代理
 │   └── ClientProxy.java                — 客户端代理
 │
-├── mixin/                               # 9 个 Mixin 类
+├── mixin/                               # 11 个 Mixin 类
 │   ├── MTESteamMultiBaseMixin.java
 │   ├── MTEHatchCustomFluidBaseMixin.java
 │   ├── MTEHatchInputMixin.java
@@ -113,14 +168,15 @@ com.miaokatze.gtsr/
 │   ├── MTEHatchSteamBusOutputMixin.java
 │   ├── MTERockBreakerRecipeBuilderMixin.java
 │   ├── SteamHatchElementOutputBusMixin.java
-│   └── CommonMetaTileEntityMixin.java
+│   ├── CommonMetaTileEntityMixin.java
+│   ├── BaseMetaTileEntityMixin.java
+│   ├── GTSRMixinPlugin.java             — Mixin 配置插件（GTNL 加载探测）
+│   └── gtnl/
+│       └── SteamMultiMachineBaseGTNLMixin.java — GTNL 蒸汽机兼容（@Pseudo）
 │
 └── register/                            # 注册管理
     ├── CreativeTabManager.java          — 创造模式标签页
-    ├── ItemRegistrar.java               — 物品注册器
-    ├── MachineRegistrar.java            — 机器注册器基类
-    ├── MultiblockMachineRegistrar.java  — 多方块机器注册器
-    ├── RegistrationManager.java         — 注册管理器
+    ├── IItemContainer.java              — 物品容器接口
     └── TextureManager.java              — 材质管理器
 ```
 
@@ -128,28 +184,26 @@ com.miaokatze.gtsr/
 
 ## 3. 核心基类体系
 
-GTSR 的 20 台多方块机器分为两大体系，分别继承自不同的基类。
+GTSR 的 22 台多方块机器分为三大体系，分别继承自不同的基类。
 
-### A. MTESteamMultiBlockBase 体系（9 台）— 双级蒸汽多方块
+### A. MTESteamMultiBlockBase 体系（7 台）— 双级蒸汽多方块
 
-继承自 GT5U v2.9.0 原生的 `MTESteamMultiBlockBase<T>`（旧版为 GT++ 的 `MTESteamMultiBase`），支持青铜/钢双级蒸汽 overclock。通过 [MTESteamMultiBaseMixin](Mixin-Mechanics_CN) 注入冷却仓支持和过热蒸汽加速。
+继承自 GT++ 的 `MTESteamMultiBlockBase<T>`（包：`gtPlusPlus.xmod.gregtech.api.metatileentity.implementations.base`），支持青铜/钢双级蒸汽 overclock。通过 [MTESteamMultiBaseMixin](Mixin-Mechanics_CN) 注入冷却仓支持和过热蒸汽加速（全部 @Inject，0 个 @Overwrite）。
 
 ```
-MTESteamMultiBlockBase<T> (GT5U v2.9.0)
-│  [Mixin 注入] MTESteamMultiBaseMixin
+MTESteamMultiBlockBase<T> (GT++)
+│  [Mixin 注入] MTESteamMultiBaseMixin（14 个 @Inject，含 gtsr$isGTNLMachine() 守卫）
 │    - onRunningTick(): 蒸汽消耗 + 冷却产物推送
 │    - getAllSteamStacks(): 支持过热蒸汽检测
 │    - depleteInput(): 蒸汽/过热蒸汽双通道消耗
 │    - addToMachineList(): 冷却仓自动识别 + 蒸汽总线双注册
 │
 ├── MTECrustSteamBorer           地壳蒸汽掘进机 (CSB)
-├── MTECrustMatterAggregator     地壳物质聚合器 (CMA)
 ├── MTESteamFluidDrill           蒸汽流体钻井 (SFD)
 ├── MTEVeinSteamPyrolyzer        地脉蒸汽热解机 (VSP)
 ├── MTELargeSteamFurnace         大型蒸汽熔炉 (LSF)
 ├── MTEAirCompressor             空气压缩机 (AC)
 ├── MTEAtmosphericCentrifuge     空气离心机 (ATC)
-├── MTESteamSingularityCompressor 蒸汽奇点压缩机 (SSC)
 └── MTESingularityDrillingHub    奇点钻井枢纽 (SDH) [implements IHubArray]
 ```
 
@@ -180,7 +234,20 @@ MTEEnhancedMultiBlockBase<T> (GTNH)
 └── MTEReinforcedBrickBlastFurnace 加固砖高炉 (RBBF)
 ```
 
-### 单方块节点体系
+### C. MTESingularityMachineBase 体系（4 台）— 奇点机器（v1.10.x 新增）
+
+继承自 GTSR 自有的 `MTESingularityMachineBase`（`common/machine/base/`，本身继承 `MTEEnhancedMultiBlockBase`），处理蒸汽/致密态/临界蒸汽与奇点交互。3 台（CSC/DSM/SSE）位于奇点 ID 段 200-202，CMA 复用原奇点地壳蒸汽掘进机 ID 槽位（相对 102）。
+
+```
+MTESingularityMachineBase<T> (GTSR, extends MTEEnhancedMultiBlockBase)
+│
+├── MTECrustMatterAggregator       地壳物质聚合器 (CMA)
+├── MTECriticalSingularityCompressor 临界纠缠奇点稳定装置 (CSC)
+├── MTEDenseStateManipulator       致密态蒸汽操控装置 (DSM)
+└── MTESteamSingularityEntangler   蒸汽奇点纠缠装置 (SSE)
+```
+
+### 单方块节点体系（6 个）
 
 ```
 MetaTileEntity (GregTech)
@@ -198,9 +265,9 @@ MetaTileEntity (GregTech)
 
 ---
 
-## 4. 机器列表（20 台）
+## 4. 机器列表（22 台）
 
-下表列出全部 20 台多方块机器，含中文名、英文名、缩写、基类与等级数。
+下表列出全部 22 台多方块机器，含中文名、英文名、缩写、基类与等级数。
 
 | # | 类名 | 中文名 | 英文名 | 缩写 | 基类 | 等级数 |
 |---|---|---|---|---|---|---|
@@ -215,23 +282,27 @@ MetaTileEntity (GregTech)
 | 9 | MTEKineticProcessingArray | 动力加工阵列 | Kinetic Processing Array | KPA | Enhanced | 12 |
 | 10 | MTEGearSteamCompressor | 自驱式机械蒸汽压缩机 | Gear Steam Compressor | GSC | Enhanced | 2 |
 | 11 | MTEAmmoniaPlant | 制氨工厂 | Ammonia Plant | AP | Enhanced | 1 |
-| 12 | MTESteamFluidDrill | 蒸汽流体钻井 | Steam Fluid Drill | SFD | SteamMultiBase | 2 |
-| 13 | MTECrustSteamBorer | 地壳蒸汽掘进机 | Crust Steam Borer | CSB | SteamMultiBase | 2 |
-| 14 | MTECrustMatterAggregator | 地壳物质聚合器 | Crust Matter Aggregator | CMA | SingularityMachineBase | 1 |
-| 15 | MTEVeinSteamPyrolyzer | 地脉蒸汽热解机 | Vein Steam Pyrolyzer | VSP | SteamMultiBase | 2 |
-| 16 | MTELargeSteamFurnace | 大型蒸汽熔炉 | Large Steam Furnace | LSF | SteamMultiBase | 2 |
-| 17 | MTEAirCompressor | 空气压缩机 | Air Compressor | AC | SteamMultiBase | 2 |
-| 18 | MTEAtmosphericCentrifuge | 空气离心机 | Atmospheric Centrifuge | ATC | SteamMultiBase | 2 |
-| 19 | MTESteamSingularityCompressor | 蒸汽奇点压缩机 | Steam Singularity Compressor | SSC | MTEEnhancedMultiBlockBase | 1 |
-| 20 | MTEReinforcedBrickBlastFurnace | 加固砖高炉 | Reinforced Brick Blast Furnace | RBBF | Enhanced | 1 |
+| 12 | MTEReinforcedBrickBlastFurnace | 加固砖高炉 | Reinforced Brick Blast Furnace | RBBF | Enhanced | 1 |
+| 13 | MTESteamFluidDrill | 蒸汽流体钻井 | Steam Fluid Drill | SFD | SteamMultiBase | 2 |
+| 14 | MTECrustSteamBorer | 地壳蒸汽掘进机 | Crust Steam Borer | CSB | SteamMultiBase | 2 |
+| 15 | MTECrustMatterAggregator | 地壳物质聚合器 | Crust Matter Aggregator | CMA | SingularityMachineBase | 1 |
+| 16 | MTEVeinSteamPyrolyzer | 地脉蒸汽热解机 | Vein Steam Pyrolyzer | VSP | SteamMultiBase | 2 |
+| 17 | MTELargeSteamFurnace | 大型蒸汽熔炉 | Large Steam Furnace | LSF | SteamMultiBase | 2 |
+| 18 | MTEAirCompressor | 空气压缩机 | Air Compressor | AC | SteamMultiBase | 2 |
+| 19 | MTEAtmosphericCentrifuge | 空气离心机 | Atmospheric Centrifuge | ATC | SteamMultiBase | 2 |
+| 20 | MTECriticalSingularityCompressor | 临界纠缠奇点稳定装置 | Critical Entangled Singularity Stabilizer | CSC | SingularityMachineBase | 2 |
+| 21 | MTEDenseStateManipulator | 致密态蒸汽操控装置 | Dense State Steam Manipulator | DSM | SingularityMachineBase | 2 |
+| 22 | MTESteamSingularityEntangler | 蒸汽奇点纠缠装置 | Steam Singularity Entangler | SSE | SingularityMachineBase | 1 |
 
-> **统计：** Enhanced 体系 11 台 + SteamMultiBase 体系 9 台 = 20 台多方块机器。另有 4 个缓存节点 + 2 个远程工作节点 = 6 个单方块节点。
+> **统计：** Enhanced 体系 11 台 + SteamMultiBase 体系 7 台 + SingularityMachineBase 体系 4 台 = 22 台多方块机器。另有 4 个缓存节点 + 2 个远程工作节点 = 6 个单方块节点。
+>
+> **已废弃：** 蒸汽奇点压缩机（SSC，旧 ID 相对 5）由 `[OLD]` 实机 `MTESteamSingularityCompressorOLD` 占位（仅服务旧存档结构重置，不转换、不新注册），其奇点压缩职责由 SSE/CSC 承接。
 
 ---
 
-## 5. RecipeMap 列表（9 个）
+## 5. RecipeMap 列表（11 个）
 
-GTSR 定义了 9 个自定义 RecipeMap，均在 `com.miaokatze.gtsr.api.recipe.GTSRRecipeMaps` 中声明。
+GTSR 定义了 11 个自定义 RecipeMap，均在 `com.miaokatze.gtsr.api.recipe.GTSRRecipeMaps` 中声明。
 
 | # | 字段名 | unlocalizedName | maxIO（物品入/出, 流体入/出） | 关联机器 |
 |---|---|---|---|---|
@@ -241,20 +312,23 @@ GTSR 定义了 9 个自定义 RecipeMap，均在 `com.miaokatze.gtsr.api.recipe.
 | 4 | airCompressorRecipes | `gtsr.recipe.air_compressor` | 0/0, 1/1 | 空气压缩机 |
 | 5 | atmosphericCentrifugeRecipes | `gtsr.recipe.atmospheric_centrifuge` | 0/0, 1/9 | 空气离心机 |
 | 6 | geothermalSteamBoilerRecipes | `gtsr.recipe.geothermal_steam_boiler` | 0/12, 1/0 | 大型地热蒸汽锅炉 |
-| 7 | steamFluidDrillRecipes | `gtsr.recipe.steam_fluid_drill` | 0/1, 1/0 | 蒸汽流体钻井 |
-| 8 | gearSteamCompressorRecipes | `gtsr.recipe.gear_steam_compressor` | 0/0, 1/2 | 自驱式机械蒸汽压缩机 |
+| 7 | steamFluidDrillRecipes | `gtsr.recipe.steam_fluid_drill` | 0/0, 0/1 | 蒸汽流体钻井 |
+| 8 | steamSingularityEntanglerRecipes | `gtsr.recipe.steam_singularity_entangler` | 0/1, 1/0 | 蒸汽奇点纠缠装置（NEI 展示伪合成表） |
+| 9 | criticalSingularityCompressorRecipes | `gtsr.recipe.critical_singularity_compressor` | 0/1, 1/0 | 临界纠缠奇点稳定装置（NEI 展示伪合成表） |
+| 10 | denseStateManipulatorRecipes | `gtsr.recipe.dense_state_manipulator` | 0/0, 1/1 | 致密态蒸汽操控装置 |
+| 11 | gearSteamCompressorRecipes | `gtsr.recipe.gear_steam_compressor` | 0/0, 1/2 | 自驱式机械蒸汽压缩机 |
 
-> **注意：** `atmosphericCentrifugeRecipes` 使用自定义 Frontend `FluidGridFrontend`。`airCompressorRecipes`、`geothermalSteamBoilerRecipes`、`steamFluidDrillRecipes` 有自定义 NEI 特殊信息格式化器。
+> **注意：** `atmosphericCentrifugeRecipes` 使用自定义 Frontend `FluidGridFrontend`。`airCompressorRecipes`、`geothermalSteamBoilerRecipes`、`steamFluidDrillRecipes`、`steamSingularityEntanglerRecipes`、`criticalSingularityCompressorRecipes` 有自定义 NEI 特殊信息格式化器。奇点三机 RecipeMap（SSE/CSC/DSM）为展示用伪合成表。
 
 ---
 
-## 6. Mixin 列表（9 个）
+## 6. Mixin 列表（11 个）
 
-GTSR 通过 9 个 Mixin 类向 GT5U 和 GT++ 注入增强行为。详细说明见 [Mixin 机制](Mixin-Mechanics_CN) 页面。
+GTSR 通过 11 个 Mixin 类向 GT5U、GT++ 与 GTNL 注入增强行为。详细说明见 [Mixin 机制](Mixin-Mechanics_CN) 页面。
 
 | # | Mixin 类 | 目标类 | 用途 | 详情 |
 |---|---|---|---|---|
-| 1 | MTESteamMultiBaseMixin | `MTESteamMultiBlockBase` | 蒸汽多方块核心增强 | [查看](Mixin-Mechanics_CN) |
+| 1 | MTESteamMultiBaseMixin | `MTESteamMultiBlockBase`（GT++） | 蒸汽多方块核心增强（14 个 @Inject） | [查看](Mixin-Mechanics_CN) |
 | 2 | MTEHatchCustomFluidBaseMixin | `MTEHatchCustomFluidBase` | 流体仓蒸汽兼容 + 自动输入 | [查看](Mixin-Mechanics_CN) |
 | 3 | MTEHatchInputMixin | `MTEHatchInput` | 输入仓 4 状态切换 | [查看](Mixin-Mechanics_CN) |
 | 4 | MTEHatchInputBusMixin | `MTEHatchInputBus` | 输入总线 4 状态切换 | [查看](Mixin-Mechanics_CN) |
@@ -263,6 +337,8 @@ GTSR 通过 9 个 Mixin 类向 GT5U 和 GT++ 注入增强行为。详细说明�
 | 7 | MTERockBreakerRecipeBuilderMixin | `MTERockBreaker$RockBreakerRecipe$Builder` | 荧石粉不可消耗 | [查看](Mixin-Mechanics_CN) |
 | 8 | SteamHatchElementOutputBusMixin | `MTESteamMultiBlockBase$SteamHatchElement$2` | HatchElement 扩展 | [查看](Mixin-Mechanics_CN) |
 | 9 | CommonMetaTileEntityMixin | `CommonMetaTileEntity` | 统一自动输入调度 | [查看](Mixin-Mechanics_CN) |
+| 10 | BaseMetaTileEntityMixin | `BaseMetaTileEntity` | 空手潜行右击除垢 | [查看](Mixin-Mechanics_CN) |
+| 11 | SteamMultiMachineBaseGTNLMixin | `com.science.gtnl...SteamMultiMachineBase`（@Pseudo） | GTNL 蒸汽机过热加速 + 冷却产物推送 | [查看](Mixin-Mechanics_CN) |
 
 ---
 
@@ -306,11 +382,12 @@ public interface IHubArray {
 
 | 类 | 说明 |
 |---|---|
-| `GTSRRecipeMaps` | 9 个 RecipeMap 的公开静态字段，可供其他 mod 引用 |
-| `GTSRItemList` | 43 个物品统一索引枚举，通过 `.get(amount)` 获取物品栈 |
-| `MetaTileEntityID` | MTE ID 枚举，BASE=14620 + Config.metaIdOffset |
+| `GTSRRecipeMaps` | 11 个 RecipeMap 的公开静态字段，可供其他 mod 引用 |
+| `GTSRItemList` | 物品统一索引枚举，通过 `.get(amount)` 获取物品栈 |
+| `MetaTileEntityID` | MTE ID 枚举，BASE=14700 + Config.metaIdOffset（旧段 BASE_OLD=14620） |
 | `IHubArray` | 枢纽接口，定义枢纽与节点交互协议 |
 | `IAutoInputHatch` | 自动输入接口，由 CommonMetaTileEntityMixin 统一调度 |
+| `IShiftRightClickDecalcifiable` | 除垢交互接口，由 BaseMetaTileEntityMixin 统一分发 |
 
 ### RecipeMap 注册接口
 
@@ -350,25 +427,36 @@ ItemStack singularity = GTSRItemList.SteamEntangledSingularity.get(1);
 
 ## 9. 附录
 
-### MTE ID 分配表
+### MTE ID 分配表（V2 迁移完成）
 
-BASE = 14620 + Config.metaIdOffset（默认 0）
+新段 `BASE = 14700 + Config.metaIdOffset`（默认 0）；旧段锚点 `BASE_OLD = 14620`，两者共享偏移。旧段由 **40 个 `MTELegacyConverter`** 占位（首 tick 把旧机器转换为新 ID 机器），另有 **3 台 `[OLD]` 实机**（`MTESteamSingularityCompressorOLD` / `MTEVoidCrustSteamBorerOLD` / `MTELargeSolarOverpressureArrayOLD`）保留旧 ID 供结构重置（旧存档不转换）。
 
-| ID 段 | 范围 | 类别 |
+| ID 段 | 相对 ID | 类别 |
 |---|---|---|
-| 1-5 | +1~+5 | 单方块机器（缓存节点×3 + 水节点 + 蒸汽奇点压缩机） |
-| 6-7 | +6~+7 | 存储枢纽（SteamHubArray, WaterHubArray） |
-| 8-14 | +8~+14 | 枢纽仓室与存储单元 |
-| 15-18 | +15~+18 | 蒸汽生产 + 蒸汽产电 + 超压轮机仓 |
-| 19-26 | +19~+26 | 工作机器（8 台蒸汽机器 + KPA） |
-| 27-29 | +27~+29 | 特殊机器（钻井枢纽 + 2 远程节点） |
-| 30-33 | +30~+33 | 非典型蒸汽机（焦炉 + 平炉 + 制氨 + GSC） |
-| 34-40 | +34~+40 | 仓室（蒸汽输入/输出 + 耐压系列 + 冷却系列） |
+| 单方块节点段 | 0-5 | 6 个节点（4 缓存节点 Steam/Reinforced/Overpressure/Water + 2 远程节点 Miner/Drilling） |
+| 枢纽段 | 50-52 | 蒸汽枢纽阵列、蓄水枢纽阵列、奇点钻井枢纽 |
+| 蒸汽基类段 | 100-108 | 9 台（SFD/CSB/CMA(占 102 槽)/VSP/LSF/AC/ATC/LGB/LSOA） |
+| 工作机器段 | 150-156 | 7 台（MSTA/KPA/LCO/SMF/AP/GSC/RBBF） |
+| 临界段 | 200-202 | 3 台奇点机器（CSC/DSM/SSE） |
+| 仓室段 | 250-266 | 17 个仓室与存储单元（蒸汽/Hub/耐压/冷却/巨型空气/蒸馏水/超压轮机/存储单元系列） |
+
+> ℹ️ **迁移说明：** 旧段相对 ID 仅用于旧 ID 占位注册（`LEGACY_TO_NEW_MAP` 旧→新映射表，供 Postea ItemStackReplacementManager 与迁移逻辑使用）；结构重置三机（SSC 旧槽、LSOA 旧槽、VoidCSB 旧槽）不映射、不转换。下一大版本将移除旧 ID 注册。
 
 ### 版本对应表
 
 | GTSR 版本 | GTNH 版本 | GT5U 版本 | 关键变更 |
 |---|---|---|---|
+| v1.10.57 | 2.9.0 beta-2 | 5.09.54.20 | 时运钳位即时化 + fortune tooltip 简化 + 聚合器 tooltip 正确性修正 |
+| v1.10.56 | 2.9.0 beta-2 | 5.09.54.20 | 失控奇点方块材质自包含化（摆脱 GT5U 包外 TRANSPARENT 依赖） |
+| v1.10.55 | 2.9.0 beta-2 | 5.09.54.20 | 聚合器 beta-1 吞蒸汽修复 + 定向维度解除 + 配置持久化 |
+| v1.10.53 | 2.9.0 beta-2 | 5.09.54.20 | 蒸汽轮机/动力加工阵列等级 11 结构换块（Mining Black Plutonium + Infinity） |
+| v1.10.50 | 2.9.0 beta-2 | 5.09.54.20 | 聚合器热量删除与定向修复 + 太阳能/地热超压模式 |
+| v1.10.33 | 2.9.0 beta-2 | 5.09.54.20 | 奇点地壳蒸汽掘进机全量改名重构为地壳物质聚合器（CMA） |
+| v1.10.28 | 2.9.0 beta-2 | 5.09.54.20 | 蒸汽系机器大更新：SSE/CSC/DSM 三机登场（新结构 + 失控奇点） |
+| v1.10.24 | 2.9.0 beta-2 | 5.09.54.20 | 蒸汽奇点纠缠装置（Entangler）新结构 + 全面更名 |
+| v1.9.34 | 2.9.0 beta-2 | 5.09.54.20 | 枢纽阵列增强：30 层叠加、存储单元容量×20、输出仓流量×10 |
+| v1.9.27 | 2.9.0 beta-2 | 5.09.54.20 | Hub-Node 跨维度支持（UI/传送/钻井功率控制） |
+| v1.8.0 | 2.9.0 beta-2 | 5.09.54.20 | 包结构与注册器重构（44 文件，移除 StandardMachineRegistrar） |
 | v1.7.15 | 2.9.0 beta-2 | 5.09.54.20 | 防爆玻璃修复 |
 | v1.7.14 | 2.9.0 beta-2 | 5.09.54.20 | glow overlay 崩溃修复 |
 | v1.7.13 | 2.9.0 beta-2 | 5.09.54.20 | beta-2 适配 + 主世界 bug 修复 |
@@ -388,3 +476,7 @@ BASE = 14620 + Config.metaIdOffset（默认 0）
 - [Hub-Node 系统完整指南](Hub-System_CN)
 - [配方系统](Recipes_CN)
 - [Mixin 机制详解](Mixin-Mechanics_CN)
+
+---
+
+> **最后核对版本：** v1.10.57 | **核对日期：** 2026-08-11
