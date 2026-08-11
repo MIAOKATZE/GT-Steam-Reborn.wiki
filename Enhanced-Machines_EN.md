@@ -192,7 +192,7 @@ The Siemens-Martin Furnace is the core machine for steelmaking and must be suppl
 | Structure Size | 7×8×7 (8 layers × 7 rows × 7 columns, GTUDK export) |
 | Tier | Bronze(1) / Steel(2) |
 | Max Steam Output | Bronze=60,000 L/s / Steel=150,000 L/s (doubled at 200% heat in overpressure mode: 120,000 / 300,000 L/s) |
-| Heat-up Rate | Bronze=0.012%/s / Steel=0.006%/s (overall ×2 since v1.10.42); ×0.2 more in overpressure mode |
+| Heat-up Rate | Bronze=0.012%/s / Steel=0.006%/s; ×0.2 more in overpressure mode |
 | Cool-down Rate | 0.2%/s (×2 = 0.4%/s in overpressure mode) |
 | Base Recipe Time | 60 ticks; heated: Bronze=200 / Steel=100 / Chip=80 ticks |
 | Lava Consumption | 1,000 mB per operation; cold 333 mB/s, at full heat Bronze=100 / Steel=200 / Chip=250 mB/s |
@@ -211,13 +211,13 @@ The Large Geothermal Steam Boiler consumes lava to produce steam and is the main
 
 **Output**: Bronze up to 60,000 L/s, Steel up to 150,000 L/s. Each operation consumes 1,000 mB of lava; cold state (60 ticks/operation) burns 333 mB/s; at full heat the recipe time shortens — Bronze 100 mB/s, Steel 200 mB/s, Overheat Chip 250 mB/s.
 
-**Heat-up Rates** (v1.10.42 calibration, overall ×2): Bronze 0.012%/s, Steel 0.006%/s, Overheat Chip 0.004%/s; cool-down 0.2%/s when idle.
+**Heat-up Rates**: Bronze 0.012%/s, Steel 0.006%/s, Overheat Chip 0.004%/s; cool-down 0.2%/s when idle.
 
-**Overpressure Mode** (v1.10.50): After heat reaches 100%, toggle with screwdriver right-click. Heat cap opens to 200% (heat-up ×0.2, cool-down ×2), and steam output scales linearly with heat up to 2× (Bronze 120,000 / Steel 300,000 L/s). When heat drops below 100%, overpressure mode auto-disables with a one-time chat notice.
+**Overpressure Mode**: After heat reaches 100%, toggle with screwdriver right-click. Heat cap opens to 200% (heat-up ×0.2, cool-down ×2), and steam output scales linearly with heat up to 2× (Bronze 120,000 / Steel 300,000 L/s). When heat drops below 100%, overpressure mode auto-disables with a one-time chat notice.
 
 **Calcification Mechanism**: Using normal water causes calcification, with a 1-hour delay (CALCIFICATION_DELAY_TICKS=72,000). Bronze fills with calcification in 12 hours, Steel in 4 hours, and Steel with the Overheat Chip in 2 hours. In overpressure mode the delay is skipped and the increment is ×20 (full calcification in 1/20 of the time: 36min / 12min / 6min). When fully calcified, steam output drops to 1% and the owner receives a chat reminder every 10 minutes. Using distilled water does not calcify.
 
-**Byproducts**: Without a chip, produces 9 byproducts (Obsidian 20% as main; probabilities calibrated in v1.10.42). With GeothermalOverheatChip (Steel only), produces 3 additional rare byproducts (Phosphorus, Rutile Dust, Scheelite Dust), totaling 12.
+**Byproducts**: Without a chip, produces 9 byproducts (Obsidian 20% as main). With GeothermalOverheatChip (Steel only), produces 3 additional rare byproducts (Phosphorus, Rutile Dust, Scheelite Dust), totaling 12.
 
 **Overheat Chip**: Steel with GeothermalOverheatChip produces superheated steam, but heat-up is slower (0.004%/s) and recipe time extended to 80 ticks (250 mB/s at full heat).
 
@@ -285,10 +285,10 @@ The Mega Steam Turbine Array is GTSR's main power generation machine, supporting
 |---|---|
 | MetaTileEntityID | LARGE_SOLAR_OVERPRESSURE_ARRAY (15) |
 | Class Name | MTELargeSolarOverpressureArray |
-| Structure Size | 27×7×30 (v1.10.28 big structure, 810 blocks footprint) |
+| Structure Size | 27×7×30 (810 blocks footprint) |
 | Tier | 3-tier: Bronze(1) / Steel(2) / Nickel(3) |
 | Metal Block Tiers | Gold Block (T1) / Nickel sBlockMetal5:4 (T2) / Silver sBlockMetal6:10 (T3) |
-| Glass | Normal Glass / GT5U Reinforced Glass (sBlockGlass1:10, beta-1 IC2 alloy glass compatible) |
+| Glass | Normal Glass / GT5U Reinforced Glass (sBlockGlass1:10, IC2 alloy glass compatible) |
 | Steam Output Type | Bronze/Steel=Normal / Nickel=Superheated Steam |
 | Base Output | T1=120,000 L/s / T2=180,000 L/s / T3=240,000 L/s |
 | Max Boosted Output | T1=480,000 / T2=720,000 / T3=960,000 L/s (total multiplier ×4.0: base 100% + solar extra up to +200% + overpressure extra up to +100%) |
@@ -305,13 +305,13 @@ The Mega Steam Turbine Array is GTSR's main power generation machine, supporting
 
 The Large Solar Overpressure Array uses solar energy to evaporate water and produce steam, an eco-friendly steam source. Requires clear weather, daytime, and sky visibility (no obstruction) to operate.
 
-**Output**: T1 produces 120,000 L/s normal steam, T2 produces 180,000 L/s, and T3 (Nickel) produces 240,000 L/s superheated steam (v1.10.50 calibration).
+**Output**: T1 produces 120,000 L/s normal steam, T2 produces 180,000 L/s, and T3 (Nickel) produces 240,000 L/s superheated steam.
 
 **Solar Boiler Boost**: Place single-block solar boilers in the GUI controller slot to amplify steam output — the Advanced Solar Boiler (HP Solar Boiler) provides +2.0x per full stack of 64, while the Simple Solar Boiler (Bronze Solar Boiler) provides +1.0x per full stack of 64, solar multiplier up to 3.0x (extra +200%).
 
-**Overpressure Mode** (v1.10.50): After heat reaches 100%, toggle with screwdriver right-click. Heat cap opens to 200% (heat-up ×0.2, cool-down ×2); auto-disables when heat drops below 100%.
+**Overpressure Mode**: After heat reaches 100%, toggle with screwdriver right-click. Heat cap opens to 200% (heat-up ×0.2, cool-down ×2); auto-disables when heat drops below 100%.
 
-**Amplification Formula** (v1.10.51 additive): Total multiplier = 1 + solar extra boost (booster-1) + overpressure extra boost (heat above 100%) = solarBooster + mHeat - 1.0. Heat at 200% contributes only +100% extra; combined with the 3.0x solar boiler, the max total multiplier is ×4.0 (extra +300%), i.e. T1=480,000 / T2=720,000 / T3=960,000 L/s.
+**Amplification Formula** (additive): Total multiplier = 1 + solar extra boost (booster-1) + overpressure extra boost (heat above 100%) = solarBooster + mHeat - 1.0. Heat at 200% contributes only +100% extra; combined with the 3.0x solar boiler, the max total multiplier is ×4.0 (extra +300%), i.e. T1=480,000 / T2=720,000 / T3=960,000 L/s.
 
 **Calcification**: Using normal water causes calcification after a 1-hour delay; T1 fills in 12 hours, T2 in 4 hours, T3 in 2 hours. In overpressure mode the delay is skipped and the increment is ×20 (full calcification in 1/20 of the time: 36min / 12min / 6min). When fully calcified, steam output drops to 1% and the owner receives a chat reminder every 10 minutes. Distilled water does not calcify. Manual decalcification is available in the GUI (sneak right-click works too).
 
@@ -548,7 +548,7 @@ The Steam Singularity Entangler (SSE) is the starting point of the singularity m
 
 ### Working Mechanism
 
-The Critical Entangled Singularity Stabilizer (CSC) is the higher-tier successor of the SSE: it devours higher-grade steam (including dense variants) and produces Critical Steam Entangled Singularities when heat is full.
+The Critical Entangled Singularity Stabilizer (CSC) is the higher-tier machine of the SSE line: it devours higher-grade steam (including dense variants) and produces Critical Steam Entangled Singularities when heat is full.
 
 **Heat Accumulation**: Each 20-tick cycle devours all steam of the highest grade (including dense variants) in the input hatches; heat gain = steam coefficient × 0.002 × x/(x+1000) (x = devoured amount this cycle, L). Steam coefficients: Normal 0.5, Superheated 1.0, Supercritical 2.0 (dense variants share the same grade coefficient). Thanks to the low half-saturation point of only 1,000 L, even small amounts of steam accumulate heat quickly. When multiple grades coexist, only the highest is processed.
 

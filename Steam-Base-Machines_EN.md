@@ -1,6 +1,6 @@
-# Steam Base Machines (8 active + 1 deprecated)
+# Steam Base Machines (8 machines)
 
-This page details the **8 active multiblock machines** of the steam base machine family (7 steam processing machines + the Singularity Drilling Hub, SDH), plus **1 deprecated machine** (Steam Singularity Compressor, SSC - its functionality was split; see Section 9). Most machines are based on **MTESteamMultiBlockBase**; the Crust Matter Aggregator (CMA) has left that base class and now extends **MTESingularityMachineBase**. These machines use steam as their primary energy source and support the 4x superheated steam speed acceleration mechanism (effective when `isHighPressure` is true and superheated steam is supplied).
+This page details the **8 multiblock machines** of the steam base machine family (7 steam processing machines + the Singularity Drilling Hub, SDH). Most machines are based on **MTESteamMultiBlockBase**; the Crust Matter Aggregator (CMA) has left that base class and now extends **MTESingularityMachineBase**. These machines use steam as their primary energy source and support the 4x superheated steam speed acceleration mechanism (effective when `isHighPressure` is true and superheated steam is supplied).
 
 Back to [Machines Overview](Machines-Overview_EN).
 
@@ -14,7 +14,6 @@ Back to [Machines Overview](Machines-Overview_EN).
 6. [Large Steam Furnace](#6-large-steam-furnace)
 7. [Air Compressor](#7-air-compressor)
 8. [Atmospheric Centrifuge](#8-atmospheric-centrifuge)
-9. [Steam Singularity Compressor (deprecated)](#9-steam-singularity-compressor)
 
 ---
 
@@ -36,7 +35,7 @@ Back to [Machines Overview](Machines-Overview_EN).
 | Steam Consumption Formula | 8,000 + Σ(each active working node's tier consumption) L/s |
 | RecipeMap | None (checkProcessing returns NO_RECIPE) |
 | Parallel Count | N/A |
-| Controller Slot | Nothing required (the legacy HubSingularityChip check is dead code; binding is done by right-clicking node items / the Hub Terminal) |
+| Controller Slot | Nothing required (binding is done by right-clicking node items / the Hub Terminal) |
 | Work Cycle | 20 ticks |
 | isHighPressure | true |
 
@@ -48,7 +47,7 @@ The Singularity Drilling Hub is the core hub that drives remote mining/drilling 
 
 **Output Routing**: Mining node output → Hub's OutputBus; Drilling node output → Hub's OutputHatch.
 
-**Node Binding**: Right-click the hub with a remote node item (SingularityMinerNode / SingularityDrillingNode) to bind it - each binding consumes 1 Steam Entangled Singularity; right-clicking the same hub again unbinds. Right-click with the **Hub Terminal** (机器终端) to open the node status UI for remote start/stop, upgrade, rename, recycle, and teleporting to nodes (each teleport consumes 1 Steam Entangled Singularity). The legacy "put a HubSingularityChip in the controller slot to enable binding" check is dead code and no longer required.
+**Node Binding**: Right-click the hub with a remote node item (SingularityMinerNode / SingularityDrillingNode) to bind it - each binding consumes 1 Steam Entangled Singularity; right-clicking the same hub again unbinds. Right-click with the **Hub Terminal** (机器终端) to open the node status UI for remote start/stop, upgrade, rename, recycle, and teleporting to nodes (each teleport consumes 1 Steam Entangled Singularity).
 
 > ⚠️ **Warning:** Although superheated steam must be supplied, this machine does not enjoy the 4x speed acceleration. This is an explicitly disabled design trade-off in the source code.
 
@@ -129,13 +128,13 @@ The Crust Steam Borer is a void mining machine that randomly produces minerals f
 | Tier | Single tier (steel structure, no tier concept) |
 | Steam Grades | Steam/Superheated/Supercritical; Normal 24,000 L/s (1,200 L/tick), Dense variants 240 L/s (1/100) |
 | Work Cycle | 20 seconds (5 seconds with dense steam) |
-| Output Formula | 10 × grade coefficient (0.5/1/2) × singularity coefficient (none 0.5/entangled 2/critical 5), real-number accumulation (no heat since v1.10.50, output always full) |
+| Output Formula | 10 × grade coefficient (0.5/1/2) × singularity coefficient (none 0.5/entangled 2/critical 5), real-number accumulation (no heat, output always full) |
 | Ore Mode | Raw ore ×1 (no fortune) / Crude ore / Crushed ore; steam bonus +0% / +100% / +200% |
 | Fortune | 7 tiers III~XV (default III); +50% steam per tier (III +0% → XV +300%); IX/XI require steam entangled singularity mode, XIII/XV require critical; over-limit tiers are clamped instantly (no singularity→VII, entangled→XI, critical→XV) |
 | Steam Consumption Formula | Base 24,000 L/s × (1+ore mode+fortune bonus) × (1+0.2×extra dimension slots) × (1+filter cost increase/100); directional mode ×(3.0+0.2×extra slots) × directional factor |
 | Filter Cost Increase | Filtered ore cross-dimension weight sum + 5×k×(k-1)/2 (k = filtered ore count) |
 | Directional Factor | 1 + 2500% ÷ sum of the 3 lowest directional weights (stops when no directional target) |
-| Dimension Bonus (directional) | Fixed +200% + 20% per extra dimension slot (since v1.10.55 all 25 slots count, no dimension restriction) |
+| Dimension Bonus (directional) | Fixed +200% + 20% per extra dimension slot (all 25 slots count, no dimension restriction) |
 | UU Matter | Consumed only in directional mode: 1 L/s × (1+ore mode+fortune) × directional factor (UU does NOT get the dimension bonus; `ic2uumatter` preferred, `uumatter` fallback; stops at 0 stored) |
 | Singularity Mode | Auto-consumes singularity fuel from input buses (critical preferred), 200 s per singularity, seamless refill; consumed only while running, countdown continues while off |
 | Dimension Selection | 25 slots (slot 1 = controller slot + 24 plugin slots), only GTNEIOrePlugin dimension display items; falls back to current dimension with no slot; pool = union of per-dimension DropMaps |
@@ -148,27 +147,27 @@ The Crust Steam Borer is a void mining machine that randomly produces minerals f
 
 ### Working Mechanism
 
-The Crust Matter Aggregator (renamed from "Singularity Crust Steam Borer" in v1.10.33; the old machine is kept as `MTEVoidCrustSteamBorerOLD`, registered at `SINGULARITY_CRUST_STEAM_BORER.OLD_ID`) is the ultimate upgrade of the Crust Steam Borer. It leaves the `MTESteamMultiBlockBase` steam base class and now extends **MTESingularityMachineBase**. It is a giant 8-layer × 26 × 26 void-mining machine: A Solid Steel Casing (`casings2:0`, replaceable by hatches) / B Steel Gearbox (`casings2:3`) / C Steel Pipe (`casings2:13`) / D Steel Frame (`frames:305`) / E Reinforced Glass / F Cobblestone position ×1 (runaway singularity node, CheckOnly - not placed when building) / G Dirt positions ×54 (work particles) / H Grass positions ×36 (particle positions, air for structure purposes).
+The Crust Matter Aggregator (CMA) is the ultimate upgrade of the Crust Steam Borer. It leaves the `MTESteamMultiBlockBase` steam base class and now extends **MTESingularityMachineBase**. It is a giant 8-layer × 26 × 26 void-mining machine: A Solid Steel Casing (`casings2:0`, replaceable by hatches) / B Steel Gearbox (`casings2:3`) / C Steel Pipe (`casings2:13`) / D Steel Frame (`frames:305`) / E Reinforced Glass / F Cobblestone position ×1 (runaway singularity node, CheckOnly - not placed when building) / G Dirt positions ×54 (work particles) / H Grass positions ×36 (particle positions, air for structure purposes).
 
-**Steam Grades and Cycle**: Normal/Superheated/Supercritical steam are each consumed at 24,000 L/s. When dense variants are supplied, consumption drops to 240 L/s (1/100) and the cycle shortens from 20 seconds to 5 seconds. **The heat mechanic was removed in v1.10.50** - output is always full, with no heat accumulation/decay.
+**Steam Grades and Cycle**: Normal/Superheated/Supercritical steam are each consumed at 24,000 L/s. When dense variants are supplied, consumption drops to 240 L/s (1/100) and the cycle shortens from 20 seconds to 5 seconds. **There is no heat mechanic** — output is always full, with no heat accumulation/decay.
 
 **Output Formula**: Output = 10 × grade coefficient (Steam 0.5/Superheated 1/Supercritical 2) × singularity coefficient (none 0.5/entangled 2/critical 5), accumulated as real numbers (NBT-persisted); the integer part draws ore blocks from the weighted pool.
 
-**Ore Modes and Fortune** (terminal config): Raw ore mode outputs the ore block ×1 (no fortune); crude ore mode uses GT ore mining drops (base 1 normal / 2 rich + vanilla fortune formula extra `max(0, nextInt(level+2)-1)`; non-GT ores use `block.getDrops(fortune)` directly); crushed ore mode = crude ore count × macerator recipe primary output count × 1.5 (queried at runtime, e.g. normal ores ×2→×3, redstone ×10→×15; fallback ×2 without a recipe; already-processed forms are skipped). Steam bonuses: raw +0% / crude +100% / crushed +200%. Fortune has 7 tiers (III~XV, default III) at +50% steam per tier (III +0% → XV +300%); IX/XI require the steam entangled singularity mode, XIII/XV require critical; over-limit tiers are clamped server-side every tick (since v1.10.57, onPostTick downgrade).
+**Ore Modes and Fortune** (terminal config): Raw ore mode outputs the ore block ×1 (no fortune); crude ore mode uses GT ore mining drops (base 1 normal / 2 rich + vanilla fortune formula extra `max(0, nextInt(level+2)-1)`; non-GT ores use `block.getDrops(fortune)` directly); crushed ore mode = crude ore count × macerator recipe primary output count × 1.5 (queried at runtime, e.g. normal ores ×2→×3, redstone ×10→×15; fallback ×2 without a recipe; already-processed forms are skipped). Steam bonuses: raw +0% / crude +100% / crushed +200%. Fortune has 7 tiers (III~XV, default III) at +50% steam per tier (III +0% → XV +300%); IX/XI require the steam entangled singularity mode, XIII/XV require critical; over-limit tiers are clamped server-side every tick (onPostTick downgrade).
 
 **Filter Mode** ("freed weight" semantics): filtered ores are **removed from the draw distribution and renormalized** (not "destroyed after appearing"); cost increase% = filtered ore cross-dimension weight sum + 5×k×(k-1)/2 (k = filtered ore count). Steam multiplier = (1+ore mode+fortune bonus) × (1+0.2×extra dimension slots) × (1+cost increase/100).
 
-**Directional Mode** (toggle via screwdriver or the terminal button): since v1.10.55 there is **no dimension restriction** - all 25 dimension slots participate in the pool; only aimed ores are produced (stops with `no_direction` when the aimed weight sum ≤ 0); dimension bonus = fixed +200% + 20% per extra slot; steam multiplier = (1+ore mode+fortune) × (3.0+0.2×extra slots) × directional factor (directional factor = 1 + 2500% ÷ sum of the 3 lowest directional weights); simultaneously drains UU matter every tick (rate = 1 L/s × UU multiplier, (1+ore mode+fortune) × directional factor, **UU does NOT get the dimension bonus**; `ic2uumatter` preferred, `uumatter` fallback; stops with `no_uumatter` at 0 stored). In directional mode the runaway singularity node turns **purple** (black normally). Entering/leaving directional mode forces the machine to stop and clears the singularity mode.
+**Directional Mode** (toggle via screwdriver or the terminal button): **no dimension restriction** — all 25 dimension slots participate in the pool; only aimed ores are produced (stops with `no_direction` when the aimed weight sum ≤ 0); dimension bonus = fixed +200% + 20% per extra slot; steam multiplier = (1+ore mode+fortune) × (3.0+0.2×extra slots) × directional factor (directional factor = 1 + 2500% ÷ sum of the 3 lowest directional weights); simultaneously drains UU matter every tick (rate = 1 L/s × UU multiplier, (1+ore mode+fortune) × directional factor, **UU does NOT get the dimension bonus**; `ic2uumatter` preferred, `uumatter` fallback; stops with `no_uumatter` at 0 stored). In directional mode the runaway singularity node turns **purple** (black normally). Entering/leaving directional mode forces the machine to stop and clears the singularity mode.
 
-**Singularity Mode** (mega steam turbine style): singularity fuel in input buses (incl. ME input buses/crafting input hatches) is consumed automatically - critical first; 200 seconds per singularity with seamless refill, **consumed only while running** (the countdown keeps going while off without consuming, v1.10.51); the runaway singularity is always rendered during this mode (parameters by mode: base (6,0,1) / entangled (8,0,2) / critical (12,0,4), onlypull, fx radius 10/15/20).
+**Singularity Mode** (mega steam turbine style): singularity fuel in input buses (incl. ME input buses/crafting input hatches) is consumed automatically - critical first; 200 seconds per singularity with seamless refill, **consumed only while running** (the countdown keeps going while off without consuming); the runaway singularity is always rendered during this mode (parameters by mode: base (6,0,1) / entangled (8,0,2) / critical (12,0,4), onlypull, fx radius 10/15/20).
 
 **Dimensions and Pool**: the 25 dimension slots (slot 1 = controller slot + 24 plugin slots) accept only GT NEI Ore Plugin dimension display items (stack limit 1); with no slot it falls back to the current dimension; the pool is the union of per-dimension DropMaps (extra merged), rebuilt on slot changes (the terminal "Refresh" button forces an immediate rebuild).
 
-**Config Persistence and ME Compatibility**: ore mode/fortune/dimension slots/filter table/directional table are all NBT-persisted (filter and directional tables independent since v1.10.55; legacy save dual-format read); the "Clear Config" button clears only the current mode's table. Input hatches support ME input hatches (since v1.10.55 probing uses `getTankInfo`, fixing the beta-1 ME hatch steam-draining root cause).
+**Config Persistence and ME Compatibility**: ore mode/fortune/dimension slots/filter table/directional table are all NBT-persisted (filter and directional tables independent); the "Clear Config" button clears only the current mode's table. Input hatches support ME input hatches (probing uses `getTankInfo`).
 
 **Hatch Rules**: Input Hatch / Pressure Steam Hatch / Item Input Bus are optional; Output Bus is required.
 
-**Particles**: G positions (dirt) render 1 work particle/tick; H positions (grass) render 2 particles/tick (full concentration - no changes since the heat mechanic was removed).
+**Particles**: G positions (dirt) render 1 work particle/tick; H positions (grass) render 2 particles/tick (full concentration).
 
 ---
 
@@ -295,32 +294,10 @@ The Atmospheric Centrifuge separates air into various gas components and is the 
 
 ---
 
-## 9. Steam Singularity Compressor (蒸汽奇点压缩机, SSC)
-
-> 🚫 **Deprecated machine (since v1.10.28).** The Steam Singularity Compressor has been renamed and split into three new machines. Use the new machines; do not build this one anymore.
-
-| Parameter | Value |
-|---|---|
-| Status | Deprecated (marked since v1.10.28, to be removed in the next major version) |
-| Registration ID | `STEAM_SINGULARITY_ENTANGLER.OLD_ID` (old meta 5, absolute 14625 + `Config.metaIdOffset`) |
-| Class Name | MTESteamSingularityCompressorOLD |
-| Structure Size | 11×11×11 (Tier 1 structure: Solid Steel Casing x175, Steel Pipe x16, Steel Gearbox x73, Reinforced Glass x252, Steel Frame x144) |
-| Tier | Permanently Tier 1 (aggregation only; the former Tier 2 was removed with the split) |
-| Output | 1 Steam Entangled Singularity at 100% heat |
-| Conversion | Shapeless crafting: old controller → new Steam Singularity Entangler (SSE) controller (conversion recipe since v1.10.30) |
-
-**Reason and New Home**: During the v1.10.24~v1.10.28 machine family reorganization, singularity aggregation moved to the **Steam Singularity Entangler (SSE)**, critical singularity aggregation moved to the **Critical Entangled Singularity Stabilizer (CESS/CSC)**, and steam compression/decompression moved to the **Dense State Steam Manipulator (DSM)**. See the [Enhanced Machines](Enhanced-Machines_EN) page for the structures, hatches and mechanics of the three new machines.
-
-**Legacy Saves**: The old SSC controller is still registered at `STEAM_SINGULARITY_ENTANGLER.OLD_ID` (class `MTESteamSingularityCompressorOLD`) and can still be placed and run (permanently Tier 1 aggregation); its tooltip says "This machine will be removed in the next major version. Replace it with the new structure." Legacy blocks can be upgraded to the new SSE controller via the shapeless conversion recipe.
-
-**Historical Mechanics (kept for reference)**: Consumes 80,000 L/s of steam for +0.02%/s heat, or 320,000 L/s of superheated steam for +0.08%/s (superheated preferred); at 100% heat it resets and produces 1 Steam Entangled Singularity; heat drops 1%/s whenever the machine is off (incl. soft-hammer shutdown) or starved. The former "Tier 2 + three modes (entanglement/compression/decompression)" system was removed with the split.
-
----
-
 [Back to Machines Overview](Machines-Overview_EN)
 
 ---
 
 *Last verified: v1.10.57 | Date: 2026-08-11*
 
-> Note: The MetaTileEntityID column lists current absolute IDs (`BASE 14700 + relative ID + Config.metaIdOffset`, default 0); the IDs in the previous revision (e.g. SDH 27) were legacy placeholder values from before the v1.10.3x meta migration.
+> Note: The MetaTileEntityID column lists current absolute IDs (`BASE 14700 + relative ID + Config.metaIdOffset`, default 0).

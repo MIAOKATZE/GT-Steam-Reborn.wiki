@@ -94,7 +94,7 @@ Right-click the same hub controller to cycle modes:
 
 ### 4.5 Transfer Rate Adjustment
 
-Hold the **Hub Terminal** and **right-click the node** (not the hub) to cycle the transfer rate percentage (replaces chip right-click since v1.8.3):
+Hold the **Hub Terminal** and **right-click the node** (not the hub) to cycle the transfer rate percentage:
 
 `100% → 80% → 60% → 40% → 20% → 10% → 5% → 1% → 0%`
 
@@ -104,7 +104,7 @@ You can also click the node's rate button in the Hub Terminal status UI (see nex
 
 ## 5. Hub Terminal Status UI
 
-The **Hub Terminal** is a handheld remote management device (added in v1.8.2), crafted with 1×Steam Entangled Singularity surrounded by 8×steel plates. Right-click any hub controller with it to open that hub's status terminal UI. Two terminal types:
+The **Hub Terminal** is a handheld remote management device, crafted with 1×Steam Entangled Singularity surrounded by 8×steel plates. Right-click any hub controller with it to open that hub's status terminal UI. Two terminal types:
 
 ### 5.1 Cache Hub Status Terminal (Steam & Water hubs)
 
@@ -122,7 +122,7 @@ Three 16×16 icon buttons on the right of each row (hover for tooltips):
 
 Each row also has a rename text field + confirm button (≤24 chars, trimmed server-side).
 
-**Handheld shortcuts** (v1.8.3): right-click a node with the terminal = cycle rate; sneak+right-click = toggle input/output mode.
+**Handheld shortcuts**: right-click a node with the terminal = cycle rate; sneak+right-click = toggle input/output mode.
 
 ### 5.2 Drilling Hub Status Terminal (Singularity Drilling Hub)
 
@@ -138,7 +138,7 @@ Buttons on the right of each row:
 | Quick recycle | Export icon | Available when the node is fully stopped or idle (greyed out otherwise); clears deployed pipe blocks in the world and returns them as IC2 mining pipes via the output bus |
 | Upgrade | Green arrow up | In-GUI upgrade (consumes upgrade items + singularities from inventory, tier by tier) |
 
-Renaming works the same as in the cache hub terminal. Custom names also appear in the WAILA tooltip header and the node's own GUI title (v1.8.3).
+Renaming works the same as in the cache hub terminal. Custom names also appear in the WAILA tooltip header and the node's own GUI title.
 
 #### 5.2.1 Node Teleportation (Phase Teleport)
 
@@ -257,8 +257,8 @@ Binding consumption is marked via the `gtsr.singularity_consumed` NBT tag, **nev
 3. After reaching bedrock, scans ores within radius (by tier 64×64/96×96/128×128/192×192/288×288)
 4. Uses FakePlayer to mine ores; drops are pushed to hub OutputBus
 5. Work cycle: 4s/3s/2s/1s/10t (by tier)
-6. Fortune (both modes unified, truncation removed since v1.10.54): same for normal & small ores (6/7/8/9/10, by tier); GT5U `GTOreAdapter` truncates fortune>3 to 3, so since v1.10.54 both raw/crushed modes first take the GT ore base drops (1 raw normal / 2 raw rich, `isNatural` forced), then append vanilla formula extras `max(0, nextInt(fortune+2)-1)` — 6~10 fully effective; non-GT ores use `block.getDrops(fortune)` directly
-7. Crushed mode (v1.10.54): toggled by screwdriver right-click (NBT-persisted); when on, ore drops are replaced with the matching crushed ore, quantity = original count × macerator recipe primary output × 1.5 (no recipe falls back to ×3 legacy behavior); already-processed forms or ores without a matching crushed product keep their original drops
+6. Fortune (both modes unified, no truncation): same for normal & small ores (6/7/8/9/10, by tier); GT5U `GTOreAdapter` truncates fortune>3 to 3, so both raw/crushed modes first take the GT ore base drops (1 raw normal / 2 raw rich, `isNatural` forced), then append vanilla formula extras `max(0, nextInt(fortune+2)-1)` — 6~10 fully effective; non-GT ores use `block.getDrops(fortune)` directly
+7. Crushed mode: toggled by screwdriver right-click (NBT-persisted); when on, ore drops are replaced with the matching crushed ore, quantity = original count × macerator recipe primary output × 1.5 (×3 fallback without a recipe); already-processed forms or ores without a matching crushed product keep their original drops
 8. **Chunk loading**: binding to a hub automatically force-loads the node's own and work-range chunks for stable remote operation
 
 By tier parameter table:
@@ -301,7 +301,6 @@ By tier parameter table:
 - Steam Hub: **Required** to enable node transfer; hub total capacity ×5 when installed (same on Water Hub)
 - Water Hub: **Required** to enable node transfer
 - Singularity Drilling Hub: Optional, only for debugging (right-click hub to send binding debug info)
-- ~~Right-click node while held: Adjust transfer rate percentage~~ (removed in v1.8.3; use Hub Terminal right-click on node / terminal UI button instead)
 
 ### 10.2 ReinforcedHubSingularityChip (Reinforced Hub Singularity Upgrade Chip)
 
@@ -330,17 +329,16 @@ Hold a `HubSingularityChip` and right-click any hub to send binding debug info t
 > 1. Binding cost is not repeated (`gtsr.singularity_consumed` tag is never cleared)
 > 2. Overpressure Steam Cache Node binding costs 8 singularities
 > 3. Normal Steam/Water Cache Node binding costs no singularities
-> 4. Overworld dimension binding fixed
-> 5. Tier and storage units strictly correspond
-> 6. TungstenSteel tier requires at least 1 overpressure storage unit
-> 7. Reinforced chip only effective on TungstenSteel tier
-> 8. Screwdriver right-click toggles overflow input mode
-> 9. Singularity Drilling Hub requires superheated steam, no 4× speed
-> 10. Steam consumption scales with node tier
-> 11. Nodes can work cross-dimensionally (drilling node)
-> 12. Drilling node fluid lock
-> 13. Miner/Drilling node upgrade items are different
-> 14. Node upgrades must be done tier by tier
+> 4. Tier and storage units strictly correspond
+> 5. TungstenSteel tier requires at least 1 overpressure storage unit
+> 6. Reinforced chip only effective on TungstenSteel tier
+> 7. Screwdriver right-click toggles overflow input mode
+> 8. Singularity Drilling Hub requires superheated steam, no 4× speed
+> 9. Steam consumption scales with node tier
+> 10. Nodes can work cross-dimensionally (drilling node)
+> 11. Drilling node fluid lock
+> 12. Miner/Drilling node upgrade items are different
+> 13. Node upgrades must be done tier by tier
 
 > ℹ️ **Tip:** For full specs of each machine, see the Multiblock Machines Overview; for parameters of hatches and storage units, see the Components & Items detail page. For GTSR's recipe system, see [Recipes](Recipes_EN).
 

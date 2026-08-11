@@ -100,7 +100,7 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 | ModularUI2 | 2.3.79 |
 | Java | 17 → 8 (jvmDowngrader) |
 | Mixin | SpongePowered Mixin (GTNH branch, 11 classes) |
-| MTE ID 基准 / MTE ID Base | 14700（V2 分段）+ Config.metaIdOffset（旧段 14620 自动转换） |
+| MTE ID 基准 / MTE ID Base | 14700 + Config.metaIdOffset（旧段锚点 14620） |
 | 主包 / Main Package | `com.miaokatze.gtsr` |
 
 详见 [架构总览 / Architecture](Architecture_CN)。

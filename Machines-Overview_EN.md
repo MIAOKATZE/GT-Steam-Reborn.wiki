@@ -10,7 +10,7 @@ The 22 multiblock machines are divided into three major systems by base class:
 - **MTEEnhancedMultiBlockBase System (11 machines)**: Enhanced machines, most of which do not directly consume steam (unless specifically noted), featuring more complex operating mechanisms. See [Enhanced Machines](Enhanced-Machines_EN).
 - **MTESingularityMachineBase System (4 machines)**: Singularity-mechanic machines that run on Steam Entangled Singularities, featuring heat accumulation/singularity production and cross-dimensional void mining. See the corresponding detail pages.
 
-> Note: Crust Matter Aggregator (CMA) moved out of MTESteamMultiBlockBase since v1.10.50 and now belongs to the MTESingularityMachineBase system; the Steam Singularity Compressor (SSC) is deprecated, its functionality split into three singularity machines (SSE/CSC/DSM).
+> Note: The Crust Matter Aggregator (CMA) is documented on the Steam Base Machines page but belongs to the MTESingularityMachineBase system, not MTESteamMultiBlockBase.
 
 ## 2. Overview Table
 
@@ -114,7 +114,7 @@ Superheated steam must be input through the `ic2superheatedsteam` fluid. Common 
 
 ### SteamMultiBase System
 
-See [Steam Base Machines (8 in service + 1 deprecated)](Steam-Base-Machines_EN), including:
+See [Steam Base Machines (8 machines)](Steam-Base-Machines_EN), including:
 
 - [Singularity Drilling Hub](Steam-Base-Machines_EN#1-singularity-drilling-hub)
 - [Steam Fluid Drill](Steam-Base-Machines_EN#2-steam-fluid-drill)
@@ -124,7 +124,6 @@ See [Steam Base Machines (8 in service + 1 deprecated)](Steam-Base-Machines_EN),
 - [Large Steam Furnace](Steam-Base-Machines_EN#6-large-steam-furnace)
 - [Air Compressor](Steam-Base-Machines_EN#7-air-compressor)
 - [Atmospheric Centrifuge](Steam-Base-Machines_EN#8-atmospheric-centrifuge)
-- [Steam Singularity Compressor (deprecated)](Steam-Base-Machines_EN#9-steam-singularity-compressor)
 
 ### EnhancedMultiBlockBase System
 

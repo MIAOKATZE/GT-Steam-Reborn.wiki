@@ -28,7 +28,7 @@ This page provides an architecture overview of the GTSR project, for agents or d
 | Name | GTSteamReborn (GT-Steam-Reborn) |
 | Main Package | `com.miaokatze.gtsr` |
 | Main Class | `com.miaokatze.gtsr.main.GTSteamReborn` |
-| MTE ID Base | V2 migration complete: `BASE = 14700 + Config.metaIdOffset` (default offset 0); legacy anchor `BASE_OLD = 14620` |
+| MTE ID Base | `BASE = 14700 + Config.metaIdOffset` (default offset 0); legacy anchor `BASE_OLD = 14620` |
 | Java Version | Java 17 → 8 (jvmDowngrader), source uses modern syntax, compiles to J8 bytecode |
 | MC Version | Minecraft 1.7.10 / Forge 10.13.4.1614 |
 | Build System | Gradle + GTNH Convention Plugin (`com.gtnewhorizons.gtnhconvention`) |
@@ -89,13 +89,13 @@ com.miaokatze.gtsr/
 │   │   ├── [7 MTESteamMultiBlockBase-system machines]
 │   │   ├── [11 MTEEnhancedMultiBlockBase-system machines]
 │   │   ├── [4 MTESingularityMachineBase-system machines] — CMA/CSC/DSM/SSE
-│   │   ├── [3 [OLD] legacy-ID machines] — SSC/LSOA/VoidCSB structure-reset retention
+│   │   ├── [3 [OLD] legacy-ID machines] — legacy-ID structure-reset retention
 │   │   ├── MTESingularityMinerNode.java — Singularity Miner Node
 │   │   └── MTESingularityDrillingNode.java — Singularity Drilling Node
 │   │
 │   ├── machine/base/                    # Machine base classes and hatches
 │   │   ├── IHubArray.java              — Hub interface
-│   │   ├── MTESingularityMachineBase.java — Singularity machine abstract base (new in v1.10.x)
+│   │   ├── MTESingularityMachineBase.java — Singularity machine abstract base
 │   │   ├── MTEFilteredCacheNode.java    — Filtered cache node abstract base
 │   │   ├── MTERemoteWorkerNode.java     — Remote worker node abstract base
 │   │   ├── MTESteamStorageUnit.java     — Storage unit abstract base
@@ -109,7 +109,7 @@ com.miaokatze.gtsr/
 │   │   ├── BlockRunawaySingularity.java — Runaway singularity block
 │   │   ├── TileRunawaySingularity.java  — Runaway singularity tile entity
 │   │   ├── ItemBlockRunawaySingularity.java — Block item
-│   │   └── GTSRSingularityFX.java       — Singularity FX (self-contained textures since v1.10.56)
+│   │   └── GTSRSingularityFX.java       — Singularity FX (self-contained textures)
 │   │
 │   ├── fx/                              # Particle FX engine (GTSRFXEngine)
 │   │   └── GTSRArcFX / GTSRBeamFX / GTSRGlowFX / GTSRFXParticle / GTSRFXVec
@@ -234,9 +234,9 @@ MTEEnhancedMultiBlockBase<T> (GTNH)
 └── MTEReinforcedBrickBlastFurnace Reinforced Brick Blast Furnace (RBBF)
 ```
 
-### C. MTESingularityMachineBase System (4 machines) — Singularity Machines (new in v1.10.x)
+### C. MTESingularityMachineBase System (4 machines) — Singularity Machines
 
-Inherits from GTSR's own `MTESingularityMachineBase` (`common/machine/base/`, itself extending `MTEEnhancedMultiBlockBase`), handling steam/dense/critical steam and singularity interactions. Three of them (CSC/DSM/SSE) occupy singularity ID segment 200-202; CMA reuses the former Singularity Crust Steam Borer ID slot (relative 102).
+Inherits from GTSR's own `MTESingularityMachineBase` (`common/machine/base/`, itself extending `MTEEnhancedMultiBlockBase`), handling steam/dense/critical steam and singularity interactions. Three of them (CSC/DSM/SSE) occupy singularity ID segment 200-202; CMA uses the relative 102 slot.
 
 ```
 MTESingularityMachineBase<T> (GTSR, extends MTEEnhancedMultiBlockBase)
@@ -295,8 +295,6 @@ The table below lists all 22 multiblock machines, including Chinese name, Englis
 | 22 | MTESteamSingularityEntangler | 蒸汽奇点纠缠装置 | Steam Singularity Entangler | SSE | SingularityMachineBase | 1 |
 
 > **Statistics:** Enhanced system 11 machines + SteamMultiBase system 7 machines + SingularityMachineBase system 4 machines = 22 multiblock machines. Additionally, 4 cache nodes + 2 remote worker nodes = 6 single-block nodes.
->
-> **Deprecated:** The Steam Singularity Compressor (SSC, legacy relative ID 5) is now occupied by the `[OLD]` machine `MTESteamSingularityCompressorOLD` (serving only legacy-save structure resets; no conversion, no new registration). Its singularity-compression role is taken over by SSE/CSC.
 
 ---
 
@@ -427,9 +425,9 @@ All GTSR custom NBT keys use the `gtsr.` prefix:
 
 ## 9. Appendix
 
-### MTE ID Allocation Table (V2 migration complete)
+### MTE ID Allocation Table
 
-New segment `BASE = 14700 + Config.metaIdOffset` (default 0); legacy anchor `BASE_OLD = 14620`, both share the same offset. The legacy segment is occupied by **40 `MTELegacyConverter`** placeholders (converting old machines to new-ID machines on first tick), plus **3 `[OLD]` machines** (`MTESteamSingularityCompressorOLD` / `MTEVoidCrustSteamBorerOLD` / `MTELargeSolarOverpressureArrayOLD`) that keep their legacy IDs for structure resets (legacy saves are not converted).
+New segment `BASE = 14700 + Config.metaIdOffset` (default 0); legacy anchor `BASE_OLD = 14620`, both share the same offset. The legacy segment is occupied by **40 `MTELegacyConverter`** placeholders (converting old machines to new-ID machines on first tick), plus **3 `[OLD]` machines** that keep their legacy IDs for structure resets.
 
 | ID Segment | Relative IDs | Category |
 |---|---|---|
@@ -439,29 +437,6 @@ New segment `BASE = 14700 + Config.metaIdOffset` (default 0); legacy anchor `BAS
 | Working machine segment | 150-156 | 7 machines (MSTA/KPA/LCO/SMF/AP/GSC/RBBF) |
 | Critical segment | 200-202 | 3 singularity machines (CSC/DSM/SSE) |
 | Hatch segment | 250-266 | 17 hatches and storage units (Steam/Hub/Pressure/Cooling/MegaAir/Distilled/OverpressureTurbine/StorageUnit series) |
-
-> ℹ️ **Migration note:** Legacy relative IDs are only used for legacy-ID placeholder registration (`LEGACY_TO_NEW_MAP` old→new mapping table, used by Postea ItemStackReplacementManager and migration logic); the three structure-reset machines (SSC slot, LSOA slot, VoidCSB slot) are not mapped and not converted. Legacy-ID registration will be removed in the next major version.
-
-### Version Correspondence Table
-
-| GTSR Version | GTNH Version | GT5U Version | Key Changes |
-|---|---|---|---|
-| v1.10.57 | 2.9.0 beta-2 | 5.09.54.20 | Fortune clamping made immediate + fortune tooltip simplification + aggregator tooltip correction |
-| v1.10.56 | 2.9.0 beta-2 | 5.09.54.20 | Runaway singularity block textures self-contained (no GT5U external TRANSPARENT dependency) |
-| v1.10.55 | 2.9.0 beta-2 | 5.09.54.20 | Aggregator beta-1 steam-swallow fix + directed dimension unlock + config persistence |
-| v1.10.53 | 2.9.0 beta-2 | 5.09.54.20 | MSTA/KPA tier-11 structure block swap (Mining Black Plutonium + Infinity) |
-| v1.10.50 | 2.9.0 beta-2 | 5.09.54.20 | Aggregator heat removal & directed-mode fix + solar/geothermal overpressure modes |
-| v1.10.33 | 2.9.0 beta-2 | 5.09.54.20 | Singularity Crust Steam Borer fully renamed/refactored into Crust Matter Aggregator (CMA) |
-| v1.10.28 | 2.9.0 beta-2 | 5.09.54.20 | Steam-system machine overhaul: SSE/CSC/DSM debut (new structures + runaway singularity) |
-| v1.10.24 | 2.9.0 beta-2 | 5.09.54.20 | Steam Singularity Entangler (Entangler) new structure + full rename |
-| v1.9.34 | 2.9.0 beta-2 | 5.09.54.20 | Hub Array enhancement: 30-layer stacking, storage unit capacity x20, output hatch flow x10 |
-| v1.9.27 | 2.9.0 beta-2 | 5.09.54.20 | Hub-Node cross-dimension support (UI/teleport/drilling power control) |
-| v1.8.0 | 2.9.0 beta-2 | 5.09.54.20 | Package structure & registrar refactor (44 files, StandardMachineRegistrar removed) |
-| v1.7.15 | 2.9.0 beta-2 | 5.09.54.20 | Reinforced glass fix |
-| v1.7.14 | 2.9.0 beta-2 | 5.09.54.20 | glow overlay crash fix |
-| v1.7.13 | 2.9.0 beta-2 | 5.09.54.20 | beta-2 adaptation + overworld bug fix |
-| v1.7.12 | 2.9.0 beta-1 | 5.09.52.594 | NEI casing-first unified fix |
-| v1.6.0 | 2.8.4 | 5.09.51.482 | Legacy compatibility |
 
 ### Build Information
 

@@ -28,7 +28,7 @@
 | 名称 | GTSteamReborn（GT-Steam-Reborn） |
 | 主包 | `com.miaokatze.gtsr` |
 | 主类 | `com.miaokatze.gtsr.main.GTSteamReborn` |
-| MTE ID 基准 | V2 迁移完成：`BASE = 14700 + Config.metaIdOffset`（默认偏移 0）；旧段锚点 `BASE_OLD = 14620` |
+| MTE ID 基准 | `BASE = 14700 + Config.metaIdOffset`（默认偏移 0）；旧段锚点 `BASE_OLD = 14620` |
 | Java 版本 | Java 17 → 8（jvmDowngrader），源码可用现代语法，编译为 J8 字节码 |
 | MC 版本 | Minecraft 1.7.10 / Forge 10.13.4.1614 |
 | 构建系统 | Gradle + GTNH Convention Plugin（`com.gtnewhorizons.gtnhconvention`） |
@@ -89,13 +89,13 @@ com.miaokatze.gtsr/
 │   │   ├── [7 台 MTESteamMultiBlockBase 体系机器]
 │   │   ├── [11 台 MTEEnhancedMultiBlockBase 体系机器]
 │   │   ├── [4 台 MTESingularityMachineBase 体系机器] — CMA/CSC/DSM/SSE
-│   │   ├── [3 台 [OLD] 旧 ID 实机]      — SSC/LSOA/VoidCSB 结构重置保留
+│   │   ├── [3 台 [OLD] 旧 ID 实机]      — 旧 ID 结构重置保留
 │   │   ├── MTESingularityMinerNode.java — 奇点采矿节点
 │   │   └── MTESingularityDrillingNode.java — 奇点钻井节点
 │   │
 │   ├── machine/base/                    # 机器基类与仓室
 │   │   ├── IHubArray.java              — 枢纽接口
-│   │   ├── MTESingularityMachineBase.java — 奇点机器抽象基类（v1.10.x 新增）
+│   │   ├── MTESingularityMachineBase.java — 奇点机器抽象基类
 │   │   ├── MTEFilteredCacheNode.java    — 缓存节点抽象基类
 │   │   ├── MTERemoteWorkerNode.java     — 远程工作节点抽象基类
 │   │   ├── MTESteamStorageUnit.java     — 存储单元抽象基类
@@ -109,7 +109,7 @@ com.miaokatze.gtsr/
 │   │   ├── BlockRunawaySingularity.java — 失控奇点方块
 │   │   ├── TileRunawaySingularity.java  — 失控奇点方块实体
 │   │   ├── ItemBlockRunawaySingularity.java — 方块物品
-│   │   └── GTSRSingularityFX.java       — 奇点特效（v1.10.56 材质自包含）
+│   │   └── GTSRSingularityFX.java       — 奇点特效（材质自包含）
 │   │
 │   ├── fx/                              # 粒子特效引擎（GTSRFXEngine）
 │   │   └── GTSRArcFX / GTSRBeamFX / GTSRGlowFX / GTSRFXParticle / GTSRFXVec
@@ -234,9 +234,9 @@ MTEEnhancedMultiBlockBase<T> (GTNH)
 └── MTEReinforcedBrickBlastFurnace 加固砖高炉 (RBBF)
 ```
 
-### C. MTESingularityMachineBase 体系（4 台）— 奇点机器（v1.10.x 新增）
+### C. MTESingularityMachineBase 体系（4 台）— 奇点机器
 
-继承自 GTSR 自有的 `MTESingularityMachineBase`（`common/machine/base/`，本身继承 `MTEEnhancedMultiBlockBase`），处理蒸汽/致密态/临界蒸汽与奇点交互。3 台（CSC/DSM/SSE）位于奇点 ID 段 200-202，CMA 复用原奇点地壳蒸汽掘进机 ID 槽位（相对 102）。
+继承自 GTSR 自有的 `MTESingularityMachineBase`（`common/machine/base/`，本身继承 `MTEEnhancedMultiBlockBase`），处理蒸汽/致密态/临界蒸汽与奇点交互。3 台（CSC/DSM/SSE）位于奇点 ID 段 200-202，CMA 使用相对 102 槽位。
 
 ```
 MTESingularityMachineBase<T> (GTSR, extends MTEEnhancedMultiBlockBase)
@@ -295,8 +295,6 @@ MetaTileEntity (GregTech)
 | 22 | MTESteamSingularityEntangler | 蒸汽奇点纠缠装置 | Steam Singularity Entangler | SSE | SingularityMachineBase | 1 |
 
 > **统计：** Enhanced 体系 11 台 + SteamMultiBase 体系 7 台 + SingularityMachineBase 体系 4 台 = 22 台多方块机器。另有 4 个缓存节点 + 2 个远程工作节点 = 6 个单方块节点。
->
-> **已废弃：** 蒸汽奇点压缩机（SSC，旧 ID 相对 5）由 `[OLD]` 实机 `MTESteamSingularityCompressorOLD` 占位（仅服务旧存档结构重置，不转换、不新注册），其奇点压缩职责由 SSE/CSC 承接。
 
 ---
 
@@ -427,9 +425,9 @@ ItemStack singularity = GTSRItemList.SteamEntangledSingularity.get(1);
 
 ## 9. 附录
 
-### MTE ID 分配表（V2 迁移完成）
+### MTE ID 分配表
 
-新段 `BASE = 14700 + Config.metaIdOffset`（默认 0）；旧段锚点 `BASE_OLD = 14620`，两者共享偏移。旧段由 **40 个 `MTELegacyConverter`** 占位（首 tick 把旧机器转换为新 ID 机器），另有 **3 台 `[OLD]` 实机**（`MTESteamSingularityCompressorOLD` / `MTEVoidCrustSteamBorerOLD` / `MTELargeSolarOverpressureArrayOLD`）保留旧 ID 供结构重置（旧存档不转换）。
+新段 `BASE = 14700 + Config.metaIdOffset`（默认 0）；旧段锚点 `BASE_OLD = 14620`，两者共享偏移。旧段由 **40 个 `MTELegacyConverter`** 占位（首 tick 转换为新 ID 机器），另有 **3 台 `[OLD]` 实机**保留旧 ID 供结构重置。
 
 | ID 段 | 相对 ID | 类别 |
 |---|---|---|
@@ -439,29 +437,6 @@ ItemStack singularity = GTSRItemList.SteamEntangledSingularity.get(1);
 | 工作机器段 | 150-156 | 7 台（MSTA/KPA/LCO/SMF/AP/GSC/RBBF） |
 | 临界段 | 200-202 | 3 台奇点机器（CSC/DSM/SSE） |
 | 仓室段 | 250-266 | 17 个仓室与存储单元（蒸汽/Hub/耐压/冷却/巨型空气/蒸馏水/超压轮机/存储单元系列） |
-
-> ℹ️ **迁移说明：** 旧段相对 ID 仅用于旧 ID 占位注册（`LEGACY_TO_NEW_MAP` 旧→新映射表，供 Postea ItemStackReplacementManager 与迁移逻辑使用）；结构重置三机（SSC 旧槽、LSOA 旧槽、VoidCSB 旧槽）不映射、不转换。下一大版本将移除旧 ID 注册。
-
-### 版本对应表
-
-| GTSR 版本 | GTNH 版本 | GT5U 版本 | 关键变更 |
-|---|---|---|---|
-| v1.10.57 | 2.9.0 beta-2 | 5.09.54.20 | 时运钳位即时化 + fortune tooltip 简化 + 聚合器 tooltip 正确性修正 |
-| v1.10.56 | 2.9.0 beta-2 | 5.09.54.20 | 失控奇点方块材质自包含化（摆脱 GT5U 包外 TRANSPARENT 依赖） |
-| v1.10.55 | 2.9.0 beta-2 | 5.09.54.20 | 聚合器 beta-1 吞蒸汽修复 + 定向维度解除 + 配置持久化 |
-| v1.10.53 | 2.9.0 beta-2 | 5.09.54.20 | 蒸汽轮机/动力加工阵列等级 11 结构换块（Mining Black Plutonium + Infinity） |
-| v1.10.50 | 2.9.0 beta-2 | 5.09.54.20 | 聚合器热量删除与定向修复 + 太阳能/地热超压模式 |
-| v1.10.33 | 2.9.0 beta-2 | 5.09.54.20 | 奇点地壳蒸汽掘进机全量改名重构为地壳物质聚合器（CMA） |
-| v1.10.28 | 2.9.0 beta-2 | 5.09.54.20 | 蒸汽系机器大更新：SSE/CSC/DSM 三机登场（新结构 + 失控奇点） |
-| v1.10.24 | 2.9.0 beta-2 | 5.09.54.20 | 蒸汽奇点纠缠装置（Entangler）新结构 + 全面更名 |
-| v1.9.34 | 2.9.0 beta-2 | 5.09.54.20 | 枢纽阵列增强：30 层叠加、存储单元容量×20、输出仓流量×10 |
-| v1.9.27 | 2.9.0 beta-2 | 5.09.54.20 | Hub-Node 跨维度支持（UI/传送/钻井功率控制） |
-| v1.8.0 | 2.9.0 beta-2 | 5.09.54.20 | 包结构与注册器重构（44 文件，移除 StandardMachineRegistrar） |
-| v1.7.15 | 2.9.0 beta-2 | 5.09.54.20 | 防爆玻璃修复 |
-| v1.7.14 | 2.9.0 beta-2 | 5.09.54.20 | glow overlay 崩溃修复 |
-| v1.7.13 | 2.9.0 beta-2 | 5.09.54.20 | beta-2 适配 + 主世界 bug 修复 |
-| v1.7.12 | 2.9.0 beta-1 | 5.09.52.594 | NEI casing-first 统一修复 |
-| v1.6.0 | 2.8.4 | 5.09.51.482 | 旧版兼容 |
 
 ### 构建信息
 

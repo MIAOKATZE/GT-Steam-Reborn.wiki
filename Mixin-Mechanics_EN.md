@@ -73,7 +73,7 @@ Adds cooling product distribution for two types of cooling hatches:
 
 #### Standard Output Bus Compatibility
 
-In GT5U 5.09.51.482+, `MTESteamMultiBlockBase`'s output logic only outputs to `mSteamOutputs` (steam output buses), completely ignoring `mOutputBusses` (standard output buses). GTSR intercepts `addOutputPartial` at HEAD via `@Inject`, changing it to:
+In GT5U, `MTESteamMultiBlockBase`'s output logic only outputs to `mSteamOutputs` (steam output buses), completely ignoring `mOutputBusses` (standard output buses). GTSR intercepts `addOutputPartial` at HEAD via `@Inject`, changing it to:
 
 1. First try outputting to `mSteamOutputs` (preserves original behavior)
 2. If not fully accommodated, then output to `mOutputBusses` (new behavior)
@@ -92,8 +92,6 @@ After `addToMachineList()` is intercepted at HEAD (@Inject cancellable, rewritin
 - `MTEHatchSteamBusInput` is registered to both `mSteamInputs` and `mInputBusses` (dual list)
 - `MTEHatchSteamBusOutput` / `MTEHatchVoidBus` is registered to both `mSteamOutputs` and `mOutputBusses` (dual list)
 - All `MTEHatchCustomFluidBase` (including pressure steam input hatch) registered to `mSteamInputFluids`
-
-> ℹ️ **Change:** The former separate `addSteamBusInput` TAIL dual-registration injection has been removed; steam input bus dual registration is now merged into the `addToMachineList` HEAD rewrite.
 
 ### Injection Methods (14 @Inject, 0 @Overwrite)
 
@@ -247,11 +245,11 @@ When `inputItem()` is called and the following conditions are met, `consumed` is
 
 ## 8. SteamHatchElementOutputBusMixin — HatchElement Extension
 
-Injects into GT5U v2.9.0's new `MTESteamMultiBlockBase$SteamHatchElement$2` (the `OutputBus_Steam` enum value), enabling cooling hatches to be placed at output bus positions of steam multiblock machines.
+Injects into GT5U's `MTESteamMultiBlockBase$SteamHatchElement$2` (the `OutputBus_Steam` enum value), enabling cooling hatches to be placed at output bus positions of steam multiblock machines.
 
 ### Root Cause
 
-GT5U v2.9.0's `OutputBus_Steam.mteClasses()` only returns `MTEHatchSteamBusOutput.class`. StructureLib's structure detection only allows hatch types in this list to pass. GTSR's cooling hatches (`MTESteamCoolingHatch` extends `MTEHatchOutput`) cannot match, preventing cooling hatches from being placed.
+GT5U's `OutputBus_Steam.mteClasses()` only returns `MTEHatchSteamBusOutput.class`. StructureLib's structure detection only allows hatch types in this list to pass. GTSR's cooling hatches (`MTESteamCoolingHatch` extends `MTEHatchOutput`) cannot match, preventing cooling hatches from being placed.
 
 ### Fix Logic
 
@@ -267,14 +265,6 @@ GT5U v2.9.0's `OutputBus_Steam.mteClasses()` only returns `MTEHatchSteamBusOutpu
 ## 9. CommonMetaTileEntityMixin — Unified Auto-Input Dispatch
 
 Injects into GT5U's `CommonMetaTileEntity` (the base class of all MetaTileEntities), providing a unified auto-input dispatch point for hatches implementing the `IAutoInputHatch` interface.
-
-### Design Motivation
-
-Previously, GTSR injected `onPostTick` separately for each hatch type needing auto-input (`MTEHatchInput`, `MTEHatchInputBus`, `MTEHatchCustomFluidBase`). This approach had issues:
-
-- Each new hatch type required a separate `onPostTick` Mixin
-- Auto-input logic was scattered across hatch types, hard to maintain
-- Repeated injection points increased Mixin conflict risk
 
 ### Unified Dispatch Scheme
 

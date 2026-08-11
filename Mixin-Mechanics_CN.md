@@ -73,7 +73,7 @@ GTSR 使用 SpongePowered Mixin（GTNH 分支，最低版本 `0.8.5-GTNH`）向 
 
 #### 标准输出总线兼容
 
-GT5U 5.09.51.482+ 中 `MTESteamMultiBlockBase` 的输出逻辑仅向 `mSteamOutputs`（蒸汽输出总线）输出，完全忽略 `mOutputBusses`（标准输出总线）。GTSR 通过 `@Inject` 在 `addOutputPartial` 方法 HEAD 拦截，改为：
+GT5U 中 `MTESteamMultiBlockBase` 的输出逻辑仅向 `mSteamOutputs`（蒸汽输出总线）输出，完全忽略 `mOutputBusses`（标准输出总线）。GTSR 通过 `@Inject` 在 `addOutputPartial` 方法 HEAD 拦截，改为：
 
 1. 先尝试向 `mSteamOutputs` 输出（保持原行为）
 2. 若未完全容纳，再向 `mOutputBusses` 输出（新增）
@@ -92,8 +92,6 @@ GT5U 5.09.51.482+ 中 `MTESteamMultiBlockBase` 的输出逻辑仅向 `mSteamOutp
 - `MTEHatchSteamBusInput` 同时注册到 `mSteamInputs` 和 `mInputBusses`（双列表）
 - `MTEHatchSteamBusOutput` / `MTEHatchVoidBus` 同时注册到 `mSteamOutputs` 和 `mOutputBusses`（双列表）
 - 所有 `MTEHatchCustomFluidBase`（含耐压蒸汽输入仓）注册到 `mSteamInputFluids`
-
-> ℹ️ **变更：** 早期版本的独立 `addSteamBusInput` TAIL 双注册注入已删除，蒸汽输入总线双注册逻辑并入 `addToMachineList` HEAD 重写。
 
 ### 注入方法一览（14 个 @Inject，0 个 @Overwrite）
 
@@ -247,11 +245,11 @@ GT5U 5.09.51.482+ 中 `MTESteamMultiBlockBase` 的输出逻辑仅向 `mSteamOutp
 
 ## 8. SteamHatchElementOutputBusMixin — HatchElement 扩展
 
-向 GT5U v2.9.0 新增的 `MTESteamMultiBlockBase$SteamHatchElement$2`（即 `OutputBus_Steam` 枚举值）注入，使冷却仓能被放置在蒸汽多方块机器的输出仓位置。
+向 GT5U 的 `MTESteamMultiBlockBase$SteamHatchElement$2`（即 `OutputBus_Steam` 枚举值）注入，使冷却仓能被放置在蒸汽多方块机器的输出仓位置。
 
 ### 问题根源
 
-GT5U v2.9.0 的 `OutputBus_Steam.mteClasses()` 仅返回 `MTEHatchSteamBusOutput.class`。StructureLib 的结构检测仅允许该列表中的仓类型通过。GTSR 的冷却仓（`MTESteamCoolingHatch` 继承自 `MTEHatchOutput`）无法匹配，导致冷却仓无法放置。
+GT5U 的 `OutputBus_Steam.mteClasses()` 仅返回 `MTEHatchSteamBusOutput.class`。StructureLib 的结构检测仅允许该列表中的仓类型通过。GTSR 的冷却仓（`MTESteamCoolingHatch` 继承自 `MTEHatchOutput`）无法匹配，导致冷却仓无法放置。
 
 ### 修复逻辑
 
@@ -267,14 +265,6 @@ GT5U v2.9.0 的 `OutputBus_Steam.mteClasses()` 仅返回 `MTEHatchSteamBusOutput
 ## 9. CommonMetaTileEntityMixin — 统一自动输入调度
 
 向 GT5U 的 `CommonMetaTileEntity`（所有 MetaTileEntity 的基类）注入，为实现了 `IAutoInputHatch` 接口的仓提供统一的自动输入调度点。
-
-### 设计动机
-
-之前 GTSR 为每个需要自动输入的仓类（`MTEHatchInput`、`MTEHatchInputBus`、`MTEHatchCustomFluidBase`）分别注入 `onPostTick`。这种方式存在以下问题：
-
-- 每新增一种仓类型都需要编写独立的 `onPostTick` Mixin
-- 各仓的自动输入逻辑分散，难以统一维护
-- 注入点重复，增加 Mixin 冲突风险
 
 ### 统一调度方案
 

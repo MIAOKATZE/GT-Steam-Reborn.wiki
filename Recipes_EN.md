@@ -182,7 +182,7 @@ The Steam Singularity Entangler (SSE, 蒸汽奇点纠缠装置) and its family m
 - **Steam coefficients**: Steam/DenseSteam 0.5, Superheated/DenseSuperheated 1, Supercritical/DenseSupercritical 2 (SSE accepts only normal steam variants; CSC additionally accepts dense variants).
 - **Output threshold**: At `100%` (1.0) heat, produces 1 singularity (Steam Entangled Singularity on Tier 1 / Critical Steam Entangled Singularity on Tier 2) and resets heat.
 - **Heat decay**: 1% (0.01) per second whenever the machine is off (incl. soft-hammer shutdown) or starved.
-- **Mode switching**: SSE/CSC are fixed aggregation modes with no screwdriver mode switching; the Dense State Manipulator (DSM) can be switched between Steam Compression / Steam Decompression at any time with a screwdriver (requires Tier 2 structure, see the [machine page](Steam-Base-Machines_EN) for details).
+- **Mode switching**: SSE/CSC are fixed aggregation modes with no screwdriver mode switching; the Dense State Manipulator (DSM) can be switched between Steam Compression / Steam Decompression at any time with a screwdriver (requires Tier 2 structure, see [Enhanced Machines](Enhanced-Machines_EN) for details).
 
 > ⚠️ **Key Reminder:** Heat decay has no grace period - stopping steam supply immediately begins decay. Ensure continuous stable steam supply, otherwise previous accumulation will rapidly reset to zero.
 

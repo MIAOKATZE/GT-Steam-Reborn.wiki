@@ -22,7 +22,7 @@ The runaway singularity block (`BlockRunawaySingularity`, tile entity `TileRunaw
 
 The seven parameters are stored in the `gtsrSingularity` compound tag of the tile entity NBT. If NBT is lost, it falls back to the default `(10 0 0 600 null white 10)` — an inert, finite-lifetime singularity (600 ticks = 30 seconds) that never destroys surrounding machines; the machine re-applies its spec when the parameters do not match (self-heal).
 
-Since v1.10.56 the block texture is self-contained: the former `gregtech:iconsets/TRANSPARENT` reference (a file not shipped inside the GT5U jar, showing the purple-black missing-texture pattern without a resource pack) was replaced with a vanilla fully-transparent block texture (16×16 alpha all-zero), zero external dependency; resource packs overriding the same name also render fully transparent.
+**Block texture**: the block uses a vanilla fully-transparent texture (16×16 alpha all-zero), zero external dependencies; resource packs overriding the same name also render fully transparent.
 
 ## 2. NBT Seven Parameters
 
@@ -43,20 +43,19 @@ Since v1.10.56 the block texture is self-contained: the former `gregtech:iconset
 | `null` | -1 | Pure animation: does not attract/break/absorb any blocks or entities |
 | `onlypull` | -2 | Pull-only: cancels arcs only (particles/light sheet/glow kept), no block absorption, no item pickup/destruction, pull strength halved, damage still applies |
 | `nullplus` | -3 | Cancels arcs only: accretion disk particles kept (radius 3 + glow), light sheet/glow kept |
-| `nature` | -4 | Natural-generation only (new in v1.10.35): does not attract/damage entities; only pulls & breaks dropped items and absorbs blocks; block hardness is position-aware 4 (minable by hand); when mined triggers explodeNature: TNT visuals, no block destruction, no HP damage, knockback only, drops 0-1 Steam Entangled Singularity |
+| `nature` | -4 | Natural-generation only: does not attract/damage entities; only pulls & breaks dropped items and absorbs blocks; block hardness is position-aware 4 (minable by hand); when mined triggers explodeNature: TNT visuals, no block destruction, no HP damage, knockback only, drops 0-1 Steam Entangled Singularity |
 | 0-999 | — | Regular numeric states |
 
 ## 4. FX Radius and Conversion
 
 - `fxRadius` affects visuals only (light sheet/glow) and is independent of the pull/absorption radius `range`.
-- Conversion base (v1.10.35): glowBase = fxRadius × 0.2, scaled by the active factor af (see below):
+- Conversion base: glowBase = fxRadius × 0.2, scaled by the active factor af (see below):
   - Glow = glowBase × af = fxRadius × 0.2 × af
   - Light sheet = 1.5 × glow = fxRadius × 0.3 × af
   - Accretion disk = 6 + glow (`nullplus` state: 3 + glow)
   - Arc endpoint = absorption range (`range` × af, unchanged)
-  - Particle scaling (v1.10.35): accretion disk particle size = original × (1 + min(fxRadius, 30) / 30 × 2) — capped at 3× when fxRadius = 30, flat above 30; `GTSRSingularityFX.spawnDisk` gained a `scaleFactor` parameter, computed and passed by `SingularityClientFXHandler`
-- Reference visuals at fxRadius = 10: glow 2 / light sheet 3 / accretion disk 8 blocks, roughly matching the old default look.
-- v1.10.35 background: the FX base is compressed to fxRadius × 0.2, removing the former ~8× overall magnification (the v1.10.34 "light sheet ×200%, glow ×100%" conversion is deprecated); machine-side FX radii were scaled down accordingly (see Section 5), so same-parameter visuals are significantly smaller.
+  - Particle scaling: accretion disk particle size = original × (1 + min(fxRadius, 30) / 30 × 2) — capped at 3× when fxRadius = 30, flat above 30; `GTSRSingularityFX.spawnDisk` provides a `scaleFactor` parameter, computed and passed by `SingularityClientFXHandler`
+- Reference visuals at fxRadius = 10: glow 2 / light sheet 3 / accretion disk 8 blocks.
 - Active factor af: 1.0 for infinite (NA) singularities; for finite lifetimes it is 1.0 for the first 80% of the lifetime, then linearly decays to 0 over the final 20%, and is 0 after expiry.
 
 ## 5. Registered Combinations
@@ -74,7 +73,7 @@ Parameter combinations currently used by GTSR machines (column order: range / sp
 | CMA critical | 12 | 0 | 4 | NA | onlypull | black | 20 |
 | Natural spawn (WorldGenRunawaySingularity, overworld + nether, ~1 per 24×24 = 576 chunks) | 8–16 | 1–3 | 0 | NA | nature | white | 10–25 random (`10.0D + random.nextInt(16)`) |
 
-> ℹ️ **Directional mode variant (since v1.10.45)**: when the Crust Matter Aggregator (CMA) has directional mode enabled (`mDirectionalMode`), the singularity color of all three states (basic / steam-entangled / critical) switches uniformly from black to **purple** — `MTECrustMatterAggregator` builds the singularity spec with `mDirectionalMode ? "purple" : "black"`; the mode-independent parameters (range/speed/damage/fxRadius) are unchanged.
+> ℹ️ **Directional mode variant**: when the Crust Matter Aggregator (CMA) has directional mode enabled (`mDirectionalMode`), the singularity color of all three states (basic / steam-entangled / critical) switches uniformly from black to **purple** — `MTECrustMatterAggregator` builds the singularity spec with `mDirectionalMode ? "purple" : "black"`; the mode-independent parameters (range/speed/damage/fxRadius) are unchanged.
 
 ## 6. /gtsr Command
 
@@ -95,7 +94,7 @@ Spawns a runaway singularity at the sender's position. Requires OP permission le
 - **null**: pure animation — keeps the base animation with no actual effects (no attraction/breaking/absorption).
 - **onlypull**: pull-only — skips the absorption scan (no block absorption, no item handling); cancels arcs only (particles/light sheet/glow kept); pull strength halved, damage still applies.
 - **nullplus**: cancels arcs only — accretion disk particles kept (radius 3 + glow); light sheet/glow kept.
-- **nature** (new in v1.10.35): natural-generation only — does not attract/damage entities; only pulls & breaks dropped items and absorbs blocks; block hardness is position-aware 4 (minable by hand); when mined it triggers explodeNature: TNT visuals, no block destruction, no HP damage, knockback only, dropping 0-1 Steam Entangled Singularity.
+- **nature**: natural-generation only — does not attract/damage entities; only pulls & breaks dropped items and absorbs blocks; block hardness is position-aware 4 (minable by hand); when mined it triggers explodeNature: TNT visuals, no block destruction, no HP damage, knockback only, dropping 0-1 Steam Entangled Singularity.
 - The no-NBT fallback is an inert finite-lifetime singularity that never destroys surrounding machines.
 
 > Last verified: v1.10.57 | Date: 2026-08-11

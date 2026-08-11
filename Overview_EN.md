@@ -19,7 +19,7 @@ GTSR provides four core features around Steam Age expansion:
 
 | Feature Category | Description | Module |
 |---|---|---|
-| **Steam Processing** | 9 steam multiblock machines inheriting `MTESteamMultiBlockBase`, supporting Bronze/Steel dual-tier and superheated steam 4x speed acceleration. Covers furnace, compressor, atmospheric centrifuge, fluid drill, crust borer, vein pyrolyzer, singularity compressor, etc. Steam consumption formula: `aSteamVal = (-lEUt × 10000) / max(1000, mEfficiency)`. | 01 / 02 |
+| **Steam Processing** | 7 steam multiblock machines inheriting `MTESteamMultiBlockBase`, supporting Bronze/Steel dual-tier and superheated steam 4x speed acceleration. Covers furnace, air compressor, atmospheric centrifuge, fluid drill, crust borer, vein pyrolyzer, singularity drilling hub, etc. Steam consumption formula: `aSteamVal = (-lEUt × 10000) / max(1000, mEfficiency)`. | 01 / 02 |
 | **Enhanced Processing** | 11 advanced multiblock machines inheriting `MTEEnhancedMultiBlockBase`, supporting Steel-tier/multi-tier overclock. Covers coke oven, open-hearth furnace, geothermal boiler, mega turbine, solar array, kinetic processing array, gear compressor, ammonia plant, reinforced brick blast furnace, 2 hub arrays. | 01 / 03 |
 | **Hub-Node System** | 3 hubs + 6 nodes for cross-chunk fluid transfer and remote work. Steam/Water hubs support bidirectional transfer (every 20 ticks); drilling hub consumes superheated steam to drive remote miner/drilling nodes. Nodes bind to hubs via `gtsr.hubPos` NBT; binding consumes Steam Entangled Singularities. | 04 |
 | **Mixin Enhancements** | 11 Mixin classes injected into GT5U/GT++, including steam multiblock core enhancement (superheated acceleration, cooling hatch support, dual-steam consumption), fluid hatch steam compatibility and auto-input, input hatch/bus 4-state switching, steam bus auto-output, rock breaker recipe fix, HatchElement extension, unified auto-input scheduling. | 06 |
@@ -64,7 +64,7 @@ The wiki contains 8 module documents. Click the links to enter the corresponding
 
 - **00** [Overview](Overview_EN) — Project positioning, dependencies, quick start (this page)
 - **01** [Machines Overview](Machines-Overview_EN) — 22 multiblock machine classification, quick reference, tier system
-- **02** [Steam Base Machines](Steam-Base-Machines_EN) — 9 MTESteamMultiBlockBase system machine details
+- **02** [Steam Base Machines](Steam-Base-Machines_EN) — 8 steam base machine details
 - **03** [Enhanced Machines](Enhanced-Machines_EN) — 11 MTEEnhancedMultiBlockBase system machine details
 - **04** [Hub-Node System](Hub-System_EN) — Hub-node binding, transfer, capacity, singularity consumption
 - **05** [Recipes](Recipes_EN) — 11 RecipeMaps and crafting recipes

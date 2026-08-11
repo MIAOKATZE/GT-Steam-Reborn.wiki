@@ -10,7 +10,7 @@ GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。
 - **MTEEnhancedMultiBlockBase 体系（11 台）**：增强型机器，大多不直接消耗蒸汽（除特殊说明外），具备更复杂的运行机制。详见 [强化加工机器](Enhanced-Machines_CN)。
 - **MTESingularityMachineBase 体系（4 台）**：奇点机制机器，基于蒸汽纠缠奇点运行，含热量累积/奇点产出与跨维度虚空采矿等高级机制。详见对应详情页。
 
-> 注：地壳物质聚合器（CMA）v1.10.50 起脱离 MTESteamMultiBlockBase，改归 MTESingularityMachineBase 体系；蒸汽奇点压缩机（SSC）已废弃，功能拆分为 SSE/CSC/DSM 三台奇点机器。
+> 注：地壳物质聚合器（CMA）虽记录于蒸汽基座机器页，但属于 MTESingularityMachineBase 体系，而非 MTESteamMultiBlockBase 体系。
 
 ## 2. 总览表
 
@@ -114,7 +114,7 @@ GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。
 
 ### SteamMultiBase 体系
 
-详见 [蒸汽基座机器（8 台在役 + 1 台废弃）](Steam-Base-Machines_CN)，包含：
+详见 [蒸汽基座机器（8 台）](Steam-Base-Machines_CN)，包含：
 
 - [奇点钻井枢纽](Steam-Base-Machines_CN#1-奇点钻井枢纽-singularity-drilling-hub)
 - [蒸汽流体钻井](Steam-Base-Machines_CN#2-蒸汽流体钻井-steam-fluid-drill)
@@ -124,7 +124,6 @@ GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。
 - [大型蒸汽熔炉](Steam-Base-Machines_CN#6-大型蒸汽熔炉-large-steam-furnace)
 - [空气压缩机](Steam-Base-Machines_CN#7-空气压缩机-air-compressor)
 - [空气离心机](Steam-Base-Machines_CN#8-空气离心机-atmospheric-centrifuge)
-- [蒸汽奇点压缩机（已废弃）](Steam-Base-Machines_CN#9-蒸汽奇点压缩机-steam-singularity-compressor)
 
 ### EnhancedMultiBlockBase 体系
 
