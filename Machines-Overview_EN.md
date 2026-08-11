@@ -25,15 +25,15 @@ The table below lists the core parameters of all 22 multiblock machines. Click t
 | 5 | [MTESiemensMartinFurnace](Enhanced-Machines_EN#4-siemens-martin-furnace) | 平炉 | Siemens-Martin Furnace | 12×19×14 | Enhanced | Steel | Superheated Steam | siemensMartinRecipes | 64 |
 | 6 | [MTELargeGeothermalSteamBoiler](Enhanced-Machines_EN#5-large-geothermal-steam-boiler) | 大型地热蒸汽锅炉 | Large Geothermal Steam Boiler | 7×8×7 | Enhanced | Bronze/Steel | Produces steam | geothermalSteamBoilerRecipes | N/A |
 | 7 | [MTEMegaSteamTurbineArray](Enhanced-Machines_EN#6-mega-steam-turbine-array) | 巨型蒸汽轮机机组 | Mega Steam Turbine Array | 13×9-25×13 | Enhanced | 12-tier | 7 types | None | N/A |
-| 8 | [MTELargeSolarOverpressureArray](Enhanced-Machines_EN#7-large-solar-overpressure-array) | 大型太阳能超压阵列 | Large Solar Overpressure Array | 13×4×13 | Enhanced | Bronze/Steel/Nickel | Produces steam | None | N/A |
+| 8 | [MTELargeSolarOverpressureArray](Enhanced-Machines_EN#7-large-solar-overpressure-array) | 大型太阳能超压阵列 | Large Solar Overpressure Array | 27×7×30 | Enhanced | Bronze/Steel/Nickel | Produces steam | None | N/A |
 | 9 | [MTEKineticProcessingArray](Enhanced-Machines_EN#8-kinetic-processing-array) | 动力加工阵列 | Kinetic Processing Array | 7×5×7 | Enhanced | 12-tier | Superheated Steam | Dynamic | Formula |
 | 10 | [MTEGearSteamCompressor](Enhanced-Machines_EN#9-gear-steam-compressor) | 自驱式机械蒸汽压缩机 | Gear Steam Compressor | 9×5×7 | Enhanced | Bronze/Steel | Consumes Normal/Produces Superheated | gearSteamCompressorRecipes | N/A |
 | 11 | [MTEAmmoniaPlant](Enhanced-Machines_EN#10-ammonia-plant) | 制氨工厂 | Ammonia Plant | 13×14×10 | Enhanced | Steel | Normal Steam | ammoniaPlantRecipes | 7-level catalyst |
 | 12 | [MTESteamFluidDrill](Steam-Base-Machines_EN#2-steam-fluid-drill) | 蒸汽流体钻井 | Steam Fluid Drill | 5×6×5 | SteamMultiBase | Bronze/Steel | Normal Steam | steamFluidDrillRecipes | N/A |
 | 13 | [MTECrustSteamBorer](Steam-Base-Machines_EN#3-crust-steam-borer) | 地壳蒸汽掘进机 | Crust Steam Borer | 9×11×9 | SteamMultiBase | Bronze/Steel | Normal Steam | None | N/A |
 | 14 | [MTECrustMatterAggregator](Steam-Base-Machines_EN#4-crust-matter-aggregator) | 地壳物质聚合器 | Crust Matter Aggregator | 26×26×8 | SingularityMachineBase | Steel | Normal/Superheated/Supercritical/Dense | None (cross-dim void mining) | N/A |
-| 15 | [MTEVeinSteamPyrolyzer](Steam-Base-Machines_EN#5-vein-steam-pyrolyzer) | 地脉蒸汽热解机 | Vein Steam Pyrolyzer | 5×7×5 | SteamMultiBase | Bronze/Steel | Normal Steam | None | N/A |
-| 16 | [MTELargeSteamFurnace](Steam-Base-Machines_EN#6-large-steam-furnace) | 大型蒸汽熔炉 | Large Steam Furnace | 3×5×5 | SteamMultiBase | Bronze/Steel | Normal Steam | furnaceRecipes | 24/48 |
+| 15 | [MTEVeinSteamPyrolyzer](Steam-Base-Machines_EN#5-vein-steam-pyrolyzer) | 地脉蒸汽热解机 | Vein Steam Pyrolyzer | 7×7×7 | SteamMultiBase | Bronze/Steel | Normal Steam | None | N/A |
+| 16 | [MTELargeSteamFurnace](Steam-Base-Machines_EN#6-large-steam-furnace) | 大型蒸汽熔炉 | Large Steam Furnace | 5×5×5 | SteamMultiBase | Bronze/Steel | Normal Steam | furnaceRecipes | 24/48 |
 | 17 | [MTEAirCompressor](Steam-Base-Machines_EN#7-air-compressor) | 空气压缩机 | Air Compressor | 5×4×3 | SteamMultiBase | Bronze/Steel | Normal Steam | airCompressorRecipes | 1/4 |
 | 18 | [MTEAtmosphericCentrifuge](Steam-Base-Machines_EN#8-atmospheric-centrifuge) | 空气离心机 | Atmospheric Centrifuge | 7×4×7 | SteamMultiBase | Bronze/Steel | Normal Steam | atmosphericCentrifugeRecipes | 4/16 |
 | 19 | [MTESteamSingularityEntangler](Enhanced-Machines_EN#12-steam-singularity-entangler) | 蒸汽奇点纠缠装置 | Steam Singularity Entangler | 24×30×23 | SingularityMachineBase | Steel | Steam/Superheated/Supercritical | steamSingularityEntanglerRecipes | N/A |
@@ -101,6 +101,8 @@ Included machines: [Crust Matter Aggregator](Steam-Base-Machines_EN#4-crust-matt
 - Input/Output Hatch: `MTEHatchInput` / `MTEHatchOutput` (including Multi variants)
 - Energy Hatch: `MTEHatchEnergy` (some Enhanced machines)
 - Dynamo Hatch: `MTEHatchDynamo` / `MTEHatchDynamoMulti` (turbine array)
+
+<img src="images/MTEAllHatches.png" width="320" alt="All Hatches">
 
 ### Superheated Steam Supply
 

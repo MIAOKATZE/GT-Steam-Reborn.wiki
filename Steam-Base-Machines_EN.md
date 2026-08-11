@@ -20,7 +20,7 @@ Back to [Machines Overview](Machines-Overview_EN).
 
 ## 1. Singularity Drilling Hub (奇点钻井枢纽, SDH)
 
-<img src="images/MTESingularityDrillingHub.png" width="400" alt="Singularity Drilling Hub">
+<img src="images/MTESingularityDrillingHub.png" width="300" alt="Singularity Drilling Hub">
 
 | Parameter | Value |
 |---|---|
@@ -56,7 +56,7 @@ The Singularity Drilling Hub is the core hub that drives remote mining/drilling 
 
 ## 2. Steam Fluid Drill (蒸汽流体钻井, SFD)
 
-<img src="images/MTESteamFluidDrill.png" width="400" alt="Steam Fluid Drill">
+<img src="images/MTESteamFluidDrill-T1.png" width="220" alt="Steam Fluid Drill T1"><img src="images/MTESteamFluidDrill-T2.png" width="220" alt="Steam Fluid Drill T2"><br>
 
 | Parameter | Value |
 |---|---|
@@ -87,7 +87,7 @@ The Steam Fluid Drill is used to extract underground fluids (water, distilled wa
 
 ## 3. Crust Steam Borer (地壳蒸汽掘进机, CSB)
 
-<img src="images/MTECrustSteamBorer.png" width="400" alt="Crust Steam Borer">
+<img src="images/MTECrustSteamBorer.png" width="280" alt="Crust Steam Borer">
 
 | Parameter | Value |
 |---|---|
@@ -117,8 +117,7 @@ The Crust Steam Borer is a void mining machine that randomly produces minerals f
 
 ## 4. Crust Matter Aggregator (地壳物质聚合器, CMA)
 
-<img src="images/MTEVoidCrustSteamBorer.png" width="400" alt="Crust Matter Aggregator (placeholder: old machine image)">
-> 📷 Image pending: in-game screenshot of the Crust Matter Aggregator (CMA). The current image is a placeholder from the old machine.
+<img src="images/MTECrustMatterAggregator.png" width="340" alt="Crust Matter Aggregator">
 
 | Parameter | Value |
 |---|---|
@@ -144,6 +143,8 @@ The Crust Steam Borer is a void mining machine that randomly produces minerals f
 | Hatches | Input Hatch / Pressure Steam Hatch / Input Bus (singularity fuel, optional); Output Bus (required); ME input hatch compatible |
 | Controller Overlay | OVERLAY_FRONT_ORE_DRILL |
 | Terminal | Right-click with the Hub Terminal to open the config UI (ore browser/filter/directional/fortune) |
+
+<img src="images/MTECrustMatterAggregatorUI.png" width="320" alt="Crust Matter Aggregator Terminal Config UI">
 
 ### Working Mechanism
 
@@ -173,7 +174,7 @@ The Crust Matter Aggregator (renamed from "Singularity Crust Steam Borer" in v1.
 
 ## 5. Vein Steam Pyrolyzer (地脉蒸汽热解机, VSP)
 
-<img src="images/MTEVeinSteamPyrolyzer.png" width="400" alt="Vein Steam Pyrolyzer">
+<img src="images/MTEVeinSteamPyrolyzer-T1.png" width="220" alt="Vein Steam Pyrolyzer T1"><img src="images/MTEVeinSteamPyrolyzer-T2.png" width="220" alt="Vein Steam Pyrolyzer T2"><br>
 
 | Parameter | Value |
 |---|---|
@@ -204,7 +205,7 @@ The Vein Steam Pyrolyzer uses steam as energy to reverse-inject into the ground,
 
 ## 6. Large Steam Furnace (大型蒸汽熔炉, LSF)
 
-<img src="images/MTELargeSteamFurnace.png" width="400" alt="Large Steam Furnace">
+<img src="images/MTELargeSteamFurnace-T1.png" width="220" alt="Large Steam Furnace T1"><img src="images/MTELargeSteamFurnace-T2.png" width="220" alt="Large Steam Furnace T2"><br>
 
 | Parameter | Value |
 |---|---|
@@ -232,7 +233,7 @@ The Large Steam Furnace is a multiblock enhanced version of the vanilla furnace,
 
 ## 7. Air Compressor (空气压缩机, AC)
 
-<img src="images/MTEAirCompressor.png" width="400" alt="Air Compressor">
+<img src="images/MTEAirCompressor-T1.png" width="220" alt="Air Compressor T1"><img src="images/MTEAirCompressor-T2.png" width="220" alt="Air Compressor T2"><br>
 
 | Parameter | Value |
 |---|---|
@@ -262,7 +263,7 @@ The Air Compressor consumes steam to compress and produce air fluid. It automati
 
 ## 8. Atmospheric Centrifuge (空气离心机, ATC)
 
-<img src="images/MTEAtmosphericCentrifuge.png" width="400" alt="Atmospheric Centrifuge">
+<img src="images/MTEAtmosphericCentrifuge-T1.png" width="220" alt="Atmospheric Centrifuge T1"><img src="images/MTEAtmosphericCentrifuge-T2.png" width="220" alt="Atmospheric Centrifuge T2"><br>
 
 | Parameter | Value |
 |---|---|
@@ -297,8 +298,6 @@ The Atmospheric Centrifuge separates air into various gas components and is the 
 ## 9. Steam Singularity Compressor (蒸汽奇点压缩机, SSC)
 
 > 🚫 **Deprecated machine (since v1.10.28).** The Steam Singularity Compressor has been renamed and split into three new machines. Use the new machines; do not build this one anymore.
-
-<img src="images/MTESteamSingularityCompressor.png" width="400" alt="Steam Singularity Compressor">
 
 | Parameter | Value |
 |---|---|

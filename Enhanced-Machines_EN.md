@@ -25,7 +25,7 @@ Back to [Machines Overview](Machines-Overview_EN).
 
 ## 1. Steam Hub Array (蒸汽枢纽阵列, SHA)
 
-<img src="images/MTESteamHubArray.png" width="400" alt="Steam Hub Array">
+<img src="images/MTESteamHubArray-T1.png" width="200" alt="Steam Hub Array T1"><img src="images/MTESteamHubArray-T2.png" width="200" alt="Steam Hub Array T2"><img src="images/MTESteamHubArray-T3.png" width="200" alt="Steam Hub Array T3"><br>
 
 | Parameter | Value |
 |---|---|
@@ -63,7 +63,7 @@ The Steam Hub Array is the core hub for steam storage and distribution, supporti
 
 ## 2. Water Hub Array (蓄水枢纽阵列, WHA)
 
-<img src="images/MTEWaterHubArray.png" width="400" alt="Water Hub Array">
+<img src="images/MTEWaterHubArray-T1.png" width="220" alt="Water Hub Array T1"><img src="images/MTEWaterHubArray-T2.png" width="220" alt="Water Hub Array T2"><br>
 
 | Parameter | Value |
 |---|---|
@@ -98,7 +98,7 @@ The Water Hub Array is the storage and distribution center for water/distilled w
 
 ## 3. Large Coke Oven (大型焦炉, LCO)
 
-<img src="images/MTELargeCokeOven.png" width="400" alt="Large Coke Oven">
+<img src="images/MTELargeCokeOven-T1.png" width="220" alt="Large Coke Oven T1"><img src="images/MTELargeCokeOven-T2.png" width="220" alt="Large Coke Oven T2"><br>
 
 | Parameter | Value |
 |---|---|
@@ -133,7 +133,7 @@ The Large Coke Oven is a self-running coke oven that requires no power supply, u
 
 ## 4. Siemens-Martin Furnace (平炉, SMF)
 
-<img src="images/MTESiemensMartinFurnace.png" width="400" alt="Siemens-Martin Furnace">
+<img src="images/MTESiemensMartinFurnace.png" width="300" alt="Siemens-Martin Furnace">
 
 | Parameter | Value |
 |---|---|
@@ -183,7 +183,7 @@ The Siemens-Martin Furnace is the core machine for steelmaking and must be suppl
 
 ## 5. Large Geothermal Steam Boiler (大型地热蒸汽锅炉, LGB)
 
-<img src="images/MTELargeGeothermalSteamBoiler.png" width="400" alt="Large Geothermal Steam Boiler">
+<img src="images/MTELargeGeothermalSteamBoiler-T1.png" width="220" alt="Large Geothermal Steam Boiler T1"><img src="images/MTELargeGeothermalSteamBoiler-T2.png" width="220" alt="Large Geothermal Steam Boiler T2"><br>
 
 | Parameter | Value |
 |---|---|
@@ -229,7 +229,7 @@ The Large Geothermal Steam Boiler consumes lava to produce steam and is the main
 
 ## 6. Mega Steam Turbine Array (巨型蒸汽轮机机组, MSTA)
 
-<img src="images/MTEMegaSteamTurbineArray.png" width="400" alt="Mega Steam Turbine Array">
+<img src="images/MTEMegaSteamTurbineArray-T1.png" width="200" alt="Mega Steam Turbine Array T1"><img src="images/MTEMegaSteamTurbineArray-T3.png" width="200" alt="Mega Steam Turbine Array T3"><img src="images/MTEMegaSteamTurbineArray-T6.png" width="200" alt="Mega Steam Turbine Array T6"><br>
 
 | Parameter | Value |
 |---|---|
@@ -279,7 +279,7 @@ The Mega Steam Turbine Array is GTSR's main power generation machine, supporting
 
 ## 7. Large Solar Overpressure Array (大型太阳能超压阵列, LSOA)
 
-<img src="images/MTELargeSolarOverpressureArray.png" width="400" alt="Large Solar Overpressure Array">
+<img src="images/MTELargeSolarOverpressureArray-T1.png" width="200" alt="Large Solar Overpressure Array T1"><img src="images/MTELargeSolarOverpressureArray-T2.png" width="200" alt="Large Solar Overpressure Array T2"><img src="images/MTELargeSolarOverpressureArray-T3.png" width="200" alt="Large Solar Overpressure Array T3"><br>
 
 | Parameter | Value |
 |---|---|
@@ -325,7 +325,7 @@ The Large Solar Overpressure Array uses solar energy to evaporate water and prod
 
 ## 8. Kinetic Processing Array (动力加工阵列, KPA)
 
-<img src="images/MTEKineticProcessingArray.png" width="400" alt="Kinetic Processing Array">
+<img src="images/MTEKineticProcessingArray-T1.png" width="220" alt="Kinetic Processing Array T1"><img src="images/MTEKineticProcessingArray-T5.png" width="220" alt="Kinetic Processing Array T5"><br>
 
 | Parameter | Value |
 |---|---|
@@ -370,7 +370,7 @@ The Kinetic Processing Array is a general-purpose recipe processing machine that
 
 ## 9. Gear Steam Compressor (自驱式机械蒸汽压缩机, GSC)
 
-<img src="images/MTEGearSteamCompressor.png" width="400" alt="Gear Steam Compressor">
+<img src="images/MTEGearSteamCompressor-T1.png" width="220" alt="Gear Steam Compressor T1"><img src="images/MTEGearSteamCompressor-T2.png" width="220" alt="Gear Steam Compressor T2"><br>
 
 | Parameter | Value |
 |---|---|
@@ -402,7 +402,7 @@ The Gear Steam Compressor consumes normal steam to produce superheated steam and
 
 ## 10. Ammonia Plant (制氨工厂, AP)
 
-<img src="images/MTEAmmoniaPlant.png" width="400" alt="Ammonia Plant">
+<img src="images/MTEAmmoniaPlant.png" width="300" alt="Ammonia Plant">
 
 | Parameter | Value |
 |---|---|
@@ -451,7 +451,7 @@ Advanced catalysts significantly increase parallel count and shorten reaction ti
 
 ## 11. Reinforced Brick Blast Furnace (加固砖高炉, RBBF)
 
-<img src="images/MTEReinforcedBrickBlastFurnace.png" width="400" alt="Reinforced Brick Blast Furnace">
+<img src="images/MTEReinforcedBrickBlastFurnace.png" width="220" alt="Reinforced Brick Blast Furnace">
 
 | Parameter | Value |
 |---|---|
@@ -492,7 +492,7 @@ The Reinforced Brick Blast Furnace is a single-tier primitive blast furnace that
 
 ## 12. Steam Singularity Entangler (蒸汽奇点纠缠装置, SSE)
 
-> 📷 Image pending: in-game screenshot of the Steam Singularity Entangler
+<img src="images/MTESteamSingularityEntangler.png" width="340" alt="Steam Singularity Entangler">
 
 | Parameter | Value |
 |---|---|
@@ -529,7 +529,7 @@ The Steam Singularity Entangler (SSE) is the starting point of the singularity m
 
 ## 13. Critical Entangled Singularity Stabilizer (临界纠缠奇点稳定装置, CSC)
 
-> 📷 Image pending: in-game screenshot of the Critical Entangled Singularity Stabilizer
+<img src="images/MTECriticalSingularityCompressor.png" width="340" alt="Critical Entangled Singularity Stabilizer">
 
 | Parameter | Value |
 |---|---|
@@ -566,7 +566,7 @@ The Critical Entangled Singularity Stabilizer (CSC) is the higher-tier successor
 
 ## 14. Dense State Steam Manipulator (致密态蒸汽操控装置, DSM)
 
-> 📷 Image pending: in-game screenshot of the Dense State Steam Manipulator
+<img src="images/MTEDenseStateManipulator.png" width="340" alt="Dense State Steam Manipulator">
 
 | Parameter | Value |
 |---|---|

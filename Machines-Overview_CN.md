@@ -25,15 +25,15 @@ GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。
 | 5 | [MTESiemensMartinFurnace](Enhanced-Machines_CN#4-平炉-siemens-martin-furnace) | 平炉 | Siemens-Martin Furnace | 12×19×14 | Enhanced | Steel | 过热蒸汽 | siemensMartinRecipes | 64 |
 | 6 | [MTELargeGeothermalSteamBoiler](Enhanced-Machines_CN#5-大型地热蒸汽锅炉-large-geothermal-steam-boiler) | 大型地热蒸汽锅炉 | Large Geothermal Steam Boiler | 7×8×7 | Enhanced | Bronze/Steel | 产出蒸汽 | geothermalSteamBoilerRecipes | N/A |
 | 7 | [MTEMegaSteamTurbineArray](Enhanced-Machines_CN#6-巨型蒸汽轮机机组-mega-steam-turbine-array) | 巨型蒸汽轮机机组 | Mega Steam Turbine Array | 13×9-25×13 | Enhanced | 12-tier | 7 种 | 无 | N/A |
-| 8 | [MTELargeSolarOverpressureArray](Enhanced-Machines_CN#7-大型太阳能超压阵列-large-solar-overpressure-array) | 大型太阳能超压阵列 | Large Solar Overpressure Array | 13×4×13 | Enhanced | Bronze/Steel/Nickel | 产出蒸汽 | 无 | N/A |
+| 8 | [MTELargeSolarOverpressureArray](Enhanced-Machines_CN#7-大型太阳能超压阵列-large-solar-overpressure-array) | 大型太阳能超压阵列 | Large Solar Overpressure Array | 27×7×30 | Enhanced | Bronze/Steel/Nickel | 产出蒸汽 | 无 | N/A |
 | 9 | [MTEKineticProcessingArray](Enhanced-Machines_CN#8-动力加工阵列-kinetic-processing-array) | 动力加工阵列 | Kinetic Processing Array | 7×5×7 | Enhanced | 12-tier | 过热蒸汽 | 动态 | 公式 |
 | 10 | [MTEGearSteamCompressor](Enhanced-Machines_CN#9-自驱式机械蒸汽压缩机-gear-steam-compressor) | 自驱式机械蒸汽压缩机 | Gear Steam Compressor | 9×5×7 | Enhanced | Bronze/Steel | 消耗普通/产出超热 | gearSteamCompressorRecipes | N/A |
 | 11 | [MTEAmmoniaPlant](Enhanced-Machines_CN#10-制氨工厂-ammonia-plant) | 制氨工厂 | Ammonia Plant | 13×14×10 | Enhanced | Steel | 普通蒸汽 | ammoniaPlantRecipes | 7 级催化剂 |
 | 12 | [MTESteamFluidDrill](Steam-Base-Machines_CN#2-蒸汽流体钻井-steam-fluid-drill) | 蒸汽流体钻井 | Steam Fluid Drill | 5×6×5 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | steamFluidDrillRecipes | N/A |
 | 13 | [MTECrustSteamBorer](Steam-Base-Machines_CN#3-地壳蒸汽掘进机-crust-steam-borer) | 地壳蒸汽掘进机 | Crust Steam Borer | 9×11×9 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | 无 | N/A |
 | 14 | [MTECrustMatterAggregator](Steam-Base-Machines_CN#4-地壳物质聚合器-crust-matter-aggregator) | 地壳物质聚合器 | Crust Matter Aggregator | 26×26×8 | SingularityMachineBase | Steel | 普通/过热/超临界/致密 | 无（跨维度虚空采矿） | N/A |
-| 15 | [MTEVeinSteamPyrolyzer](Steam-Base-Machines_CN#5-地脉蒸汽热解机-vein-steam-pyrolyzer) | 地脉蒸汽热解机 | Vein Steam Pyrolyzer | 5×7×5 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | 无 | N/A |
-| 16 | [MTELargeSteamFurnace](Steam-Base-Machines_CN#6-大型蒸汽熔炉-large-steam-furnace) | 大型蒸汽熔炉 | Large Steam Furnace | 3×5×5 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | furnaceRecipes | 24/48 |
+| 15 | [MTEVeinSteamPyrolyzer](Steam-Base-Machines_CN#5-地脉蒸汽热解机-vein-steam-pyrolyzer) | 地脉蒸汽热解机 | Vein Steam Pyrolyzer | 7×7×7 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | 无 | N/A |
+| 16 | [MTELargeSteamFurnace](Steam-Base-Machines_CN#6-大型蒸汽熔炉-large-steam-furnace) | 大型蒸汽熔炉 | Large Steam Furnace | 5×5×5 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | furnaceRecipes | 24/48 |
 | 17 | [MTEAirCompressor](Steam-Base-Machines_CN#7-空气压缩机-air-compressor) | 空气压缩机 | Air Compressor | 5×4×3 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | airCompressorRecipes | 1/4 |
 | 18 | [MTEAtmosphericCentrifuge](Steam-Base-Machines_CN#8-空气离心机-atmospheric-centrifuge) | 空气离心机 | Atmospheric Centrifuge | 7×4×7 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | atmosphericCentrifugeRecipes | 4/16 |
 | 19 | [MTESteamSingularityEntangler](Enhanced-Machines_CN#12-蒸汽奇点纠缠装置-steam-singularity-entangler) | 蒸汽奇点纠缠装置 | Steam Singularity Entangler | 24×30×23 | SingularityMachineBase | Steel | 蒸汽/过热/超临界 | steamSingularityEntanglerRecipes | N/A |
@@ -101,6 +101,8 @@ GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。
 - 输入/输出仓：`MTEHatchInput` / `MTEHatchOutput`（含 Multi 变体）
 - 能源仓：`MTEHatchEnergy`（部分 Enhanced 机器）
 - Dynamo 仓：`MTEHatchDynamo` / `MTEHatchDynamoMulti`（涡轮阵列）
+
+<img src="images/MTEAllHatches.png" width="320" alt="仓室类型一览 / All Hatches">
 
 ### 超热蒸汽供给
 

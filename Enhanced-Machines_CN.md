@@ -25,7 +25,7 @@
 
 ## 1. 蒸汽枢纽阵列 (Steam Hub Array, SHA)
 
-<img src="images/MTESteamHubArray.png" width="400" alt="蒸汽枢纽阵列">
+<img src="images/MTESteamHubArray-T1.png" width="200" alt="蒸汽枢纽阵列 T1 / Steam Hub Array T1"><img src="images/MTESteamHubArray-T2.png" width="200" alt="蒸汽枢纽阵列 T2 / Steam Hub Array T2"><img src="images/MTESteamHubArray-T3.png" width="200" alt="蒸汽枢纽阵列 T3 / Steam Hub Array T3"><br>
 
 | 参数 | 数值 |
 |---|---|
@@ -63,7 +63,7 @@
 
 ## 2. 蓄水枢纽阵列 (Water Hub Array, WHA)
 
-<img src="images/MTEWaterHubArray.png" width="400" alt="蓄水枢纽阵列">
+<img src="images/MTEWaterHubArray-T1.png" width="220" alt="蓄水枢纽阵列 T1 / Water Hub Array T1"><img src="images/MTEWaterHubArray-T2.png" width="220" alt="蓄水枢纽阵列 T2 / Water Hub Array T2"><br>
 
 | 参数 | 数值 |
 |---|---|
@@ -98,7 +98,7 @@
 
 ## 3. 大型焦炉 (Large Coke Oven, LCO)
 
-<img src="images/MTELargeCokeOven.png" width="400" alt="大型焦炉">
+<img src="images/MTELargeCokeOven-T1.png" width="220" alt="大型焦炉 T1 / Large Coke Oven T1"><img src="images/MTELargeCokeOven-T2.png" width="220" alt="大型焦炉 T2 / Large Coke Oven T2"><br>
 
 | 参数 | 数值 |
 |---|---|
@@ -133,7 +133,7 @@
 
 ## 4. 平炉 (Siemens-Martin Furnace, SMF)
 
-<img src="images/MTESiemensMartinFurnace.png" width="400" alt="平炉">
+<img src="images/MTESiemensMartinFurnace.png" width="300" alt="平炉 / Siemens-Martin Furnace">
 
 | 参数 | 数值 |
 |---|---|
@@ -183,7 +183,7 @@
 
 ## 5. 大型地热蒸汽锅炉 (Large Geothermal Steam Boiler, LGB)
 
-<img src="images/MTELargeGeothermalSteamBoiler.png" width="400" alt="大型地热蒸汽锅炉">
+<img src="images/MTELargeGeothermalSteamBoiler-T1.png" width="220" alt="大型地热蒸汽锅炉 T1 / Large Geothermal Steam Boiler T1"><img src="images/MTELargeGeothermalSteamBoiler-T2.png" width="220" alt="大型地热蒸汽锅炉 T2 / Large Geothermal Steam Boiler T2"><br>
 
 | 参数 | 数值 |
 |---|---|
@@ -229,7 +229,7 @@
 
 ## 6. 巨型蒸汽轮机机组 (Mega Steam Turbine Array, MSTA)
 
-<img src="images/MTEMegaSteamTurbineArray.png" width="400" alt="巨型蒸汽轮机机组">
+<img src="images/MTEMegaSteamTurbineArray-T1.png" width="200" alt="巨型蒸汽轮机机组 T1 / Mega Steam Turbine Array T1"><img src="images/MTEMegaSteamTurbineArray-T3.png" width="200" alt="巨型蒸汽轮机机组 T3 / Mega Steam Turbine Array T3"><img src="images/MTEMegaSteamTurbineArray-T6.png" width="200" alt="巨型蒸汽轮机机组 T6 / Mega Steam Turbine Array T6"><br>
 
 | 参数 | 数值 |
 |---|---|
@@ -279,7 +279,7 @@
 
 ## 7. 大型太阳能超压阵列 (Large Solar Overpressure Array, LSOA)
 
-<img src="images/MTELargeSolarOverpressureArray.png" width="400" alt="大型太阳能超压阵列">
+<img src="images/MTELargeSolarOverpressureArray-T1.png" width="200" alt="大型太阳能超压阵列 T1 / Large Solar Overpressure Array T1"><img src="images/MTELargeSolarOverpressureArray-T2.png" width="200" alt="大型太阳能超压阵列 T2 / Large Solar Overpressure Array T2"><img src="images/MTELargeSolarOverpressureArray-T3.png" width="200" alt="大型太阳能超压阵列 T3 / Large Solar Overpressure Array T3"><br>
 
 | 参数 | 数值 |
 |---|---|
@@ -325,7 +325,7 @@
 
 ## 8. 动力加工阵列 (Kinetic Processing Array, KPA)
 
-<img src="images/MTEKineticProcessingArray.png" width="400" alt="动力加工阵列">
+<img src="images/MTEKineticProcessingArray-T1.png" width="220" alt="动力加工阵列 T1 / Kinetic Processing Array T1"><img src="images/MTEKineticProcessingArray-T5.png" width="220" alt="动力加工阵列 T5 / Kinetic Processing Array T5"><br>
 
 | 参数 | 数值 |
 |---|---|
@@ -370,7 +370,7 @@
 
 ## 9. 自驱式机械蒸汽压缩机 (Gear Steam Compressor, GSC)
 
-<img src="images/MTEGearSteamCompressor.png" width="400" alt="自驱式机械蒸汽压缩机">
+<img src="images/MTEGearSteamCompressor-T1.png" width="220" alt="自驱式机械蒸汽压缩机 T1 / Gear Steam Compressor T1"><img src="images/MTEGearSteamCompressor-T2.png" width="220" alt="自驱式机械蒸汽压缩机 T2 / Gear Steam Compressor T2"><br>
 
 | 参数 | 数值 |
 |---|---|
@@ -402,7 +402,7 @@
 
 ## 10. 制氨工厂 (Ammonia Plant, AP)
 
-<img src="images/MTEAmmoniaPlant.png" width="400" alt="制氨工厂">
+<img src="images/MTEAmmoniaPlant.png" width="300" alt="制氨工厂 / Ammonia Plant">
 
 | 参数 | 数值 |
 |---|---|
@@ -451,7 +451,7 @@
 
 ## 11. 加固砖高炉 (Reinforced Brick Blast Furnace, RBBF)
 
-<img src="images/MTEReinforcedBrickBlastFurnace.png" width="400" alt="加固砖高炉">
+<img src="images/MTEReinforcedBrickBlastFurnace.png" width="220" alt="加固砖高炉 / Reinforced Brick Blast Furnace">
 
 | 参数 | 数值 |
 |---|---|
@@ -492,7 +492,7 @@
 
 ## 12. 蒸汽奇点纠缠装置 (Steam Singularity Entangler, SSE)
 
-> 📷 图片待配：蒸汽奇点纠缠装置游戏内截图
+<img src="images/MTESteamSingularityEntangler.png" width="340" alt="蒸汽奇点纠缠装置 / Steam Singularity Entangler">
 
 | 参数 | 数值 |
 |---|---|
@@ -529,7 +529,7 @@
 
 ## 13. 临界纠缠奇点稳定装置 (Critical Entangled Singularity Stabilizer, CSC)
 
-> 📷 图片待配：临界纠缠奇点稳定装置游戏内截图
+<img src="images/MTECriticalSingularityCompressor.png" width="340" alt="临界纠缠奇点稳定装置 / Critical Entangled Singularity Stabilizer">
 
 | 参数 | 数值 |
 |---|---|
@@ -566,7 +566,7 @@
 
 ## 14. 致密态蒸汽操控装置 (Dense State Steam Manipulator, DSM)
 
-> 📷 图片待配：致密态蒸汽操控装置游戏内截图
+<img src="images/MTEDenseStateManipulator.png" width="340" alt="致密态蒸汽操控装置 / Dense State Steam Manipulator">
 
 | 参数 | 数值 |
 |---|---|

@@ -52,6 +52,10 @@ The table below lists the core parameters of the six node types in GTSR.
 | `MTESingularityMinerNode` | 奇点采矿节点 | Singularity Miner Node | Singularity Drilling Hub | — | — | — | 1 |
 | `MTESingularityDrillingNode` | 奇点钻井节点 | Singularity Drilling Node | Singularity Drilling Hub | — | — | — | 1 |
 
+<img src="images/MTECacheNodes.png" width="300" alt="Cache Nodes">
+
+<img src="images/MTERemoteWorkerNodes.png" width="300" alt="Remote Worker Nodes">
+
 > ℹ️ **Note:** Cache nodes are digital tanks; they can store and auto-output independently without binding to a hub.
 
 ---
@@ -106,8 +110,6 @@ The **Hub Terminal** is a handheld remote management device (added in v1.8.2), c
 
 ![Cache Hub Status Terminal](images/HubTerminalCacheStatus.png)
 
-(Image pending: this image exists only in the README/ directory; missing from plan/wiki/images/)
-
 Lists all bound cache nodes, one row per node: node icon, custom name (default name if unnamed), coordinates + dimension, fluid type, storage/capacity (K/M/G formatted, 2 decimals).
 
 Three 16×16 icon buttons on the right of each row (hover for tooltips):
@@ -125,8 +127,6 @@ Each row also has a rename text field + confirm button (≤24 chars, trimmed ser
 ### 5.2 Drilling Hub Status Terminal (Singularity Drilling Hub)
 
 ![Drilling Hub Status Terminal](images/HubTerminalDrillingStatus.png)
-
-(Image pending: this image exists only in the README/ directory; missing from plan/wiki/images/)
 
 Lists all bound miner/drilling nodes: icon, custom name, tier (Mk1~4), status (running/idle/stopped), coordinates + dimension.
 

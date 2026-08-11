@@ -20,7 +20,7 @@
 
 ## 1. 奇点钻井枢纽 (Singularity Drilling Hub, SDH)
 
-<img src="images/MTESingularityDrillingHub.png" width="400" alt="奇点钻井枢纽 / Singularity Drilling Hub">
+<img src="images/MTESingularityDrillingHub.png" width="300" alt="奇点钻井枢纽 / Singularity Drilling Hub">
 
 | 参数 | 数值 |
 |---|---|
@@ -56,7 +56,7 @@
 
 ## 2. 蒸汽流体钻井 (Steam Fluid Drill, SFD)
 
-<img src="images/MTESteamFluidDrill.png" width="400" alt="蒸汽流体钻井 / Steam Fluid Drill">
+<img src="images/MTESteamFluidDrill-T1.png" width="220" alt="蒸汽流体钻井 T1 / Steam Fluid Drill T1"><img src="images/MTESteamFluidDrill-T2.png" width="220" alt="蒸汽流体钻井 T2 / Steam Fluid Drill T2"><br>
 
 | 参数 | 数值 |
 |---|---|
@@ -87,7 +87,7 @@
 
 ## 3. 地壳蒸汽掘进机 (Crust Steam Borer, CSB)
 
-<img src="images/MTECrustSteamBorer.png" width="400" alt="地壳蒸汽掘进机 / Crust Steam Borer">
+<img src="images/MTECrustSteamBorer.png" width="280" alt="地壳蒸汽掘进机 / Crust Steam Borer">
 
 | 参数 | 数值 |
 |---|---|
@@ -117,8 +117,7 @@
 
 ## 4. 地壳物质聚合器 (Crust Matter Aggregator, CMA)
 
-<img src="images/MTEVoidCrustSteamBorer.png" width="400" alt="地壳物质聚合器 / Crust Matter Aggregator（旧机占位图）">
-> 📷 图片待配：地壳物质聚合器 CMA 游戏内截图（现图为旧机器占位）
+<img src="images/MTECrustMatterAggregator.png" width="340" alt="地壳物质聚合器 / Crust Matter Aggregator">
 
 | 参数 | 数值 |
 |---|---|
@@ -144,6 +143,8 @@
 | 仓室 | 输入仓/耐压蒸汽仓/输入总线（奇点燃料，可选）；输出总线（必填）；ME 输入仓兼容 |
 | 控制器面板 | OVERLAY_FRONT_ORE_DRILL |
 | 终端 | 手持机器终端（HubTerminal）右击打开配置界面（矿石浏览器/过滤/定向/时运） |
+
+<img src="images/MTECrustMatterAggregatorUI.png" width="320" alt="地壳物质聚合器终端配置界面">
 
 ### 工作机制
 
@@ -173,7 +174,7 @@
 
 ## 5. 地脉蒸汽热解机 (Vein Steam Pyrolyzer, VSP)
 
-<img src="images/MTEVeinSteamPyrolyzer.png" width="400" alt="地脉蒸汽热解机 / Vein Steam Pyrolyzer">
+<img src="images/MTEVeinSteamPyrolyzer-T1.png" width="220" alt="地脉蒸汽热解机 T1 / Vein Steam Pyrolyzer T1"><img src="images/MTEVeinSteamPyrolyzer-T2.png" width="220" alt="地脉蒸汽热解机 T2 / Vein Steam Pyrolyzer T2"><br>
 
 | 参数 | 数值 |
 |---|---|
@@ -204,7 +205,7 @@
 
 ## 6. 大型蒸汽熔炉 (Large Steam Furnace, LSF)
 
-<img src="images/MTELargeSteamFurnace.png" width="400" alt="大型蒸汽熔炉 / Large Steam Furnace">
+<img src="images/MTELargeSteamFurnace-T1.png" width="220" alt="大型蒸汽熔炉 T1 / Large Steam Furnace T1"><img src="images/MTELargeSteamFurnace-T2.png" width="220" alt="大型蒸汽熔炉 T2 / Large Steam Furnace T2"><br>
 
 | 参数 | 数值 |
 |---|---|
@@ -232,7 +233,7 @@
 
 ## 7. 空气压缩机 (Air Compressor, AC)
 
-<img src="images/MTEAirCompressor.png" width="400" alt="空气压缩机 / Air Compressor">
+<img src="images/MTEAirCompressor-T1.png" width="220" alt="空气压缩机 T1 / Air Compressor T1"><img src="images/MTEAirCompressor-T2.png" width="220" alt="空气压缩机 T2 / Air Compressor T2"><br>
 
 | 参数 | 数值 |
 |---|---|
@@ -262,7 +263,7 @@
 
 ## 8. 空气离心机 (Atmospheric Centrifuge, ATC)
 
-<img src="images/MTEAtmosphericCentrifuge.png" width="400" alt="空气离心机 / Atmospheric Centrifuge">
+<img src="images/MTEAtmosphericCentrifuge-T1.png" width="220" alt="空气离心机 T1 / Atmospheric Centrifuge T1"><img src="images/MTEAtmosphericCentrifuge-T2.png" width="220" alt="空气离心机 T2 / Atmospheric Centrifuge T2"><br>
 
 | 参数 | 数值 |
 |---|---|
@@ -297,8 +298,6 @@
 ## 9. 蒸汽奇点压缩机 (Steam Singularity Compressor, SSC)
 
 > 🚫 **已废弃机器（v1.10.28 起）。** 蒸汽奇点压缩机已被更名并拆分为三台新机器，请使用新机器，勿再新建本机。
-
-<img src="images/MTESteamSingularityCompressor.png" width="400" alt="蒸汽奇点压缩机 / Steam Singularity Compressor">
 
 | 参数 | 数值 |
 |---|---|

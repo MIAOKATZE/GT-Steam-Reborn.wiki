@@ -52,6 +52,10 @@ Hub-Node 绑定系统允许玩家将"缓存节点"或"远程工作节点"绑定�
 | `MTESingularityMinerNode` | 奇点采矿节点 | Singularity Miner Node | 奇点钻井枢纽 | — | — | — | 1 |
 | `MTESingularityDrillingNode` | 奇点钻井节点 | Singularity Drilling Node | 奇点钻井枢纽 | — | — | — | 1 |
 
+<img src="images/MTECacheNodes.png" width="300" alt="缓存节点合图 / Cache Nodes">
+
+<img src="images/MTERemoteWorkerNodes.png" width="300" alt="工作节点合图 / Remote Worker Nodes">
+
 > ℹ️ **注意：** 缓存节点是数字储罐，不绑定枢纽也能独立存储和自动输出。
 
 ---
@@ -106,8 +110,6 @@ Hub-Node 绑定系统允许玩家将"缓存节点"或"远程工作节点"绑定�
 
 ![缓存枢纽状态终端](images/HubTerminalCacheStatus.png)
 
-（图片待补：该图片仅存在于 README/ 目录，plan/wiki/images/ 暂缺）
-
 列出全部绑定缓存节点，每节点一行显示：节点图标、自定义名（未命名显示默认名）、坐标+维度、流体类型、储量/容量（K/M/G 千位递进两位小数）。
 
 每行右侧三个 16×16 图标按钮（悬浮显示说明）：
@@ -125,8 +127,6 @@ Hub-Node 绑定系统允许玩家将"缓存节点"或"远程工作节点"绑定�
 ### 5.2 钻井枢纽状态终端（奇点钻井枢纽）
 
 ![钻井枢纽状态终端](images/HubTerminalDrillingStatus.png)
-
-（图片待补：该图片仅存在于 README/ 目录，plan/wiki/images/ 暂缺）
 
 列出全部绑定采矿/钻井节点，每节点显示：图标、自定义名、等级（Mk1~4）、状态（运行中/待机/已停止）、坐标+维度。
 
