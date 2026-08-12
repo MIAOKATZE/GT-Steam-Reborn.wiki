@@ -31,7 +31,7 @@ Back to [Machines Overview](Machines-Overview_EN).
 |---|---|
 | MetaTileEntityID | STEAM_HUB_ARRAY (6) |
 | Class Name | MTESteamHubArray |
-| Structure Size | 9×9×3-32 (CAP+BASE+1-30 STACK, total height 3~32 layers) |
+| Structure Size | 9×32×9 (variable height 3~32: CAP+BASE+1-30 STACK, total height 3~32 layers) |
 | Tier | 3-tier: Bronze(1) / Steel(2) / TungstenSteel(3) |
 | Steam Type | Normal+Dense+Supercritical (Tier 3 + reinforced chip unlocks any steam fluid) |
 | Auto Output Rate | 20,000,000 L/tick (= 400,000,000 L/s) |
@@ -78,7 +78,7 @@ The Steam Hub Array is the core hub for steam storage and distribution, supporti
 | Max Total Capacity | 6.91G L (270 reinforced units × 5.12M L × chip ×5) |
 | Accepted Fluids | water / ic2distilledwater |
 | RecipeMap | None |
-| Cross-Dimension | Same-dimension transmission only |
+| Cross-Dimension | Cross-dimension transmission supported |
 | Controller Slot | HubSingularityChip (capacity ×5, enables node binding) |
 | Special | Water buffer node binding consumes 0 singularities |
 
@@ -90,7 +90,7 @@ The Water Hub Array is the storage and distribution center for water/distilled w
 
 **Capacity Multiplier Chip**: Placing a HubSingularityChip in the controller slot multiplies capacity ×5. Max total capacity = 270 reinforced units × 5.12M L × 5 = 6.91G L.
 
-**Transmission Limit**: Only supports same-dimension transmission, not cross-dimension. The transmission rate between hub and nodes is 1,000,000 L/20tick, but the water node's own transmission rate is 8,000 L/s.
+**Transmission Limit**: Cross-dimension transmission is supported. The transmission rate between hub and nodes is 1,000,000 L/20tick, but the water node's own transmission rate is 8,000 L/s.
 
 **Node Binding**: Water buffer node binding consumes 0 singularities, very low cost.
 
@@ -151,7 +151,7 @@ The Large Coke Oven is a self-running coke oven that requires no power supply, u
 | Superheat Decay | 1%/s (falls back to 100% when shut down) |
 | Max Furnace Temperature | 200% |
 | Recipe Time Reduction | After base ×0.75, each 1% extra furnace temperature reduces 0.5%, max 50% |
-| Heat-up Time | ~4,000 ticks (~200 seconds) |
+| Heat-up Time | \~4,000 ticks (\~200 seconds) |
 | RecipeMap | GTSRRecipeMaps.siemensMartinRecipes |
 | Requires Superheated Steam | Yes (accepts ic2superheatedsteam only) |
 | Air Input Hatch | Mega Air Input Hatch or normal Input Hatch (accepts air/nether air) |
@@ -285,11 +285,11 @@ The Mega Steam Turbine Array is GTSR's main power generation machine, supporting
 |---|---|
 | MetaTileEntityID | LARGE_SOLAR_OVERPRESSURE_ARRAY (15) |
 | Class Name | MTELargeSolarOverpressureArray |
-| Structure Size | 27×7×30 (810 blocks footprint) |
-| Tier | 3-tier: Bronze(1) / Steel(2) / Nickel(3) |
+| Structure Size | 30×27×7 (810 blocks footprint) |
+| Tier | 3-tier: Bronze(1) / Steel(2) / Silver(3) |
 | Metal Block Tiers | Gold Block (T1) / Nickel sBlockMetal5:4 (T2) / Silver sBlockMetal6:10 (T3) |
 | Glass | Normal Glass / GT5U Reinforced Glass (sBlockGlass1:10, IC2 alloy glass compatible) |
-| Steam Output Type | Bronze/Steel=Normal / Nickel=Superheated Steam |
+| Steam Output Type | Bronze/Steel=Normal / Silver=Superheated Steam |
 | Base Output | T1=120,000 L/s / T2=180,000 L/s / T3=240,000 L/s |
 | Max Boosted Output | T1=480,000 / T2=720,000 / T3=960,000 L/s (total multiplier ×4.0: base 100% + solar extra up to +200% + overpressure extra up to +100%) |
 | Steam/Water Ratio | 160:1 |
@@ -305,7 +305,7 @@ The Mega Steam Turbine Array is GTSR's main power generation machine, supporting
 
 The Large Solar Overpressure Array uses solar energy to evaporate water and produce steam, an eco-friendly steam source. Requires clear weather, daytime, and sky visibility (no obstruction) to operate.
 
-**Output**: T1 produces 120,000 L/s normal steam, T2 produces 180,000 L/s, and T3 (Nickel) produces 240,000 L/s superheated steam.
+**Output**: T1 produces 120,000 L/s normal steam, T2 produces 180,000 L/s, and T3 (Silver) produces 240,000 L/s superheated steam.
 
 **Solar Boiler Boost**: Place single-block solar boilers in the GUI controller slot to amplify steam output — the Advanced Solar Boiler (HP Solar Boiler) provides +2.0x per full stack of 64, while the Simple Solar Boiler (Bronze Solar Boiler) provides +1.0x per full stack of 64, solar multiplier up to 3.0x (extra +200%).
 
@@ -408,7 +408,7 @@ The Gear Steam Compressor consumes normal steam to produce superheated steam and
 |---|---|
 | MetaTileEntityID | AMMONIA_PLANT (32) |
 | Class Name | MTEAmmoniaPlant |
-| Structure Size | 13×14×10 |
+| Structure Size | 10×14×13 |
 | Tier | Steel only |
 | Preheat Steam Consumption | 8,000 L/s |
 | Preheat Refinery Gas Consumption | 200 L/s |
@@ -507,9 +507,9 @@ The Reinforced Brick Blast Furnace is a single-tier primitive blast furnace that
 | Output | At 100% heat, resets to 0 and produces 1 Steam Entangled Singularity |
 | Steam Devouring | Each cycle devours all steam of the highest grade in input hatches (steam cooling disabled) |
 | RecipeMap | GTSRRecipeMaps.steamSingularityEntanglerRecipes (NEI display only, 3 recipes) |
-| Hatch | Input Hatch / Steam Hatch / Pressure Steam Hatch / Mega Overpressure Steam Input Hatch (ME-compatible) + Output Bus (required) |
+| Hatch | Steam Hatch / Pressure Steam Hatch / Input Hatch / Mega Overpressure Steam Input Hatch (ME-compatible) + Output Bus (required) |
 | Runaway Singularity | White entanglement singularity animation at the structure core (pure visual, no attraction/destruction/absorption; range 9, fx radius 40) |
-| Singularity Fuel | The produced Steam Entangled Singularity can fuel other machines (e.g., 600s each in the Dense State Steam Manipulator) |
+| Singularity Fuel | The produced Steam Entangled Singularity can fuel other machines (e.g., 200s each in the Dense State Steam Manipulator) |
 
 ### Working Mechanism
 
@@ -535,22 +535,22 @@ The Steam Singularity Entangler (SSE) is the starting point of the singularity m
 |---|---|
 | MetaTileEntityID | CRITICAL_SINGULARITY_COMPRESSOR (200) |
 | Class Name | MTECriticalSingularityCompressor (extends MTESingularityMachineBase) |
-| Structure Size | 27×21×27 (Tier 2 structure) |
+| Structure Size | 27×27×21 (Tier 2 structure) |
 | Tier | Tier 2 (reinforced rhodium-plated palladium structure) |
 | Structure Materials | Reinforced Rhodium-Plated Palladium Casing (sBlockCasings8:6, hatch positions), BartWorks Tiered Glass 3 (BW_TieredGlass:3), Rhodium-Plated Palladium Frame (bw.frames:88), etc. |
-| Heat Formula | y = 0.002x/(x+1000), cap 0.2%/cycle; actual heat = steam coefficient × y |
-| Steam Coefficients | 0.5 (Normal) / 1.0 (Superheated) / 2.0 (Supercritical); accepts normal + dense variants (Steam/Dense Steam, Superheated/Dense Superheated, Supercritical/Dense Supercritical) |
+| Heat Formula | y = 0.005x/(x+5000), cap 0.5%/cycle; actual heat = steam coefficient × y |
+| Steam Coefficients | 0.5 (Dense Steam) / 1.0 (Dense Superheated) / 2.0 (Dense Supercritical); accepts dense-state variants only (isDenseSteamOnly) |
 | Heat Decay | 1%/s (when stopped or no steam) |
 | Output | At 100% heat, resets to 0 and produces 1 Critical Steam Entangled Singularity |
 | RecipeMap | GTSRRecipeMaps.criticalSingularityCompressorRecipes (NEI display only, 3 recipes) |
-| Hatch | Input Hatch + Input Bus (required) + Output Bus (required); Output Hatch optional |
+| Hatch | Steam Hatch / Pressure Steam Hatch / Input Hatch / Mega Overpressure Steam Input Hatch + Input Bus (required) + Output Bus (required); Output Hatch optional |
 | Runaway Singularity | Gray entanglement singularity animation at the structure core (rendered whenever the structure is formed, even when stopped; range 9, fx radius 40) |
 
 ### Working Mechanism
 
-The Critical Entangled Singularity Stabilizer (CSC) is the higher-tier machine of the SSE line: it devours higher-grade steam (including dense variants) and produces Critical Steam Entangled Singularities when heat is full.
+The Critical Entangled Singularity Stabilizer (CSC) is the higher-tier machine of the SSE line: it devours higher-grade dense-state steam and produces Critical Steam Entangled Singularities when heat is full.
 
-**Heat Accumulation**: Each 20-tick cycle devours all steam of the highest grade (including dense variants) in the input hatches; heat gain = steam coefficient × 0.002 × x/(x+1000) (x = devoured amount this cycle, L). Steam coefficients: Normal 0.5, Superheated 1.0, Supercritical 2.0 (dense variants share the same grade coefficient). Thanks to the low half-saturation point of only 1,000 L, even small amounts of steam accumulate heat quickly. When multiple grades coexist, only the highest is processed.
+**Heat Accumulation**: Each 20-tick cycle devours all steam of the highest grade (Dense Steam/Dense Superheated/Dense Supercritical) in the input hatches; heat gain = steam coefficient × 0.005 × x/(x+5000) (x = devoured amount this cycle, L). Steam coefficients: Dense Steam 0.5, Dense Superheated 1.0, Dense Supercritical 2.0. The half-saturation point is 5,000 L and heat gain is capped at 0.5%/cycle. When multiple grades coexist, only the highest is processed.
 
 **Heat Decay**: When the machine is stopped or has no steam, heat decays 1% per second.
 
@@ -558,7 +558,7 @@ The Critical Entangled Singularity Stabilizer (CSC) is the higher-tier machine o
 
 **NEI Recipes**: 3 display recipes (Dense Steam/Dense Superheated Steam/Dense Supercritical Steam → Critical Steam Entangled Singularity, eut=0).
 
-**Hatch Requirements**: Input Hatch (steam), Input Bus (requiresInputBus()=true) and Output Bus are all mandatory; Output Hatch is optional.
+**Hatch Requirements**: Steam Hatch / Pressure Steam Hatch / Input Hatch / Mega Overpressure Steam Input Hatch (steam input), Input Bus (requiresInputBus()=true) and Output Bus are all mandatory; Output Hatch is optional.
 
 **Singularity Animation**: The gray entanglement singularity is rendered whenever the structure is formed (overriding the default "only while working" condition) — it also renders while stopped or soft-hammered, and only disappears when the structure is destroyed.
 
@@ -572,16 +572,16 @@ The Critical Entangled Singularity Stabilizer (CSC) is the higher-tier machine o
 |---|---|
 | MetaTileEntityID | DENSE_STATE_MANIPULATOR (201) |
 | Class Name | MTEDenseStateManipulator (extends MTESingularityMachineBase) |
-| Structure Size | 30×11×21 (Tier 2 structure) |
+| Structure Size | 21×30×11 (Tier 2 structure) |
 | Tier | Tier 2 (reinforced rhodium-plated palladium structure) |
 | Structure Materials | Reinforced Rhodium-Plated Palladium Casing (sBlockCasings8:6, hatch positions), BartWorks Tiered Glass 3 (BW_TieredGlass:3), Rhodium-Plated Palladium Frame (bw.frames:88), etc. |
 | Mode | Compress (default) / Decompress, toggled by screwdriver right-click (resets fuel and accumulation on switch) |
 | Compression | 1000:1 — devours normal steam (Steam/Superheated/Supercritical) → outputs the corresponding dense variant (Dense Steam/Dense Superheated/Dense Supercritical) |
 | Decompression | 1:1000 — devours dense steam → outputs the corresponding normal steam |
-| Fuel | Steam Entangled Singularity, 600s each (SINGULARITY_DURATION_TICKS=12000), consumed only when formed and allowed to work |
+| Fuel | Dual type: Normal (Steam Entangled Singularity, 20% output loss) / Critical (Critical Steam Entangled Singularity, no loss), 200s each (SINGULARITY_DURATION_TICKS=4000); countdown continues while off, singularity consumed only while working |
 | Accumulation | Output accumulates as a real number (NBT-persisted), integer parts are output; grade switches convert proportionally by grade ratio |
 | RecipeMap | GTSRRecipeMaps.denseStateManipulatorRecipes (NEI display only, 6 recipes: 3 compress + 3 decompress) |
-| Hatch | Input Hatch + Input Bus (singularity fuel, required) + Output Hatch (required) |
+| Hatch | Steam Hatch / Pressure Steam Hatch / Input Hatch + Input Bus (singularity fuel, required) + Output Hatch (required) |
 | Runaway Singularity | Two locator positions (left white range 14 fx 30 / right gray range 8 fx 10), rendered whenever the structure is formed |
 | Special | Devours all steam in input hatches; no heat system (output unaffected by heat) |
 
@@ -593,11 +593,11 @@ The Dense State Steam Manipulator (DSM) compresses or decompresses between norma
 
 **Decompression Mode**: Toggle with screwdriver right-click. Each cycle devours all dense steam of the highest grade and accumulates normal-steam equivalents at 1:1000, outputting the integer part (e.g., 1 L dense steam → 1000 L steam). Switching modes resets the fuel countdown and accumulated amount.
 
-**Singularity Fuel**: Running consumes Steam Entangled Singularities (from Input Buses), each providing 600s (SINGULARITY_DURATION_TICKS=12000); fuel is decremented and refilled only when the structure is formed and allowed to work — the machine stops when the countdown expires without fuel.
+**Singularity Fuel**: Runs in two singularity modes — Normal mode consumes Steam Entangled Singularities (20% output loss), Critical mode consumes Critical Steam Entangled Singularities (no loss); each provides 200s (SINGULARITY_DURATION_TICKS=4000). The countdown continues while off, but singularities are consumed only while working; the machine stops when the countdown expires without fuel. Outputs smaller than 1 unit accumulate across cycles.
 
 **NEI Recipes**: 6 display recipes (3 compression: 1000 L normal steam → 1 L dense steam; 3 decompression: 1 L dense steam → 1000 L normal steam, eut=0).
 
-**Hatch Requirements**: Input Hatch (steam), Input Bus (singularity fuel) and Output Hatch (steam output) are all mandatory.
+**Hatch Requirements**: Steam Hatch / Pressure Steam Hatch / Input Hatch (steam), Input Bus (singularity fuel) and Output Hatch (steam output) are all mandatory.
 
 **Singularity Animation**: While running, the two runaway singularity locator positions continuously generate runaway singularity animations (left white, right gray; pure visual); they disappear immediately when the machine stops or the structure fails.
 
@@ -607,5 +607,5 @@ The Dense State Steam Manipulator (DSM) compresses or decompresses between norma
 
 ---
 
-**Last verified version: v1.10.57 | Verification date: 2026-08-11**
+**Last verified version: v1.10.61 | Verification date: 2026-08-12**
 

@@ -18,17 +18,17 @@ The table below lists the core parameters of all 22 multiblock machines. Click t
 
 | # | Class Name | Chinese Name | English Name | Size | Base Class | Tier | Steam Type | RecipeMap | Parallel Count |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | [MTESteamHubArray](Enhanced-Machines_EN#1-steam-hub-array) | 蒸汽枢纽阵列 | Steam Hub Array | 9×9×3-5 | Enhanced | Bronze/Steel/TungstenSteel | Normal+Dense+Supercritical | None (Hub type) | N/A |
-| 2 | [MTEWaterHubArray](Enhanced-Machines_EN#2-water-hub-array) | 蓄水枢纽阵列 | Water Hub Array | 7×7×2-4 | Enhanced | Bronze/Steel | N/A (Water) | None | N/A |
+| 1 | [MTESteamHubArray](Enhanced-Machines_EN#1-steam-hub-array) | 蒸汽枢纽阵列 | Steam Hub Array | 9×32×9 (variable height 3~32) | Enhanced | Bronze/Steel/TungstenSteel | Normal+Dense+Supercritical | None (Hub type) | N/A |
+| 2 | [MTEWaterHubArray](Enhanced-Machines_EN#2-water-hub-array) | 蓄水枢纽阵列 | Water Hub Array | 7×7×2-31 | Enhanced | Bronze/Steel | N/A (Water) | None | N/A |
 | 3 | [MTESingularityDrillingHub](Steam-Base-Machines_EN#1-singularity-drilling-hub) | 奇点钻井枢纽 | Singularity Drilling Hub | 12×12×12 | SteamMultiBase | Steel | Superheated Steam only | None | N/A |
 | 4 | [MTELargeCokeOven](Enhanced-Machines_EN#3-large-coke-oven) | 大型焦炉 | Large Coke Oven | 3×7×7 | Enhanced | Bronze/Steel | No power required | largeCokeOvenRecipes | 24/64 |
-| 5 | [MTESiemensMartinFurnace](Enhanced-Machines_EN#4-siemens-martin-furnace) | 平炉 | Siemens-Martin Furnace | 12×19×14 | Enhanced | Steel | Superheated Steam | siemensMartinRecipes | 64 |
+| 5 | [MTESiemensMartinFurnace](Enhanced-Machines_EN#4-siemens-martin-furnace) | 平炉 | Siemens-Martin Furnace | 12×19×14 | Enhanced | Steel | Superheated Steam | siemensMartinRecipes | 64~128 |
 | 6 | [MTELargeGeothermalSteamBoiler](Enhanced-Machines_EN#5-large-geothermal-steam-boiler) | 大型地热蒸汽锅炉 | Large Geothermal Steam Boiler | 7×8×7 | Enhanced | Bronze/Steel | Produces steam | geothermalSteamBoilerRecipes | N/A |
 | 7 | [MTEMegaSteamTurbineArray](Enhanced-Machines_EN#6-mega-steam-turbine-array) | 巨型蒸汽轮机机组 | Mega Steam Turbine Array | 13×9-25×13 | Enhanced | 12-tier | 7 types | None | N/A |
-| 8 | [MTELargeSolarOverpressureArray](Enhanced-Machines_EN#7-large-solar-overpressure-array) | 大型太阳能超压阵列 | Large Solar Overpressure Array | 27×7×30 | Enhanced | Bronze/Steel/Nickel | Produces steam | None | N/A |
+| 8 | [MTELargeSolarOverpressureArray](Enhanced-Machines_EN#7-large-solar-overpressure-array) | 大型太阳能超压阵列 | Large Solar Overpressure Array | 30×27×7 | Enhanced | Bronze/Steel/Silver | Produces steam | None | N/A |
 | 9 | [MTEKineticProcessingArray](Enhanced-Machines_EN#8-kinetic-processing-array) | 动力加工阵列 | Kinetic Processing Array | 7×5×7 | Enhanced | 12-tier | Superheated Steam | Dynamic | Formula |
 | 10 | [MTEGearSteamCompressor](Enhanced-Machines_EN#9-gear-steam-compressor) | 自驱式机械蒸汽压缩机 | Gear Steam Compressor | 9×5×7 | Enhanced | Bronze/Steel | Consumes Normal/Produces Superheated | gearSteamCompressorRecipes | N/A |
-| 11 | [MTEAmmoniaPlant](Enhanced-Machines_EN#10-ammonia-plant) | 制氨工厂 | Ammonia Plant | 13×14×10 | Enhanced | Steel | Normal Steam | ammoniaPlantRecipes | 7-level catalyst |
+| 11 | [MTEAmmoniaPlant](Enhanced-Machines_EN#10-ammonia-plant) | 制氨工厂 | Ammonia Plant | 10×14×13 | Enhanced | Steel | Normal Steam | ammoniaPlantRecipes | 7-level catalyst |
 | 12 | [MTESteamFluidDrill](Steam-Base-Machines_EN#2-steam-fluid-drill) | 蒸汽流体钻井 | Steam Fluid Drill | 5×6×5 | SteamMultiBase | Bronze/Steel | Normal Steam | steamFluidDrillRecipes | N/A |
 | 13 | [MTECrustSteamBorer](Steam-Base-Machines_EN#3-crust-steam-borer) | 地壳蒸汽掘进机 | Crust Steam Borer | 9×11×9 | SteamMultiBase | Bronze/Steel | Normal Steam | None | N/A |
 | 14 | [MTECrustMatterAggregator](Steam-Base-Machines_EN#4-crust-matter-aggregator) | 地壳物质聚合器 | Crust Matter Aggregator | 26×26×8 | SingularityMachineBase | Steel | Normal/Superheated/Supercritical/Dense | None (cross-dim void mining) | N/A |
@@ -38,7 +38,7 @@ The table below lists the core parameters of all 22 multiblock machines. Click t
 | 18 | [MTEAtmosphericCentrifuge](Steam-Base-Machines_EN#8-atmospheric-centrifuge) | 空气离心机 | Atmospheric Centrifuge | 7×4×7 | SteamMultiBase | Bronze/Steel | Normal Steam | atmosphericCentrifugeRecipes | 4/16 |
 | 19 | [MTESteamSingularityEntangler](Enhanced-Machines_EN#12-steam-singularity-entangler) | 蒸汽奇点纠缠装置 | Steam Singularity Entangler | 24×30×23 | SingularityMachineBase | Steel | Steam/Superheated/Supercritical | steamSingularityEntanglerRecipes | N/A |
 | 20 | [MTEReinforcedBrickBlastFurnace](Enhanced-Machines_EN#11-reinforced-brick-blast-furnace) | 加固砖高炉 | Reinforced Brick Blast Furnace | 3×3×5 | Enhanced | Single-tier | No power required | primitiveBlastRecipes | 1-4 |
-| 21 | [MTECriticalSingularityCompressor](Enhanced-Machines_EN#13-critical-entangled-singularity-stabilizer) | 临界纠缠奇点稳定装置 | Critical Entangled Singularity Stabilizer | 27×27×21 | SingularityMachineBase | Steel | Steam/Dense variants (Tier 2) | criticalSingularityCompressorRecipes | N/A |
+| 21 | [MTECriticalSingularityCompressor](Enhanced-Machines_EN#13-critical-entangled-singularity-stabilizer) | 临界纠缠奇点稳定装置 | Critical Entangled Singularity Stabilizer | 27×27×21 | SingularityMachineBase | Steel | Dense variants only (Tier 2) | criticalSingularityCompressorRecipes | N/A |
 | 22 | [MTEDenseStateManipulator](Enhanced-Machines_EN#14-dense-state-steam-manipulator) | 致密态蒸汽操控装置 | Dense State Steam Manipulator | 21×30×11 | SingularityMachineBase | Steel | Steam/Dense | denseStateManipulatorRecipes | N/A |
 
 ## 3. Classification Description
@@ -48,7 +48,7 @@ The table below lists the core parameters of all 22 multiblock machines. Click t
 Steam consumption multiblock machines that use steam as their primary energy source. Core features:
 
 - **Steam Consumption**: Steam is supplied through steam input hatches, with different machines having different steam consumption rates.
-- **4x Superheated Steam Speed**: When `isHighPressure` is true and superheated steam (`ic2superheatedsteam`) is supplied, work speed increases to 4x.
+- **4x Superheated Steam Speed**: Available at all tiers (Bronze can also get 4x speed). When `isHighPressure` is true and superheated steam (`ic2superheatedsteam`) is supplied, work speed increases to 4x.
 - **Tier Grading**: Most support Bronze(1) / Steel(2) tiers, with a few being Steel only.
 
 Included machines: [Singularity Drilling Hub](Steam-Base-Machines_EN#1-singularity-drilling-hub), [Steam Fluid Drill](Steam-Base-Machines_EN#2-steam-fluid-drill), [Crust Steam Borer](Steam-Base-Machines_EN#3-crust-steam-borer), [Vein Steam Pyrolyzer](Steam-Base-Machines_EN#5-vein-steam-pyrolyzer), [Large Steam Furnace](Steam-Base-Machines_EN#6-large-steam-furnace), [Air Compressor](Steam-Base-Machines_EN#7-air-compressor), [Atmospheric Centrifuge](Steam-Base-Machines_EN#8-atmospheric-centrifuge).
@@ -146,5 +146,5 @@ See [Enhanced Machines (14 machines)](Enhanced-Machines_EN), including:
 
 ---
 
-> Last verified: v1.10.57 | Date: 2026-08-11
+> Last verified: v1.10.61 | Date: 2026-08-12
 

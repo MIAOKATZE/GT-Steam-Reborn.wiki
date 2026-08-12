@@ -33,7 +33,7 @@ Hub-Node 绑定系统允许玩家将"缓存节点"或"远程工作节点"绑定�
 
 | 枢纽 | 中文名 | 英文名 | 尺寸 | 等级 | 接受节点 | 流体类型 | 蒸汽消耗 |
 |---|---|---|---|---|---|---|---|
-| `MTESteamHubArray` | 蒸汽枢纽阵列 (SHA) | Steam Hub Array | 9×9×3-32 | Bronze/Steel/TungstenSteel | 蒸汽/强化蒸汽/超压蒸汽缓存节点 | steam（+致密/超临界，需强化芯片） | 无 |
+| `MTESteamHubArray` | 蒸汽枢纽阵列 (SHA) | Steam Hub Array | 9×32×9（可变高 3~32） | Bronze/Steel/TungstenSteel | 蒸汽/强化蒸汽/超压蒸汽缓存节点 | steam（+致密/超临界，需强化芯片） | 无 |
 | `MTEWaterHubArray` | 蓄水枢纽阵列 (WHA) | Water Hub Array | 7×7×2-31 | Bronze/Steel | 水缓存节点 | water, ic2distilledwater | 无 |
 | `MTESingularityDrillingHub` | 奇点钻井枢纽 (SDH) | Singularity Drilling Hub | 12×12×12 | Steel（仅） | 奇点采矿/钻井节点 | 无（驱动型） | 8000 + 节点等级消耗 L/s 超热蒸汽 |
 
@@ -164,7 +164,7 @@ Hub-Node 绑定系统允许玩家将"缓存节点"或"远程工作节点"绑定�
 
 ### 6.2 水枢纽
 
-- **仅同维度**：`if (node.dimensionId != dimId) continue;`
+- **支持跨维度**：与蒸汽枢纽一致，水枢纽节点可跨维度传输
 - 传输频率：每 20 tick
 - 自动输出速率：1,280,000 L/s
 
@@ -346,4 +346,4 @@ Hub-Node 绑定系统允许玩家将"缓存节点"或"远程工作节点"绑定�
 
 [返回首页](Home) | [English](Hub-System_EN)
 
-> 最后核对版本: v1.10.57 | 核对日期: 2026-08-11
+> 最后核对版本: v1.10.61 | 核对日期: 2026-08-12

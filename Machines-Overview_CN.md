@@ -18,17 +18,17 @@ GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。
 
 | # | 类名 | 中文名 | 英文名 | 尺寸 | 基类 | Tier | 蒸汽类型 | RecipeMap | 并行数 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | [MTESteamHubArray](Enhanced-Machines_CN#1-蒸汽枢纽阵列-steam-hub-array) | 蒸汽枢纽阵列 | Steam Hub Array | 9×9×3-5 | Enhanced | Bronze/Steel/TungstenSteel | 普通+致密+超临界 | 无（枢纽型） | N/A |
-| 2 | [MTEWaterHubArray](Enhanced-Machines_CN#2-蓄水枢纽阵列-water-hub-array) | 蓄水枢纽阵列 | Water Hub Array | 7×7×2-4 | Enhanced | Bronze/Steel | N/A（水） | 无 | N/A |
+| 1 | [MTESteamHubArray](Enhanced-Machines_CN#1-蒸汽枢纽阵列-steam-hub-array) | 蒸汽枢纽阵列 | Steam Hub Array | 9×32×9（可变高 3~32） | Enhanced | Bronze/Steel/TungstenSteel | 普通+致密+超临界 | 无（枢纽型） | N/A |
+| 2 | [MTEWaterHubArray](Enhanced-Machines_CN#2-蓄水枢纽阵列-water-hub-array) | 蓄水枢纽阵列 | Water Hub Array | 7×7×2-31 | Enhanced | Bronze/Steel | N/A（水） | 无 | N/A |
 | 3 | [MTESingularityDrillingHub](Steam-Base-Machines_CN#1-奇点钻井枢纽-singularity-drilling-hub) | 奇点钻井枢纽 | Singularity Drilling Hub | 12×12×12 | SteamMultiBase | Steel | 仅过热蒸汽 | 无 | N/A |
 | 4 | [MTELargeCokeOven](Enhanced-Machines_CN#3-大型焦炉-large-coke-oven) | 大型焦炉 | Large Coke Oven | 3×7×7 | Enhanced | Bronze/Steel | 无需供能 | largeCokeOvenRecipes | 24/64 |
-| 5 | [MTESiemensMartinFurnace](Enhanced-Machines_CN#4-平炉-siemens-martin-furnace) | 平炉 | Siemens-Martin Furnace | 12×19×14 | Enhanced | Steel | 过热蒸汽 | siemensMartinRecipes | 64 |
+| 5 | [MTESiemensMartinFurnace](Enhanced-Machines_CN#4-平炉-siemens-martin-furnace) | 平炉 | Siemens-Martin Furnace | 12×19×14 | Enhanced | Steel | 过热蒸汽 | siemensMartinRecipes | 64~128 |
 | 6 | [MTELargeGeothermalSteamBoiler](Enhanced-Machines_CN#5-大型地热蒸汽锅炉-large-geothermal-steam-boiler) | 大型地热蒸汽锅炉 | Large Geothermal Steam Boiler | 7×8×7 | Enhanced | Bronze/Steel | 产出蒸汽 | geothermalSteamBoilerRecipes | N/A |
 | 7 | [MTEMegaSteamTurbineArray](Enhanced-Machines_CN#6-巨型蒸汽轮机机组-mega-steam-turbine-array) | 巨型蒸汽轮机机组 | Mega Steam Turbine Array | 13×9-25×13 | Enhanced | 12-tier | 7 种 | 无 | N/A |
-| 8 | [MTELargeSolarOverpressureArray](Enhanced-Machines_CN#7-大型太阳能超压阵列-large-solar-overpressure-array) | 大型太阳能超压阵列 | Large Solar Overpressure Array | 27×7×30 | Enhanced | Bronze/Steel/Nickel | 产出蒸汽 | 无 | N/A |
+| 8 | [MTELargeSolarOverpressureArray](Enhanced-Machines_CN#7-大型太阳能超压阵列-large-solar-overpressure-array) | 大型太阳能超压阵列 | Large Solar Overpressure Array | 30×27×7 | Enhanced | Bronze/Steel/Silver | 产出蒸汽 | 无 | N/A |
 | 9 | [MTEKineticProcessingArray](Enhanced-Machines_CN#8-动力加工阵列-kinetic-processing-array) | 动力加工阵列 | Kinetic Processing Array | 7×5×7 | Enhanced | 12-tier | 过热蒸汽 | 动态 | 公式 |
 | 10 | [MTEGearSteamCompressor](Enhanced-Machines_CN#9-自驱式机械蒸汽压缩机-gear-steam-compressor) | 自驱式机械蒸汽压缩机 | Gear Steam Compressor | 9×5×7 | Enhanced | Bronze/Steel | 消耗普通/产出超热 | gearSteamCompressorRecipes | N/A |
-| 11 | [MTEAmmoniaPlant](Enhanced-Machines_CN#10-制氨工厂-ammonia-plant) | 制氨工厂 | Ammonia Plant | 13×14×10 | Enhanced | Steel | 普通蒸汽 | ammoniaPlantRecipes | 7 级催化剂 |
+| 11 | [MTEAmmoniaPlant](Enhanced-Machines_CN#10-制氨工厂-ammonia-plant) | 制氨工厂 | Ammonia Plant | 10×14×13 | Enhanced | Steel | 普通蒸汽 | ammoniaPlantRecipes | 7 级催化剂 |
 | 12 | [MTESteamFluidDrill](Steam-Base-Machines_CN#2-蒸汽流体钻井-steam-fluid-drill) | 蒸汽流体钻井 | Steam Fluid Drill | 5×6×5 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | steamFluidDrillRecipes | N/A |
 | 13 | [MTECrustSteamBorer](Steam-Base-Machines_CN#3-地壳蒸汽掘进机-crust-steam-borer) | 地壳蒸汽掘进机 | Crust Steam Borer | 9×11×9 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | 无 | N/A |
 | 14 | [MTECrustMatterAggregator](Steam-Base-Machines_CN#4-地壳物质聚合器-crust-matter-aggregator) | 地壳物质聚合器 | Crust Matter Aggregator | 26×26×8 | SingularityMachineBase | Steel | 普通/过热/超临界/致密 | 无（跨维度虚空采矿） | N/A |
@@ -38,7 +38,7 @@ GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。
 | 18 | [MTEAtmosphericCentrifuge](Steam-Base-Machines_CN#8-空气离心机-atmospheric-centrifuge) | 空气离心机 | Atmospheric Centrifuge | 7×4×7 | SteamMultiBase | Bronze/Steel | 普通蒸汽 | atmosphericCentrifugeRecipes | 4/16 |
 | 19 | [MTESteamSingularityEntangler](Enhanced-Machines_CN#12-蒸汽奇点纠缠装置-steam-singularity-entangler) | 蒸汽奇点纠缠装置 | Steam Singularity Entangler | 24×30×23 | SingularityMachineBase | Steel | 蒸汽/过热/超临界 | steamSingularityEntanglerRecipes | N/A |
 | 20 | [MTEReinforcedBrickBlastFurnace](Enhanced-Machines_CN#11-加固砖高炉-reinforced-brick-blast-furnace) | 加固砖高炉 | Reinforced Brick Blast Furnace | 3×3×5 | Enhanced | 单级 | 无需供能 | primitiveBlastRecipes | 1-4 |
-| 21 | [MTECriticalSingularityCompressor](Enhanced-Machines_CN#13-临界纠缠奇点稳定装置-critical-entangled-singularity-stabilizer) | 临界纠缠奇点稳定装置 | Critical Entangled Singularity Stabilizer | 27×27×21 | SingularityMachineBase | Steel | 蒸汽/致密变体（等级2） | criticalSingularityCompressorRecipes | N/A |
+| 21 | [MTECriticalSingularityCompressor](Enhanced-Machines_CN#13-临界纠缠奇点稳定装置-critical-entangled-singularity-stabilizer) | 临界纠缠奇点稳定装置 | Critical Entangled Singularity Stabilizer | 27×27×21 | SingularityMachineBase | Steel | 仅致密变体（等级2） | criticalSingularityCompressorRecipes | N/A |
 | 22 | [MTEDenseStateManipulator](Enhanced-Machines_CN#14-致密态蒸汽操控装置-dense-state-steam-manipulator) | 致密态蒸汽操控装置 | Dense State Steam Manipulator | 21×30×11 | SingularityMachineBase | Steel | 蒸汽/致密 | denseStateManipulatorRecipes | N/A |
 
 ## 3. 分类说明
@@ -48,7 +48,7 @@ GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。
 蒸汽消耗型多方块机器，以蒸汽为主要能源。核心特性：
 
 - **蒸汽消耗**：通过蒸汽输入仓供给蒸汽，不同机器有不同的蒸汽消耗速率。
-- **过热蒸汽 4 倍速**：当 `isHighPressure` 为 true 且供给过热蒸汽（`ic2superheatedsteam`）时，工作速度提升至 4 倍。
+- **过热蒸汽 4 倍速**：全等级可用（青铜级也可过热 4 倍速）。当 `isHighPressure` 为 true 且供给过热蒸汽（`ic2superheatedsteam`）时，工作速度提升至 4 倍。
 - **Tier 分级**：多数支持 Bronze(1) / Steel(2) 两档，少数仅 Steel。
 
 包含机器：[奇点钻井枢纽](Steam-Base-Machines_CN#1-奇点钻井枢纽-singularity-drilling-hub)、[蒸汽流体钻井](Steam-Base-Machines_CN#2-蒸汽流体钻井-steam-fluid-drill)、[地壳蒸汽掘进机](Steam-Base-Machines_CN#3-地壳蒸汽掘进机-crust-steam-borer)、[地脉蒸汽热解机](Steam-Base-Machines_CN#5-地脉蒸汽热解机-vein-steam-pyrolyzer)、[大型蒸汽熔炉](Steam-Base-Machines_CN#6-大型蒸汽熔炉-large-steam-furnace)、[空气压缩机](Steam-Base-Machines_CN#7-空气压缩机-air-compressor)、[空气离心机](Steam-Base-Machines_CN#8-空气离心机-atmospheric-centrifuge)。
@@ -146,5 +146,5 @@ GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。
 
 ---
 
-> 最后核对版本: v1.10.57 | 核对日期: 2026-08-11
+> 最后核对版本: v1.10.61 | 核对日期: 2026-08-12
 

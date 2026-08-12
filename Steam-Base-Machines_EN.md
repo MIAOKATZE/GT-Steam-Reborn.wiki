@@ -64,7 +64,7 @@ The Singularity Drilling Hub is the core hub that drives remote mining/drilling 
 | Structure Size | 5×6×5 |
 | Tier | Bronze(1) / Steel(2) |
 | Steam Consumption | Water/Distilled Water mode 1,000 L/s; Brine/Lava mode 4,000 L/s |
-| Superheated Acceleration | Supported, 4x speed (isHighPressure = mSetTier >= 2) |
+| Superheated Acceleration | Supported, 4x speed (all tiers, Bronze included) |
 | Output Mode | Water (200-2000/200-8000 L) / Distilled Water (×0.2) / Brine (×0.1) / Lava (×0.005, Nether ×0.05, Steel only) |
 | Efficiency Growth | Bronze +33/tick / Steel +3/tick |
 | RecipeMap | GTSRRecipeMaps.steamFluidDrillRecipes (for NEI display, does not query recipes) |
@@ -80,7 +80,7 @@ The Steam Fluid Drill is used to extract underground fluids (water, distilled wa
 
 **Lava Mode**: Available only for Steel, with a very low output coefficient (×0.005 in other dimensions, ×0.05 in the Nether), requiring large amounts of steam (4,000 L/s).
 
-**Superheated Acceleration**: When supplied with superheated steam, work efficiency increases to 4x.
+**Superheated Acceleration**: Available at all tiers (Bronze can also get 4x speed). When supplied with superheated steam, work efficiency increases to 4x.
 
 ---
 
@@ -98,7 +98,7 @@ The Steam Fluid Drill is used to extract underground fluids (water, distilled wa
 | Work Cycle | 500 ticks (25 seconds) |
 | Valid Dimensions | Overworld(0), Nether(-1) |
 | RecipeMap | None (void mining, DropMap random output) |
-| Superheated Acceleration | Supported, 4x speed (125 ticks) |
+| Superheated Acceleration | Supported, 4x speed (all tiers; 125 ticks when overheated) |
 
 ### Working Mechanism
 
@@ -186,7 +186,7 @@ The Crust Matter Aggregator (CMA) is the ultimate upgrade of the Crust Steam Bor
 | Fluid Increment per Operation | Bronze 10,000 mB / Steel 25,000 mB |
 | Chip Range Bonus | None 0 (base 1×1=1 chunk) / T1: +1 (2×2=4 chunks) / T2: +3 (4×4=16 chunks) / T3: +7 (8×8=64 chunks) |
 | RecipeMap | None (operates on UndergroundOil system) |
-| Superheated Acceleration | Supported, 4x speed (isHighPressure = mSetTier >= 2) |
+| Superheated Acceleration | Supported, 4x speed (all tiers, Bronze included) |
 
 ### Working Mechanism
 
@@ -196,7 +196,7 @@ The Vein Steam Pyrolyzer uses steam as energy to reverse-inject into the ground,
 
 **Chip Bonus**: Placing a chip in the controller slot expands the effective range (in chunks). T1 covers 2×2=4 chunks, T2 covers 4×4=16 chunks, T3 covers 8×8=64 chunks.
 
-**Superheated Acceleration**: Only Steel tier (mSetTier >= 2) enables isHighPressure; 4x speed when supplied with superheated steam.
+**Superheated Acceleration**: Available at all tiers (Bronze can also get 4x speed). 4x speed when supplied with superheated steam.
 
 > **Tip:** This is the key machine for solving the underground fluid depletion issue in long-term GTNH archives. Recommended to deploy early.
 
@@ -216,7 +216,7 @@ The Vein Steam Pyrolyzer uses steam as energy to reverse-inject into the ground,
 | EU Discount | Bronze=0.6 (40% reduction) / Steel=0.4 (60% reduction) |
 | Time Modifier | Bronze=1/2.5=0.4 (2.5x speed) / Steel=1/5=0.2 (5x speed) |
 | RecipeMap | RecipeMaps.furnaceRecipes |
-| Superheated Acceleration | Supported, 4x speed (isHighPressure = mSetTier >= 2) |
+| Superheated Acceleration | Supported, 4x speed (all tiers, Bronze included) |
 
 ### Working Mechanism
 
@@ -226,7 +226,7 @@ The Large Steam Furnace is a multiblock enhanced version of the vanilla furnace,
 
 **Energy and Time**: Bronze enjoys 40% EU reduction, 2.5x speed; Steel enjoys 60% EU reduction, 5x speed. Combined with superheated 4x speed, efficiency is extremely high.
 
-**Superheated Acceleration**: Only enabled for Steel tier; 4x speed when supplied with superheated steam.
+**Superheated Acceleration**: Available at all tiers (Bronze can also get 4x speed). 4x speed when supplied with superheated steam.
 
 ---
 
@@ -246,7 +246,7 @@ The Large Steam Furnace is a multiblock enhanced version of the vanilla furnace,
 | Air Output | 800×parallel L/cycle (20 tick) |
 | Output Type | Overworld produces Air, Nether (dim=-1) produces NetherAir |
 | RecipeMap | GTSRRecipeMaps.airCompressorRecipes (does not query recipes, outputs directly) |
-| Superheated Acceleration | Supported, 4x speed (isHighPressure = mSetTier >= 2) |
+| Superheated Acceleration | Supported, 4x speed (all tiers, Bronze included) |
 
 ### Working Mechanism
 
@@ -274,7 +274,7 @@ The Air Compressor consumes steam to compress and produce air fluid. It automati
 | Steam Consumption | 2,000 L/s (normal recipes, 4 parallel × 500) / 80,000 L/s (rare gas recipes, 16 parallel × 5,000) |
 | RecipeMap | GTSRRecipeMaps.atmosphericCentrifugeRecipes (maxIO 9 fluid outputs) |
 | Chip | RareGasSeparationChip (only effective for Steel tier) |
-| Superheated Acceleration | Supported, 4x speed (isHighPressure = mSetTier >= 2) |
+| Superheated Acceleration | Supported, 4x speed (all tiers, Bronze included) |
 
 ### Working Mechanism
 
@@ -286,7 +286,7 @@ The Atmospheric Centrifuge separates air into various gas components and is the 
 - **With Chip**: Only runs rare gas recipes (>3 fluid outputs), 5,000 L/s per parallel (80,000 L/s total at 16 parallel).
 - Installing a chip on Bronze tier has no effect; it always runs normal recipes.
 
-**Superheated Acceleration**: Only enabled for Steel tier; 4x speed when supplied with superheated steam.
+**Superheated Acceleration**: Available at all tiers (Bronze can also get 4x speed). 4x speed when supplied with superheated steam.
 
 **Mega Air Input Hatch**: Can use the Mega Air Input Hatch to input large amounts of air and nether air (100M L capacity, accepts air/nether air only).
 
@@ -298,6 +298,6 @@ The Atmospheric Centrifuge separates air into various gas components and is the 
 
 ---
 
-*Last verified: v1.10.57 | Date: 2026-08-11*
+*Last verified: v1.10.61 | Date: 2026-08-12*
 
 > Note: The MetaTileEntityID column lists current absolute IDs (`BASE 14700 + relative ID + Config.metaIdOffset`, default 0).

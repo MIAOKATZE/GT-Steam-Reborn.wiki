@@ -33,7 +33,7 @@ The table below lists the core parameters of the three hub multiblock machines i
 
 | Hub | Chinese Name | English Name | Size | Tier | Accepted Nodes | Fluid Type | Steam Consumption |
 |---|---|---|---|---|---|---|---|
-| `MTESteamHubArray` | 蒸汽枢纽阵列 | Steam Hub Array (SHA) | 9×9×3-32 | Bronze/Steel/TungstenSteel | Steam/Reinforced/Overpressure Steam Cache Node | steam (+dense/supercritical, requires reinforced chip) | None |
+| `MTESteamHubArray` | 蒸汽枢纽阵列 | Steam Hub Array (SHA) | 9×32×9 (variable height 3~32) | Bronze/Steel/TungstenSteel | Steam/Reinforced/Overpressure Steam Cache Node | steam (+dense/supercritical, requires reinforced chip) | None |
 | `MTEWaterHubArray` | 蓄水枢纽阵列 | Water Hub Array (WHA) | 7×7×2-31 | Bronze/Steel | Water Cache Node | water, ic2distilledwater | None |
 | `MTESingularityDrillingHub` | 奇点钻井枢纽 | Singularity Drilling Hub (SDH) | 12×12×12 | Steel (only) | Singularity Miner/Drilling Node | None (driver type) | 8000 + node tier consumption L/s superheated steam |
 
@@ -164,7 +164,7 @@ Each bound node row in the drilling hub status terminal also provides a **telepo
 
 ### 6.2 Water Hub
 
-- **Same dimension only**: `if (node.dimensionId != dimId) continue;`
+- **Cross-dimensional supported**: Like the steam hub, water hub nodes can transfer cross-dimensionally
 - Transfer frequency: Every 20 ticks
 - Auto output rate: 1,280,000 L/s
 
@@ -346,4 +346,4 @@ Hold a `HubSingularityChip` and right-click any hub to send binding debug info t
 
 [Back to Home](Home) | [中文](Hub-System_CN)
 
-> Last verified: v1.10.57 | Date: 2026-08-11
+> Last verified: v1.10.61 | Date: 2026-08-12
