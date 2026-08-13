@@ -34,8 +34,8 @@ Back to [Machines Overview](Machines-Overview_EN).
 | Structure Size | 9×32×9 (variable height 3~32: CAP+BASE+1-30 STACK, total height 3~32 layers) |
 | Tier | 3-tier: Bronze(1) / Steel(2) / TungstenSteel(3) |
 | Steam Type | Normal+Dense+Supercritical (Tier 3 + reinforced chip unlocks any steam fluid) |
-| Auto Output Rate | 20,000,000 L/tick (= 400,000,000 L/s) |
-| Node Transmission Rate | 1,000,000 L/20tick |
+| Auto Output Rate | 1,000,000 L/tick (= 20,000,000 L/s, true L/s since v1.10.64) |
+| Node Transmission Rate | By node effective interaction rate (since v1.10.61; Steam/Reinforced/Overpressure nodes 2M/8M/64M L per 20tick, reinforced upgraded in v1.10.64) |
 | Storage Unit Capacity | Normal 320M L / Reinforced 1.28G L / Overpressure 20.48G L |
 | Storage Unit Limit | 25 × mStackCount (1-30 layers = 25-750 units) |
 | Max Total Capacity | 307.2T L (750 overpressure units × 20.48G L × reinforced chip ×20) |
@@ -57,7 +57,7 @@ The Steam Hub Array is the core hub for steam storage and distribution, supporti
 
 **Tier 3 Privileges**: ReinforcedHubSingularityChip unlocks capacity ×20, accepts any steam fluid, and allows overpressure node binding.
 
-**Does Not Consume Steam**: The hub itself does not consume steam; it only serves as a storage and transmission center. Every 20tick it transmits 1,000,000 L with bound nodes.
+**Does Not Consume Steam**: The hub itself does not consume steam; it only serves as a storage and transmission center. Every 20tick it transmits with bound nodes at each node's effective interaction rate.
 
 ---
 
@@ -71,8 +71,8 @@ The Steam Hub Array is the core hub for steam storage and distribution, supporti
 | Class Name | MTEWaterHubArray |
 | Structure Size | 7×7×2-31 (BASE+1-30 STACK, total height 2~31 layers) |
 | Tier | 2-tier: Bronze(1) / Steel(2) |
-| Auto Output Rate | 1,280,000 L/tick (= 25,600,000 L/s) |
-| Node Transmission Rate | 1,000,000 L/20tick (note: base transmission, but water node's own rate is 8,000 L/s) |
+| Auto Output Rate | 64,000 L/tick (= 1,280,000 L/s, true L/s since v1.10.64) |
+| Node Transmission Rate | By node effective interaction rate (since v1.10.61; Water Cache Node 64,000 L per 20tick, upgraded in v1.10.64) |
 | Storage Unit Capacity | Normal 1.28M L / Reinforced 5.12M L |
 | Storage Unit Limit | 9 × mStackCount (1-30 layers = 9-270 units) |
 | Max Total Capacity | 6.91G L (270 reinforced units × 5.12M L × chip ×5) |
@@ -90,7 +90,7 @@ The Water Hub Array is the storage and distribution center for water/distilled w
 
 **Capacity Multiplier Chip**: Placing a HubSingularityChip in the controller slot multiplies capacity ×5. Max total capacity = 270 reinforced units × 5.12M L × 5 = 6.91G L.
 
-**Transmission Limit**: Cross-dimension transmission is supported. The transmission rate between hub and nodes is 1,000,000 L/20tick, but the water node's own transmission rate is 8,000 L/s.
+**Transmission Limit**: Cross-dimension transmission is supported. The hub transmits with bound nodes at each node's effective interaction rate (since v1.10.61); the Water Cache Node's base interaction rate is 64,000 L per 20tick (upgraded in v1.10.64).
 
 **Node Binding**: Water buffer node binding consumes 0 singularities, very low cost.
 

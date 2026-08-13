@@ -32,7 +32,7 @@ GTSR defines a total of **11 RecipeMaps**, each bound to one or more multiblock 
 | 2 | `siemensMartinRecipes` | Siemens-Martin Furnace (平炉, SMF) | Iron + Carbon source → Steel | 2 / 2, 0 / 0 |
 | 3 | `ammoniaPlantRecipes` | Ammonia Plant (制氨工厂, AP) | Refinery Gas + Nitrogen → Ammonia | 0 / 2, 2 / 1 |
 | 4 | `airCompressorRecipes` | Air Compressor (空气压缩机, AC) | Produces Air / Nether Air | 0 / 0, 1 / 1 |
-| 5 | `atmosphericCentrifugeRecipes` | Atmospheric Centrifuge (空气离心机, AC) | Separates air into Nitrogen, Oxygen and rare gases | 0 / 0, 1 / 9 |
+| 5 | `atmosphericCentrifugeRecipes` | Atmospheric Centrifuge (大气离心机, AC) | Separates air into Nitrogen, Oxygen and rare gases | 0 / 0, 1 / 9 |
 | 6 | `steamSingularityEntanglerRecipes` | Steam Singularity Entangler (蒸汽奇点纠缠装置, SSE) | Steam / Superheated / Supercritical → Steam Entangled Singularity (3 NEI display recipes) | 0 / 1, 1 / 0 |
 | 7 | `criticalSingularityCompressorRecipes` | Critical Singularity Compressor (临界纠缠奇点稳定装置, CSC) | Dense Steam / Dense Superheated / Dense Supercritical → Critical Steam Entangled Singularity (3 NEI display recipes) | 0 / 1, 1 / 0 |
 | 8 | `denseStateManipulatorRecipes` | Dense State Manipulator (致密态操纵装置, DSM) | Steam ↔ Dense Steam, compress / decompress (6 NEI display recipes) | 0 / 0, 1 / 1 |
@@ -147,7 +147,7 @@ The Air Compressor (AC, 空气压缩机) consumes steam to compress and produce 
 
 ## 6. Atmospheric Centrifuge Recipes (AC)
 
-The Atmospheric Centrifuge (AC, 空气离心机) separates air into various gas components, and is the key machine for obtaining rare gases (Argon, Neon, Krypton, Helium, etc.). It can output up to **9 fluids** simultaneously.
+The Atmospheric Centrifuge (AC, 大气离心机) separates air into various gas components, and is the key machine for obtaining rare gases (Argon, Neon, Krypton, Helium, etc.). It can output up to **9 fluids** simultaneously.
 
 ### Recipe Table
 
@@ -162,8 +162,8 @@ The Atmospheric Centrifuge (AC, 空气离心机) separates air into various gas 
 
 The Atmospheric Centrifuge's chip mechanism is controlled by the `RareGasSeparationChip`:
 
-- **No chip**: Only runs basic recipes (≤ 3 fluid outputs), i.e., recipes #1 and #3. Steam consumption 500 L/s.
-- **With chip**: Only runs rare gas recipes (> 3 fluid outputs), i.e., recipes #2 and #4. Steam consumption 5000 L/s.
+- **No chip**: Only runs basic recipes (≤ 3 fluid outputs), i.e., recipes #1 and #3. Steam consumption scales with parallel × lEUt (100% efficiency base): Bronze 4 parallel × 25 = 2,000 L/s.
+- **With chip**: Only runs rare gas recipes (> 3 fluid outputs), i.e., recipes #2 and #4. Steam consumption scales with parallel × lEUt (100% efficiency base): Steel 16 parallel × 250 = 80,000 L/s.
 - **Bronze tier ignores chip**, always runs basic recipes.
 - **Only Steel tier** (`mSetTier >= 2`) activates the chip.
 
@@ -178,7 +178,7 @@ The Steam Singularity Entangler (SSE, 蒸汽奇点纠缠装置) and its family m
 ### 7.1 Heat Mechanism Description
 
 - **Heat gain**: Each cycle (20 ticks) drains the full amount of the highest-grade steam present; heat gain = steam coefficient x y(x).
-- **Heat formula**: Tier 1 (SSE) y=0.005x/(x+200000) (cap 0.5%/s); Tier 2 (CSC) y=0.002x/(x+1000) (cap 0.2%/s).
+- **Heat formula**: Tier 1 (SSE) y=0.005x/(x+200000) (cap 0.5%/s); Tier 2 (CSC) y=0.005x/(x+5000) (cap 0.5%/s).
 - **Steam coefficients**: Steam/DenseSteam 0.5, Superheated/DenseSuperheated 1, Supercritical/DenseSupercritical 2 (SSE accepts only normal steam variants; CSC additionally accepts dense variants).
 - **Output threshold**: At `100%` (1.0) heat, produces 1 singularity (Steam Entangled Singularity on Tier 1 / Critical Steam Entangled Singularity on Tier 2) and resets heat.
 - **Heat decay**: 1% (0.01) per second whenever the machine is off (incl. soft-hammer shutdown) or starved.
@@ -198,7 +198,7 @@ The Steam Singularity Entangler (SSE) registers `steamSingularityEntanglerRecipe
 
 ### 7.3 CSC (Critical Singularity Compressor) NEI Display Recipes (3)
 
-The Critical Singularity Compressor (CSC, 临界纠缠奇点稳定装置) is a Tier 2 machine registering `criticalSingularityCompressorRecipes` with 3 NEI display recipes for display only. CSC accepts dense steam variants (Dense Steam / Dense Superheated / Dense Supercritical), uses the heat formula y=0.002x/(x+1000) (cap 0.2%/s), and produces a **Critical Steam Entangled Singularity** at 100% heat; the structure requires an input bus and an output bus:
+The Critical Singularity Compressor (CSC, 临界纠缠奇点稳定装置) is a Tier 2 machine registering `criticalSingularityCompressorRecipes` with 3 NEI display recipes for display only. CSC accepts dense steam variants (Dense Steam / Dense Superheated / Dense Supercritical), uses the heat formula y=0.005x/(x+5000) (cap 0.5%/s), and produces a **Critical Steam Entangled Singularity** at 100% heat; the structure requires an input bus and an output bus:
 
 | # | Input (Fluid) | Output (Item) | Processing Time | EU/t | Notes |
 |---|---|---|---|---|---|
@@ -323,6 +323,18 @@ GTSRRecipeLoader implements comprehensive null safety to ensure recipe registrat
 - BC tank dual modId: Tries `"BuildCraft|Factory"` first, then `"BuildCraft:Factory"` on failure.
 
 > ℹ️ **Tip:** All recipe data on this page is verified against source code GTSRRecipeMaps.java and GTSRRecipeLoader.java. If you find data inconsistent with in-game NEI display, please prioritize the in-game NEI display and submit an issue.
+
+### 11.3 Hub Singularity Chip (Workbench Crafting)
+
+The Hub Singularity Chip is crafted at the **workbench** (not the assembler), per `GTSRRecipeLoader.registerChipRecipes()`:
+
+| Recipe Mode | Inputs |
+|---|---|
+| Workbench | 8× `gt.metaitem.01:19305` (outer ring) + 2× any LV circuit (OreDict, middle column) + 1× Steam Entangled Singularity (center) |
+
+Layout: `AAA / BCB / AAA` (A=`gt.metaitem.01:19305`, B=any LV circuit, C=Steam Entangled Singularity).
+
+> Added per code in v1.10.64: the old assembler recipe (singularity ×8 + steel plate ×32 + LV circuit ×8 + steel screw ×64 + LV sensor ×8 + LV emitter ×8) was removed in favor of this workbench recipe.
 
 > ℹ️ **Related Pages:** For GTSR's Hub-Node cross-chunk transfer system, see [Hub-Node System](Hub-System_EN); for Mixin mechanics, see [Mixin Mechanics](Mixin-Mechanics_EN).
 

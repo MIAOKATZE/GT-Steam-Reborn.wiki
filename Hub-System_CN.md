@@ -46,9 +46,9 @@ Hub-Node 绑定系统允许玩家将"缓存节点"或"远程工作节点"绑定�
 | 节点 | 中文名 | 英文名 | 绑定枢纽 | 自身容量 | 自动输出速率 | 枢纽交互速率 | 绑定奇点消耗 |
 |---|---|---|---|---|---|---|---|
 | `MTESteamCacheNode` | 蒸汽缓存节点 | Steam Cache Node | 蒸汽枢纽 | 16,000,000 L | 2,000,000 L/s | 2,000,000 L/s | 0 |
-| `MTEReinforcedSteamCacheNode` | 强化蒸汽缓存节点 | Reinforced Steam Cache Node | 蒸汽枢纽 | 16,000,000 L | 2,000,000 L/s | 2,000,000 L/s | 1 |
+| `MTEReinforcedSteamCacheNode` | 强化蒸汽缓存节点 | Reinforced Steam Cache Node | 蒸汽枢纽 | 64,000,000 L | 8,000,000 L/s | 8,000,000 L/s | 1 |
 | `MTEOverpressureSteamCacheNode` | 超压蒸汽缓存节点 | Overpressure Steam Cache Node | 蒸汽枢纽（需强化芯片+等级3） | 256,000,000 L | 64,000,000 L/s | 64,000,000 L/s | 8 |
-| `MTEWaterCacheNode` | 水缓存节点 | Water Cache Node | 水枢纽 | 128,000 L | 16,000 L/s | 16,000 L/s | 0 |
+| `MTEWaterCacheNode` | 水缓存节点 | Water Cache Node | 水枢纽 | 512,000 L | 64,000 L/s | 64,000 L/s | 0 |
 | `MTESingularityMinerNode` | 奇点采矿节点 | Singularity Miner Node | 奇点钻井枢纽 | — | — | — | 1 |
 | `MTESingularityDrillingNode` | 奇点钻井节点 | Singularity Drilling Node | 奇点钻井枢纽 | — | — | — | 1 |
 
@@ -275,7 +275,7 @@ Hub-Node 绑定系统允许玩家将"缓存节点"或"远程工作节点"绑定�
 
 1. 需要在输入槽放入 IC2 钻管（3 个槽位）
 2. 节点向下钻探至基岩
-3. 到达基岩后，每 8 tick（0.4 秒）抽取一次地下流体
+3. 到达基岩后，每 8 秒（EXTRACTION_INTERVAL × WORK_CYCLE = 160 tick）抽取一次地下流体
 4. 抽取范围：1×1/2×2/4×4/8×8 区块（按等级）
 5. 抽取系数：10.0/12.0/15.0/18.0（按等级）
 6. 流体锁定：首次抽取的流体类型被锁定，后续只抽取同种流体
@@ -287,10 +287,10 @@ Hub-Node 绑定系统允许玩家将"缓存节点"或"远程工作节点"绑定�
 
 | Tier | 提取系数 | chunk范围 | 提取间隔 | 升级奇点消耗 |
 |---|---|---|---|---|
-| 0(基础) | 10.0 | 1×1 | 8 ticks | 0 |
-| 1(强化I) | 12.0 | 2×2 | 8 ticks | 16 |
-| 2(强化II) | 15.0 | 4×4 | 8 ticks | 32 |
-| 3(强化III) | 18.0 | 8×8 | 8 ticks | 64 |
+| 0(基础) | 10.0 | 1×1 | 8 秒 | 0 |
+| 1(强化I) | 12.0 | 2×2 | 8 秒 | 16 |
+| 2(强化II) | 15.0 | 4×4 | 8 秒 | 32 |
+| 3(强化III) | 18.0 | 8×8 | 8 秒 | 64 |
 
 ---
 

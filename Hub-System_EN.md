@@ -46,9 +46,9 @@ The table below lists the core parameters of the six node types in GTSR.
 | Node | Chinese Name | English Name | Bound Hub | Self Capacity | Auto Output Rate | Hub Interaction Rate | Binding Singularity Cost |
 |---|---|---|---|---|---|---|---|
 | `MTESteamCacheNode` | 蒸汽缓存节点 | Steam Cache Node | Steam Hub | 16,000,000 L | 2,000,000 L/s | 2,000,000 L/s | 0 |
-| `MTEReinforcedSteamCacheNode` | 强化蒸汽缓存节点 | Reinforced Steam Cache Node | Steam Hub | 16,000,000 L | 2,000,000 L/s | 2,000,000 L/s | 1 |
+| `MTEReinforcedSteamCacheNode` | 强化蒸汽缓存节点 | Reinforced Steam Cache Node | Steam Hub | 64,000,000 L | 8,000,000 L/s | 8,000,000 L/s | 1 |
 | `MTEOverpressureSteamCacheNode` | 超压蒸汽缓存节点 | Overpressure Steam Cache Node | Steam Hub (requires reinforced chip + tier 3) | 256,000,000 L | 64,000,000 L/s | 64,000,000 L/s | 8 |
-| `MTEWaterCacheNode` | 水缓存节点 | Water Cache Node | Water Hub | 128,000 L | 16,000 L/s | 16,000 L/s | 0 |
+| `MTEWaterCacheNode` | 水缓存节点 | Water Cache Node | Water Hub | 512,000 L | 64,000 L/s | 64,000 L/s | 0 |
 | `MTESingularityMinerNode` | 奇点采矿节点 | Singularity Miner Node | Singularity Drilling Hub | — | — | — | 1 |
 | `MTESingularityDrillingNode` | 奇点钻井节点 | Singularity Drilling Node | Singularity Drilling Hub | — | — | — | 1 |
 
@@ -275,7 +275,7 @@ By tier parameter table:
 
 1. Needs IC2 mining pipe in input slots (3 slots)
 2. Node drills downward to bedrock
-3. After reaching bedrock, extracts underground fluid once every 8 ticks (0.4 seconds)
+3. After reaching bedrock, extracts underground fluid once every 8 seconds (EXTRACTION_INTERVAL × WORK_CYCLE = 160 ticks)
 4. Extraction range: 1×1/2×2/4×4/8×8 chunks (by tier)
 5. Extraction coefficient: 10.0/12.0/15.0/18.0 (by tier)
 6. Fluid lock: The fluid type of the first extraction is locked; only the same fluid is extracted afterwards
@@ -287,10 +287,10 @@ By tier parameter table:
 
 | Tier | Extraction Coefficient | Chunk Range | Extraction Interval | Upgrade Singularity Cost |
 |---|---|---|---|---|
-| 0 (base) | 10.0 | 1×1 | 8 ticks | 0 |
-| 1 (Reinforced I) | 12.0 | 2×2 | 8 ticks | 16 |
-| 2 (Reinforced II) | 15.0 | 4×4 | 8 ticks | 32 |
-| 3 (Reinforced III) | 18.0 | 8×8 | 8 ticks | 64 |
+| 0 (base) | 10.0 | 1×1 | 8 seconds | 0 |
+| 1 (Reinforced I) | 12.0 | 2×2 | 8 seconds | 16 |
+| 2 (Reinforced II) | 15.0 | 4×4 | 8 seconds | 32 |
+| 3 (Reinforced III) | 18.0 | 8×8 | 8 seconds | 64 |
 
 ---
 

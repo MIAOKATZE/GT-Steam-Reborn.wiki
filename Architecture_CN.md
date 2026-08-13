@@ -56,7 +56,7 @@ com.miaokatze.gtsr/
 ├── api/
 │   ├── recipe/                          # RecipeMap 定义
 │   │   ├── GTSRRecipeMaps.java          — 11 个 RecipeMap 定义
-│   │   └── FluidGridFrontend.java       — 空气离心机专用 Frontend
+│   │   └── FluidGridFrontend.java       — 大气离心机专用 Frontend
 │   ├── compat/                          # 上游兼容层
 │   │   ├── GTVersionCompat.java         — GT5U beta-1/beta-2 版本差异兼容
 │   │   ├── SteamCoolingSupport.java     — 冷却产物推送辅助
@@ -203,7 +203,7 @@ MTESteamMultiBlockBase<T> (GT++)
 ├── MTEVeinSteamPyrolyzer        地脉蒸汽热解机 (VSP)
 ├── MTELargeSteamFurnace         大型蒸汽熔炉 (LSF)
 ├── MTEAirCompressor             空气压缩机 (AC)
-├── MTEAtmosphericCentrifuge     空气离心机 (ATC)
+├── MTEAtmosphericCentrifuge     大气离心机 (ATC)
 └── MTESingularityDrillingHub    奇点钻井枢纽 (SDH) [implements IHubArray]
 ```
 
@@ -289,7 +289,7 @@ MetaTileEntity (GregTech)
 | 16 | MTEVeinSteamPyrolyzer | 地脉蒸汽热解机 | Vein Steam Pyrolyzer | VSP | SteamMultiBase | 2 |
 | 17 | MTELargeSteamFurnace | 大型蒸汽熔炉 | Large Steam Furnace | LSF | SteamMultiBase | 2 |
 | 18 | MTEAirCompressor | 空气压缩机 | Air Compressor | AC | SteamMultiBase | 2 |
-| 19 | MTEAtmosphericCentrifuge | 空气离心机 | Atmospheric Centrifuge | ATC | SteamMultiBase | 2 |
+| 19 | MTEAtmosphericCentrifuge | 大气离心机 | Atmospheric Centrifuge | ATC | SteamMultiBase | 2 |
 | 20 | MTECriticalSingularityCompressor | 临界纠缠奇点稳定装置 | Critical Entangled Singularity Stabilizer | CSC | SingularityMachineBase | 2 |
 | 21 | MTEDenseStateManipulator | 致密态蒸汽操控装置 | Dense State Steam Manipulator | DSM | SingularityMachineBase | 2 |
 | 22 | MTESteamSingularityEntangler | 蒸汽奇点纠缠装置 | Steam Singularity Entangler | SSE | SingularityMachineBase | 1 |
@@ -308,7 +308,7 @@ GTSR 定义了 11 个自定义 RecipeMap，均在 `com.miaokatze.gtsr.api.recipe
 | 2 | siemensMartinRecipes | `gtsr.recipe.siemens_martin_furnace` | 2/2, 0/0 | 平炉 |
 | 3 | ammoniaPlantRecipes | `gtsr.recipe.ammonia_plant` | 0/2, 2/1 | 制氨工厂 |
 | 4 | airCompressorRecipes | `gtsr.recipe.air_compressor` | 0/0, 1/1 | 空气压缩机 |
-| 5 | atmosphericCentrifugeRecipes | `gtsr.recipe.atmospheric_centrifuge` | 0/0, 1/9 | 空气离心机 |
+| 5 | atmosphericCentrifugeRecipes | `gtsr.recipe.atmospheric_centrifuge` | 0/0, 1/9 | 大气离心机 |
 | 6 | geothermalSteamBoilerRecipes | `gtsr.recipe.geothermal_steam_boiler` | 0/12, 1/0 | 大型地热蒸汽锅炉 |
 | 7 | steamFluidDrillRecipes | `gtsr.recipe.steam_fluid_drill` | 0/0, 0/1 | 蒸汽流体钻井 |
 | 8 | steamSingularityEntanglerRecipes | `gtsr.recipe.steam_singularity_entangler` | 0/1, 1/0 | 蒸汽奇点纠缠装置（NEI 展示伪合成表） |

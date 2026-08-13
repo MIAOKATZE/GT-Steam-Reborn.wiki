@@ -260,7 +260,7 @@ The Air Compressor consumes steam to compress and produce air fluid. It automati
 
 ---
 
-## 8. Atmospheric Centrifuge (空气离心机, ATC)
+## 8. Atmospheric Centrifuge (大气离心机, ATC)
 
 <img src="images/MTEAtmosphericCentrifuge-T1.png" width="220" alt="Atmospheric Centrifuge T1"><img src="images/MTEAtmosphericCentrifuge-T2.png" width="220" alt="Atmospheric Centrifuge T2"><br>
 

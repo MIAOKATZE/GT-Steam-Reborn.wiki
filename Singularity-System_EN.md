@@ -11,6 +11,7 @@ The Runaway Singularity is a placeable special block entity in GTSR, spawned aut
 5. [Registered Combinations](#5-registered-combinations)
 6. [/gtsr Command](#6-gtsr-command)
 7. [Animation Semantics](#7-animation-semantics)
+8. [Critical Steam Entangled Singularity Drop Explosion](#8-critical-steam-entangled-singularity-drop-explosion)
 
 ---
 
@@ -96,5 +97,21 @@ Spawns a runaway singularity at the sender's position. Requires OP permission le
 - **nullplus**: cancels arcs only — accretion disk particles kept (radius 3 + glow); light sheet/glow kept.
 - **nature**: natural-generation only — does not attract/damage entities; only pulls & breaks dropped items and absorbs blocks; block hardness is position-aware 4 (minable by hand); when mined it triggers explodeNature: TNT visuals, no block destruction, no HP damage, knockback only, dropping 0-1 Steam Entangled Singularity.
 - The no-NBT fallback is an inert finite-lifetime singularity that never destroys surrounding machines.
+
+## 8. Critical Steam Entangled Singularity Drop Explosion
+
+Dropping the Critical Steam Entangled Singularity item triggers a delayed explosion (`SingularityDropExplosion`, independent of the runaway singularity block mechanics):
+
+- **Countdown**: Explodes **3 seconds** after being dropped (`CRITICAL_DELAY_TICKS = 60`); white cloud particles puff every 4 ticks while waiting.
+- **Block destruction**: Power 2.0, i.e. **50% of TNT** (4.0).
+- **Entity damage**: Power 80.0, i.e. **20 times TNT**.
+- **Products**: The explosion spawns **4-12 Steam Entangled Singularities** randomly along its blast radius, each with a random **80-200 tick (4-10 second)** drop-explosion countdown (NBT `gtsrDropDelay`); after the countdown they explode in turn (normal singularity explosion: twice-TNT entity damage, no block destruction, no products).
+- Explosion animation radius 8.0 (twice the 4.0 of a normal singularity drop explosion).
+
+> ⚠️ **Warning:** Never discard a Critical Steam Entangled Singularity — although the explosion guarantees normal singularities, it destroys blocks and heavily damages entities.
+
+---
+
+[Back to Home](Home) | [中文](Singularity-System_CN)
 
 > Last verified: v1.10.57 | Date: 2026-08-11

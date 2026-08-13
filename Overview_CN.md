@@ -19,7 +19,7 @@ GTSR 围绕蒸汽时代扩展提供四大核心功能：
 
 | 功能类别 | 功能描述 | 对应模块 |
 |---|---|---|
-| **蒸汽加工 / Steam Processing** | 7 台继承 `MTESteamMultiBlockBase` 的蒸汽多方块机器，支持青铜/钢双级与过热蒸汽 4 倍速加速。涵盖熔炉、空气压缩机、空气离心机、流体钻井、地壳掘进机、地脉热解机、奇点钻井枢纽等。蒸汽消耗公式 `aSteamVal = (-lEUt × 10000) / max(1000, mEfficiency)`。 | 01 / 02 |
+| **蒸汽加工 / Steam Processing** | 7 台继承 `MTESteamMultiBlockBase` 的蒸汽多方块机器，支持青铜/钢双级与过热蒸汽 4 倍速加速。涵盖熔炉、空气压缩机、大气离心机、流体钻井、地壳掘进机、地脉热解机、奇点钻井枢纽等。蒸汽消耗公式 `aSteamVal = (-lEUt × 10000) / max(1000, mEfficiency)`。 | 01 / 02 |
 | **强化加工 / Enhanced Processing** | 11 台继承 `MTEEnhancedMultiBlockBase` 的高级多方块机器，支持钢级/多级 overclock。涵盖焦炉、平炉、地热锅炉、巨型轮机、太阳能阵列、动力加工阵列、齿轮压缩机、制氨工厂、加固砖高炉、2 个枢纽阵列。 | 01 / 03 |
 | **Hub-Node 系统 / Hub-Node System** | 3 个枢纽 + 6 个节点的跨区块流体传输与远程作业系统。蒸汽/水枢纽支持双向传输（每 20 tick 一次），钻井枢纽消耗过热蒸汽驱动远程采矿/钻井节点。节点通过 `gtsr.hubPos` NBT 绑定枢纽，绑定消耗蒸汽纠缠奇点。 | 04 |
 | **Mixin 增强 / Mixin Enhancements** | 11 个 Mixin 类注入 GT5U/GT++，包括蒸汽多方块核心增强（过热加速、冷却仓支持、双蒸汽消耗）、流体仓蒸汽兼容与自动输入、输入仓/总线 4 状态切换、蒸汽总线自动输出、岩石破碎机配方修正、HatchElement 扩展、统一自动输入调度。 | 06 |

@@ -13,7 +13,7 @@
 5. [地脉蒸汽热解机](#5-地脉蒸汽热解机-vein-steam-pyrolyzer)
 6. [大型蒸汽熔炉](#6-大型蒸汽熔炉-large-steam-furnace)
 7. [空气压缩机](#7-空气压缩机-air-compressor)
-8. [空气离心机](#8-空气离心机-atmospheric-centrifuge)
+8. [大气离心机](#8-大气离心机-atmospheric-centrifuge)
 
 ---
 
@@ -260,9 +260,9 @@
 
 ---
 
-## 8. 空气离心机 (Atmospheric Centrifuge, ATC)
+## 8. 大气离心机 (Atmospheric Centrifuge, ATC)
 
-<img src="images/MTEAtmosphericCentrifuge-T1.png" width="220" alt="空气离心机 T1 / Atmospheric Centrifuge T1"><img src="images/MTEAtmosphericCentrifuge-T2.png" width="220" alt="空气离心机 T2 / Atmospheric Centrifuge T2"><br>
+<img src="images/MTEAtmosphericCentrifuge-T1.png" width="220" alt="大气离心机 T1 / Atmospheric Centrifuge T1"><img src="images/MTEAtmosphericCentrifuge-T2.png" width="220" alt="大气离心机 T2 / Atmospheric Centrifuge T2"><br>
 
 | 参数 | 数值 |
 |---|---|
@@ -278,7 +278,7 @@
 
 ### 工作机制
 
-空气离心机将空气分离为多种气体组分，是获取稀有气体的关键机器。最多可同时输出 9 种流体。
+大气离心机将空气分离为多种气体组分，是获取稀有气体的关键机器。最多可同时输出 9 种流体。
 
 **芯片机制**（RareGasSeparationChip，仅 Steel 生效）：
 

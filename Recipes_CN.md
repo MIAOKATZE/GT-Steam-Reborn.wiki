@@ -11,7 +11,7 @@
 3. [平炉配方](#3-平炉配方-siemens-martin-furnace-smf)
 4. [制氨工厂配方](#4-制氨工厂配方-ammonia-plant-ap)
 5. [空气压缩机配方](#5-空气压缩机配方-air-compressor-ac)
-6. [空气离心机配方](#6-空气离心机配方-atmospheric-centrifuge-ac)
+6. [大气离心机配方](#6-大气离心机配方-atmospheric-centrifuge-ac)
 7. [蒸汽奇点纠缠装置配方](#7-蒸汽奇点纠缠装置配方-steam-singularity-entangler-sse)
 8. [大型地热蒸汽锅炉配方](#8-大型地热蒸汽锅炉配方-large-geothermal-steam-boiler-lgsb)
 9. [蒸汽流体钻井配方](#9-蒸汽流体钻井配方-steam-fluid-drill-sfd)
@@ -32,7 +32,7 @@ GTSR 共定义了 **11 个 RecipeMap**，每个 RecipeMap 绑定到一台或多�
 | 2 | `siemensMartinRecipes` | 平炉 (SMF) | 铁 + 碳源 → 钢 | 2 / 2, 0 / 0 |
 | 3 | `ammoniaPlantRecipes` | 制氨工厂 (AP) | 炼油气 + 氮气 → 氨气 | 0 / 2, 2 / 1 |
 | 4 | `airCompressorRecipes` | 空气压缩机 (AC) | 产出空气 / 下界空气 | 0 / 0, 1 / 1 |
-| 5 | `atmosphericCentrifugeRecipes` | 空气离心机 (AC) | 空气分离为氮、氧及稀有气体 | 0 / 0, 1 / 9 |
+| 5 | `atmosphericCentrifugeRecipes` | 大气离心机 (AC) | 空气分离为氮、氧及稀有气体 | 0 / 0, 1 / 9 |
 | 6 | `steamSingularityEntanglerRecipes` | 蒸汽奇点纠缠装置 (SSE) | 蒸汽 / 过热蒸汽 / 超临界蒸汽 → 蒸汽纠缠奇点（NEI 显示 3 条） | 0 / 1, 1 / 0 |
 | 7 | `criticalSingularityCompressorRecipes` | 临界纠缠奇点稳定装置 (CSC) | 致密蒸汽 / 致密过热 / 致密超临界 → 临界蒸汽纠缠奇点（NEI 显示 3 条） | 0 / 1, 1 / 0 |
 | 8 | `denseStateManipulatorRecipes` | 致密态操纵装置 (DSM) | 蒸汽 ↔ 致密蒸汽，压缩 / 解压（NEI 显示 6 条） | 0 / 0, 1 / 1 |
@@ -47,7 +47,7 @@ GTSR 的 RecipeMap 分为两类：
 - **实际加工配方**（#1~#3）：机器通过 `checkProcessing()` 查询 RecipeMap 并执行实际加工，有真实的输入消耗和产出。
 - **NEI 显示配方**（#4~#11）：机器运行时不查询 RecipeMap，而是按内置逻辑直接产出。RecipeMap 中注册的配方仅用于 NEI 界面展示，方便玩家了解产出内容。
 
-> ℹ️ **注意：** 空气压缩机和空气离心机虽然注册了 NEI 显示配方，但机器实际产出由 Tier（Bronze/Steel）和并行数决定，配方中的数值仅为基准值。
+> ℹ️ **注意：** 空气压缩机和大气离心机虽然注册了 NEI 显示配方，但机器实际产出由 Tier（Bronze/Steel）和并行数决定，配方中的数值仅为基准值。
 
 **自定义 Frontend**：`atmosphericCentrifugeRecipes` 使用 `FluidGridFrontend`，将最多 9 个流体输出以网格布局展示，适配稀有气体分离配方的多流体输出。
 
@@ -145,9 +145,9 @@ GTSR 的 RecipeMap 分为两类：
 
 ---
 
-## 6. 空气离心机配方 (Atmospheric Centrifuge, AC)
+## 6. 大气离心机配方 (Atmospheric Centrifuge, AC)
 
-空气离心机 (AC) 将空气分离为多种气体组分，是获取稀有气体（氩、氖、氪、氦等）的关键机器。最多可同时输出 **9 种流体**。
+大气离心机 (AC) 将空气分离为多种气体组分，是获取稀有气体（氩、氖、氪、氦等）的关键机器。最多可同时输出 **9 种流体**。
 
 ### 配方表
 
@@ -160,10 +160,10 @@ GTSR 的 RecipeMap 分为两类：
 
 ### 6.1 稀有气体分离芯片解锁机制
 
-空气离心机的芯片机制由 `RareGasSeparationChip` 控制：
+大气离心机的芯片机制由 `RareGasSeparationChip` 控制：
 
-- **无芯片**：只运行基础配方（输出 ≤ 3 种流体），即配方 #1 和 #3。蒸汽消耗 500 L/s。
-- **有芯片**：只运行稀有气体配方（输出 > 3 种流体），即配方 #2 和 #4。蒸汽消耗 5000 L/s。
+- **无芯片**：只运行基础配方（输出 ≤ 3 种流体），即配方 #1 和 #3。蒸汽消耗按并行数 × lEUt（效率 100% 基准）：青铜 4 并行 × 25 = 2,000 L/s。
+- **有芯片**：只运行稀有气体配方（输出 > 3 种流体），即配方 #2 和 #4。蒸汽消耗按并行数 × lEUt（效率 100% 基准）：钢级 16 并行 × 250 = 80,000 L/s。
 - **Bronze tier 装芯片无效**，始终运行基础配方。
 - **仅 Steel tier**（`mSetTier >= 2`）芯片才生效。
 
@@ -178,7 +178,7 @@ GTSR 的 RecipeMap 分为两类：
 ### 7.1 热量机制说明
 
 - **热量增量**：每个周期（20 tick）吞噬输入仓中最高等级蒸汽的全部存量，热量增量 = 蒸汽系数 × y(x)。
-- **热量公式**：等级1（SSE）y=0.005x/(x+200000)（上限 0.5%/s）；等级2（CSC）y=0.002x/(x+1000)（上限 0.2%/s）。
+- **热量公式**：等级1（SSE）y=0.005x/(x+200000)（上限 0.5%/s）；等级2（CSC）y=0.005x/(x+5000)（上限 0.5%/s）。
 - **蒸汽系数**：蒸汽/致密蒸汽 0.5、过热/致密过热 1、超临界/致密超临界 2（SSE 仅接受普通蒸汽变体，CSC 额外接受致密变体）。
 - **产出阈值**：热量达到 `100%`（1.0）时产出 1 个奇点（等级1 蒸汽纠缠奇点 / 等级2 临界蒸汽纠缠奇点）并重置热量。
 - **热量衰减**：机器关机（含软锤关闭）或无蒸汽时每秒 `1%`（0.01）。
@@ -198,7 +198,7 @@ GTSR 的 RecipeMap 分为两类：
 
 ### 7.3 CSC（临界纠缠奇点稳定装置）NEI 显示配方（3 条）
 
-临界纠缠奇点稳定装置 (CSC) 为等级2 机器，注册了 `criticalSingularityCompressorRecipes`，共 3 条 NEI 显示配方，仅用于 NEI 展示。CSC 接受致密蒸汽变体（致密蒸汽/致密过热/致密超临界），热量公式 y=0.002x/(x+1000)（上限 0.2%/s），热量 100% 时产出 **临界蒸汽纠缠奇点**；结构需输入总线 + 输出仓：
+临界纠缠奇点稳定装置 (CSC) 为等级2 机器，注册了 `criticalSingularityCompressorRecipes`，共 3 条 NEI 显示配方，仅用于 NEI 展示。CSC 接受致密蒸汽变体（致密蒸汽/致密过热/致密超临界），热量公式 y=0.005x/(x+5000)（上限 0.5%/s），热量 100% 时产出 **临界蒸汽纠缠奇点**；结构需输入总线 + 输出仓：
 
 | # | 输入（流体） | 输出（物品） | 处理时间 | EU/t | 备注 |
 |---|---|---|---|---|---|
@@ -323,6 +323,18 @@ GTSRRecipeLoader 实现了完善的空值防护，确保配方注册不会因依
 - BC 储罐双 modId：先尝试 `"BuildCraft|Factory"`，失败再尝试 `"BuildCraft:Factory"`。
 
 > ℹ️ **提示：** 本页所有配方数据均基于源码 GTSRRecipeMaps.java 和 GTSRRecipeLoader.java 核对。如发现数据与游戏内 NEI 不一致，请优先以游戏内 NEI 显示为准，并提交 issue。
+
+### 11.3 枢纽奇点芯片（工作台合成）
+
+枢纽奇点芯片（Hub Singularity Chip）为**工作台合成**（非组装机），按代码 `GTSRRecipeLoader.registerChipRecipes()`：
+
+| 配方模式 | 输入 |
+|---------|------|
+| 工作台 | 8× `gt.metaitem.01:19305`（外围）+ 2× 任意 LV 电路（OreDict，中列）+ 1× 蒸汽纠缠奇点（中心） |
+
+布局：`AAA / BCB / AAA`（A=`gt.metaitem.01:19305`、B=任意 LV 电路、C=蒸汽纠缠奇点）。
+
+> v1.10.64 按代码补全：原组装机配方（奇点×8 + 钢板×32 + LV电路×8 + 钢螺丝×64 + LV传感器×8 + LV发射器×8）已废弃，改工作台合成。
 
 > ℹ️ **相关页面：** 有关 GTSR 的 Hub-Node 跨区块传输系统，参阅 [Hub-Node 系统](Hub-System_CN)；有关 Mixin 机制，参阅 [Mixin 机制](Mixin-Mechanics_CN)。
 
