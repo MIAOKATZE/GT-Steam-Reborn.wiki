@@ -6,7 +6,7 @@ The Hub-Node binding system is GTSR's core cross-chunk transfer mechanism, allow
 
 1. [System Overview](#1-system-overview)
 2. [Three Hubs Overview](#2-three-hubs-overview)
-3. [Six Nodes Overview](#3-six-nodes-overview)
+3. [Twelve Nodes Overview](#3-twelve-nodes-overview)
 4. [Binding Mechanism](#4-binding-mechanism)
 5. [Hub Terminal Status UI](#5-hub-terminal-status-ui)
 6. [Transfer Mechanism](#6-transfer-mechanism)
@@ -23,7 +23,7 @@ The Hub-Node binding system is GTSR's core cross-chunk transfer mechanism, allow
 
 The Hub-Node binding system allows players to bind "cache nodes" or "remote working nodes" to "hub multiblock machines", enabling cross-chunk and even cross-dimensional fluid transfer and remote operations.
 
-The system consists of three hub types, six node types, and two chip types, covering three major scenarios: steam transfer, water transfer, and remote mining/drilling. This page provides complete documentation of the binding mechanism, transfer mechanism, capacity system, singularity consumption rules, and node operation details.
+The system consists of three hub types, twelve node types (six cache nodes, four singularity compartments, two remote working nodes), and two chip types, covering three major scenarios: steam transfer, universal fluid transfer, and remote mining/drilling. This page provides complete documentation of the binding mechanism, transfer mechanism, capacity system, singularity consumption rules, and node operation details.
 
 ---
 
@@ -33,28 +33,44 @@ The table below lists the core parameters of the three hub multiblock machines i
 
 | Hub | Chinese Name | English Name | Size | Tier | Accepted Nodes | Fluid Type | Steam Consumption |
 |---|---|---|---|---|---|---|---|
-| `MTESteamHubArray` | 蒸汽枢纽阵列 | Steam Hub Array (SHA) | 9×32×9 (variable height 3~32) | Bronze/Steel/TungstenSteel | Steam/Reinforced/Overpressure Steam Cache Node | steam (+dense/supercritical, requires reinforced chip) | None |
-| `MTEWaterHubArray` | 蓄水枢纽阵列 | Water Hub Array (WHA) | 7×7×2-31 | Bronze/Steel | Water Cache Node | water, ic2distilledwater | None |
+| `MTESteamHubArray` | 蒸汽枢纽阵列 | Steam Hub Array (SHA) | 9×32×9 (variable height 3~32) | Bronze/Steel/TungstenSteel | Steam/Reinforced/Overpressure Steam Cache Node + Singularity Steam (Output) Compartment | steam (+dense/supercritical, requires reinforced chip) | None |
+| `MTEWaterHubArray` | 蓄水枢纽阵列 | Water Hub Array (WHA) | 7×7×2-31 | Bronze/Steel/TungstenSteel | Universal Fluid Cache Node family (3) + Singularity Fluid Input/Output Compartment | Any fluid (one fluid type per hub at a time, single-type lock) | None |
 | `MTESingularityDrillingHub` | 奇点钻井枢纽 | Singularity Drilling Hub (SDH) | 12×12×12 | Steel (only) | Singularity Miner/Drilling Node | None (driver type) | 8000 + node tier consumption L/s superheated steam |
 
 ---
 
-## 3. Six Nodes Overview
+## 3. Twelve Nodes Overview
 
-The table below lists the core parameters of the six node types in GTSR.
+The table below lists the core parameters of the twelve node/compartment types in GTSR.
 
-| Node | Chinese Name | English Name | Bound Hub | Self Capacity | Auto Output Rate | Hub Interaction Rate | Binding Singularity Cost |
-|---|---|---|---|---|---|---|---|
-| `MTESteamCacheNode` | 蒸汽缓存节点 | Steam Cache Node | Steam Hub | 16,000,000 L | 2,000,000 L/s | 2,000,000 L/s | 0 |
-| `MTEReinforcedSteamCacheNode` | 强化蒸汽缓存节点 | Reinforced Steam Cache Node | Steam Hub | 64,000,000 L | 8,000,000 L/s | 8,000,000 L/s | 1 |
-| `MTEOverpressureSteamCacheNode` | 超压蒸汽缓存节点 | Overpressure Steam Cache Node | Steam Hub (requires reinforced chip + tier 3) | 256,000,000 L | 64,000,000 L/s | 64,000,000 L/s | 8 |
-| `MTEWaterCacheNode` | 水缓存节点 | Water Cache Node | Water Hub | 512,000 L | 64,000 L/s | 64,000 L/s | 0 |
-| `MTESingularityMinerNode` | 奇点采矿节点 | Singularity Miner Node | Singularity Drilling Hub | — | — | — | 1 |
-| `MTESingularityDrillingNode` | 奇点钻井节点 | Singularity Drilling Node | Singularity Drilling Hub | — | — | — | 1 |
+| Node/Compartment | Chinese Name | English Name | Bound Hub | Direction Mode | Self Capacity | Auto Output Rate | Hub Interaction Rate | Binding Singularity Cost |
+|---|---|---|---|---|---|---|---|---|
+| `MTESteamCacheNode` | 蒸汽缓存节点 | Steam Cache Node | Steam Hub | Switchable | 16,000,000 L | 2,000,000 L/s | 2,000,000 L/s | 0 |
+| `MTEReinforcedSteamCacheNode` | 强化蒸汽缓存节点 | Reinforced Steam Cache Node | Steam Hub | Switchable | 64,000,000 L | 8,000,000 L/s | 8,000,000 L/s | 1 |
+| `MTEOverpressureSteamCacheNode` | 超压蒸汽缓存节点 | Overpressure Steam Cache Node | Steam Hub (requires reinforced chip + tier 3) | Switchable | 256,000,000 L | 64,000,000 L/s | 64,000,000 L/s | 8 |
+| `MTEWaterCacheNode` | 通用流体缓存节点 | Universal Fluid Cache Node | Water Hub | Switchable | 2,000,000 L | 64,000 L/s | 64,000 L/s | 0 |
+| `MTEReinforcedWaterCacheNode` | 耐压通用流体缓存节点 | Reinforced Universal Fluid Cache Node | Water Hub | Switchable | 8,000,000 L | 256,000 L/s | 256,000 L/s | 0 |
+| `MTEOverpressureWaterCacheNode` | 超压通用流体缓存节点 | Overpressure Universal Fluid Cache Node | Water Hub (requires reinforced chip + tier 3) | Switchable | 32,000,000 L | 2,000,000 L/s | 2,000,000 L/s | 0 |
+| `MTESingularitySteamCompartment` | 奇点通用蒸汽仓 | Singularity Steam Compartment | Steam Hub | **Locked: receive from hub** | 8,000,000 L | 8,000,000 L/s | 8,000,000 L/s base × rate tier | 1 |
+| `MTESingularitySteamOutputCompartment` | 奇点通用蒸汽输出仓 | Singularity Steam Output Compartment | Steam Hub | **Locked: send to hub** | 8,000,000 L | 8,000,000 L/s | 8,000,000 L/s base × rate tier | 1 |
+| `MTESingularityFluidInputCompartment` | 奇点输入仓 | Singularity Fluid Input Compartment | Water Hub | **Locked: receive from hub** | 256,000 L | — (no auto-output) | 256,000 L/s base × rate tier | 0 |
+| `MTESingularityFluidOutputCompartment` | 奇点输出仓 | Singularity Fluid Output Compartment | Water Hub | **Locked: send to hub** | 256,000 L | — (no auto-output) | 256,000 L/s base × rate tier | 0 |
+| `MTESingularityMinerNode` | 奇点采矿节点 | Singularity Miner Node | Singularity Drilling Hub | Fixed output | — | — | — | 1 |
+| `MTESingularityDrillingNode` | 奇点钻井节点 | Singularity Drilling Node | Singularity Drilling Hub | Fixed output | — | — | — | 1 |
+
+> ℹ️ **Note:**
+> - The Universal Fluid Cache Node family was water-only in early versions and was renamed when the Water Hub became fluid-agnostic (machine ID unchanged, no save migration needed).
+> - Singularity compartments are **mode-locked** cache compartments: terminal/GUI/right-click cannot switch their direction; right-clicking a bound compartment only unbinds (no mode flip). The singularity steam compartments accept the full steam family (steam/superheated/supercritical/dense); the fluid input/output compartments accept any fluid.
+> - Singularity compartments are **hatch-based** (each extends its pressure-steam/hub hatch counterpart) and **can join the corresponding hub multiblock structure** (accepted by the structure 'C' piece); they have **no GUI**; **pipes cannot inject into them** (canTankBeFilled/acceptsFluid blocked — hub link only). Their effective hub interaction rate = fixed base × transfer rate tier (steam compartments base 8,000,000 L/s, fluid compartments base 256,000 L/s, see §4.5).
+> - **Recipe origin (since v1.10.84)**: the Singularity Steam (Output) Compartment uses a **Reinforced Steam Cache Node** as its base (16 Steam Entangled Singularities + LV Sensor/Emitter ×8 + LV circuits ×16 + triple steel plates ×32, assembler); the Singularity Fluid Input/Output Compartment uses a **Reinforced Universal Fluid Cache Node** as its base (24 singularities + LV Sensor/Emitter ×12 + LV circuits ×24 + pulsating iron plates ×48). Receiving compartments use the LV Sensor, sending compartments the LV Emitter (solder 1144, 3200t, LV).
+> - **Capacity limit tier** (S4): the whole cache node family plus the two receiving compartments (Singularity Steam Compartment, Singularity Fluid Input Compartment) support a 9-step cycle {100, 80, 60, 40, 20, 10, 5, 2, 1}% (see §4.5); send-type compartments are excluded.
+> - Breaking a bound node/compartment drops it with the hub binding retained.
 
 <img src="images/MTECacheNodes.png" width="300" alt="Cache Nodes">
 
 <img src="images/MTERemoteWorkerNodes.png" width="300" alt="Remote Worker Nodes">
+
+Singularity compartment group image (image pending)
 
 > ℹ️ **Note:** Cache nodes are digital tanks; they can store and auto-output independently without binding to a hub.
 
@@ -68,6 +84,8 @@ The table below lists the core parameters of the six node types in GTSR.
 2. Hold the node item and right-click the hub controller
 3. System checks: chip installed? Enough singularities in inventory? → Consumes singularity, writes NBT, hub registers node
 4. First binding defaults to **output mode** (hub → node pushes fluid)
+
+> ℹ️ **Binding maintenance (since v1.10.83)**: after a successful binding, the node/compartment re-registers with its hub idempotently every 600 ticks (30 seconds; retried 20 ticks after a failure); if a hub is demolished and rebuilt at the same position, bindings recover automatically within 30 seconds — no re-binding needed. Hubs without a chip also periodically prune dangling binding records (only fluid transfer itself requires a chip).
 
 ### 4.2 Binding Process (Singularity Drilling Hub)
 
@@ -83,6 +101,8 @@ Right-click the same hub controller to cycle modes:
 - 2nd right-click: switch to **input mode** (node → hub)
 - 3rd right-click: unbind
 
+> ⚠️ **Singularity compartment exception (mode lock):** The four singularity compartments have a permanently fixed direction (compartment = receive from hub, output compartment = send to hub) and do not join the cycle — right-clicking a bound compartment on the hub **only unbinds, no mode flip**; the mode button in the hub terminal status UI (rejected server-side) cannot change their direction either.
+
 > ⚠️ **Warning:** The NBT `output` field semantics is counter-intuitive:
 > - `output=false` → **output mode** (hub → node pushes fluid)
 > - `output=true` → **input mode** (node → hub extracts fluid)
@@ -92,13 +112,25 @@ Right-click the same hub controller to cycle modes:
 - 1st right-click: bind
 - 2nd right-click: unbind (no mode switch)
 
-### 4.5 Transfer Rate Adjustment
+### 4.5 Rate Tier & Capacity Tier Adjustment
 
-Hold the **Hub Terminal** and **right-click the node** (not the hub) to cycle the transfer rate percentage:
+**Transfer rate tier (six cache nodes + four singularity compartments)**: Hold the **Hub Terminal** and **right-click the node/compartment** (not sneaking) to cycle the transfer rate percentage:
 
-`100% → 80% → 60% → 40% → 20% → 10% → 5% → 1% → 0%`
+`100% → 80% → 60% → 40% → 20% → 10% → 5% → 2% → 1% → 0%`
 
-You can also click the node's rate button in the Hub Terminal status UI (see next section).
+You can also click the row's rate button in the Hub Terminal status UI (see next section). For the four singularity compartments, the effective hub interaction rate = fixed base × rate tier (steam compartments base 8,000,000 L/s, fluid compartments base 256,000 L/s).
+
+**Capacity limit tier (S4, six cache nodes + the two receiving compartments)**: **Sneak+right-click with the terminal** on a node/receiving compartment to locally cycle the capacity limit percentage:
+
+`100% → 80% → 60% → 40% → 20% → 10% → 5% → 2% → 1%`
+
+Send-type compartments do not support capacity tiers; sneak+right-clicking them only shows a locked hint. Since v1.10.79, Shift+right-click without holding the terminal no longer triggers any interaction.
+
+- Applies to: the six cache nodes + the Singularity Steam Compartment + the Singularity Fluid Input Compartment; send-type compartments (output-only tank) are excluded.
+- Also cyclable remotely via the capacity button in the Hub Terminal status UI (see next section).
+- The tier persists via NBT (`mCapacityLimitPercent`) in three places (tile save / item NBT / hub registry) and survives relog.
+- **Soft retention of excess**: fluid above a lowered limit is kept in the tank (not destroyed); only new input is rejected.
+- **Direction mode switching paths**: only the mode button in the terminal status UI and right-clicking the hub while holding the node remain (the handheld terminal's sneak+right-click now cycles the capacity tier instead).
 
 ---
 
@@ -112,17 +144,19 @@ The **Hub Terminal** is a handheld remote management device, crafted with 1×Ste
 
 Lists all bound cache nodes, one row per node: node icon, custom name (default name if unnamed), coordinates + dimension, fluid type, storage/capacity (K/M/G formatted, 2 decimals).
 
-Three 16×16 icon buttons on the right of each row (hover for tooltips):
+Five 16×16 icon buttons on the right of each row (hover for tooltips):
 
 | Button | Icon | Function |
 |---|---|---|
-| Rate cycle | Progress icon (tooltip shows current %) | Click to cycle transfer rate tiers |
-| Mode toggle | export (output: node→hub) / import (input: hub→node), switches with state | Click to toggle direction mode |
-| Auto-output | Power on/off icon, switches with state | Toggle node auto fluid output to the front-facing container (decoupled from direction mode) |
+| Rate cycle | Progress icon (tooltip shows current %) | Click to cycle transfer rate tiers (six cache nodes + four singularity compartments; disabled for offline rows) |
+| Capacity cycle | Capacity icon (tooltip shows current %) | Click to cycle capacity limit tiers (cache nodes + the two receiving compartments; disabled for send-type compartments) |
+| Mode toggle | export (output: node→hub) / import (input: hub→node), switches with state | Click to toggle direction mode (singularity compartments are mode-locked, rejected server-side) |
+| Auto-output | Power on/off icon, switches with state | Toggle node auto fluid output to the front-facing container (decoupled from direction mode; compartments have no such mechanic) |
+| Teleport | Locator icon | Teleports the player directly above the corresponding node; consumes 1 Steam Entangled Singularity from your main inventory only after a safe landing spot is confirmed (cross-dimensional supported) |
 
 Each row also has a rename text field + confirm button (≤24 chars, trimmed server-side).
 
-**Handheld shortcuts**: right-click a node with the terminal = cycle rate; sneak+right-click = toggle input/output mode.
+**Handheld shortcuts**: right-click (non-sneaking) a node/compartment with the terminal = cycle its transfer rate tier; sneak+right-click with the terminal = cycle the capacity limit tier (send-type compartments only show a locked hint). Direction modes can only be switched via the status UI's mode button or by right-clicking the hub while holding the node.
 
 ### 5.2 Drilling Hub Status Terminal (Singularity Drilling Hub)
 
@@ -149,7 +183,7 @@ Each bound node row in the drilling hub status terminal also provides a **telepo
 - **Singularity cost**: 1 Steam Entangled Singularity is consumed from the player's main inventory **only after** a safe landing spot is found. If no safe spot is found or the player has no singularity, no teleport occurs.
 - **No cooldown**: Each click is evaluated independently with no extra cooldown.
 
-> ℹ️ **Note**: This feature is currently only available through the Singularity Drilling Hub status terminal, allowing players to quickly reach remote working nodes.
+> ℹ️ **Note**: Both the cache hub and drilling hub status terminals provide this teleport function, letting players quickly reach remote nodes.
 
 ---
 
@@ -165,8 +199,10 @@ Each bound node row in the drilling hub status terminal also provides a **telepo
 ### 6.2 Water Hub
 
 - **Cross-dimensional supported**: Like the steam hub, water hub nodes can transfer cross-dimensionally
+- **Any fluid type**: Any fluid can be transferred (universal fluid cache nodes / singularity fluid compartments / hub input-output hatches); the hub's `mStoredFluidType` single-type lock applies — one fluid per hub at a time
 - Transfer frequency: Every 20 ticks
 - Auto output rate: 1,280,000 L/s
+- **Overpressure node gating**: Binding the Overpressure Universal Fluid Cache Node requires a tier 3 hub + Reinforced Hub Singularity Chip
 
 ### 6.3 Singularity Drilling Hub
 
@@ -196,13 +232,17 @@ Storage unit limit scales with structure layers: `25 × mStackCount` (1-30 layer
 ### 7.2 Water Hub Capacity
 
 ```
-Total capacity = normal units×1,280,000 + reinforced units×5,120,000
+Total capacity = normal units×1,280,000 + reinforced units×5,120,000 + overpressure units×20,480,000
+Chip bonus: Hub Singularity Chip ×5 total; Reinforced chip (tier 3 only) ×20 total (takes priority over ×5)
 ```
 
 Storage unit limit: `9 × mStackCount` (1-30 layers = 9-270 units)
 
+**Tier and storage unit strict correspondence** (3-tier structure, mirroring the Steam Hub):
+
 - Bronze: Can only use normal hub storage units
 - Steel: Can only use reinforced hub storage units
+- TungstenSteel: Must use overpressure hub storage units (at least 1)
 
 ### 7.3 Singularity Drilling Hub
 
@@ -219,11 +259,17 @@ No internal fluid storage, does not use storage units. Output is pushed directly
 | Steam Cache Node | 0 | Not consumed |
 | Reinforced Steam Cache Node | 1 | |
 | Overpressure Steam Cache Node | 8 | Requires hub with reinforced chip + tier 3 |
-| Water Cache Node | 0 | Not consumed (explicit in code comments) |
+| Universal Fluid Cache Node | 0 | Not consumed |
+| Reinforced Universal Fluid Cache Node | 0 | Universal fluid family all 0 |
+| Overpressure Universal Fluid Cache Node | 0 | Requires hub with reinforced chip + tier 3, but binding itself costs no singularity |
+| Singularity Steam Compartment | 1 | Mode-locked (receive from hub) |
+| Singularity Steam Output Compartment | 1 | Mode-locked (send to hub) |
+| Singularity Fluid Input Compartment | 0 | Mode-locked (receive from hub) |
+| Singularity Fluid Output Compartment | 0 | Mode-locked (send to hub) |
 | Singularity Miner Node | 1 | |
 | Singularity Drilling Node | 1 | |
 
-Binding consumption is marked via the `gtsr.singularity_consumed` NBT tag, **never cleared** (the same node item will not consume again on re-binding).
+Binding consumption is marked via the `gtsr.singularity_consumed` NBT tag, **never cleared** (the same node item will not consume again on re-binding). Breaking a bound node drops it with the binding retained.
 
 ### 8.2 Node Upgrade Consumption (Miner/Drilling Node)
 
@@ -292,6 +338,18 @@ By tier parameter table:
 | 2 (Reinforced II) | 15.0 | 4×4 | 8 seconds | 32 |
 | 3 (Reinforced III) | 18.0 | 8×8 | 8 seconds | 64 |
 
+### 9.3 Cache Node Status Appearance System
+
+Cache nodes and singularity compartments switch their in-world appearance based on binding state / direction mode / stored fluid. State is synced by the server via the description packet (`mte` tag of S35PacketUpdateTileEntity) whenever it changes, and the client re-renders immediately.
+
+- **Cache node top face, 3 layers**: [base, fluid window, status frame]; the family-default fluid window is shown even when unbound (status frame gray). The base texture follows the formed structure tier (steam LV = bronze top, reinforced = steel top, overpressure = overpressure casing; water family likewise); when bound, the status frame is red-orange = receiving from hub (receiver), purple-blue = sending to hub (sender).
+- **Singularity compartments: 3-layer front + single-layer top**: front = [base, fluid window, semantically fixed frame] (receive compartments always red-orange, send compartments always purple-blue — never changes with binding); the top face is a single base layer only. The base texture follows the casing of the hub structure it is placed in (falls back to the LV casing when unformed).
+- **Controller front face, 3 layers**: both hub controllers render their front as [tier base (bronze/steel/tungstensteel by formed tier), inset fluid window, dedicated frame], other faces a single tier-base layer. The inset window is a 20×20 pane at the face center; the stored fluid name syncs via the description packet, falling back to the default fluid when empty (Steam Hub Array → steam, Water Hub Array → water).
+- **Fluid window**: shows the stored fluid in real time, identity-clipped from the same icon source as NEI (no scaling). Cache nodes fall back through "stored fluid → type-string parsing → family default" (steam family → steam, fluid family → water); singularity compartments fall back to their subclass default (steam pair → steam, fluid pair → water); unbound still shows the default window.
+- **Frame textures**: status frames are 11-frame 32×32 animated textures (frametime=5), pure frames with transparent centers.
+- **Item form**: item icons fall back to GT's native 3D block rendering.
+- **Switch timing**: Binding, unbinding, mode switch and tank fluid change all trigger a server packet (deduplicated by bound|out|fluidName for cache nodes and bound|fluidName for compartments — zero packets in steady state).
+
 ---
 
 ## 10. Chip Functions
@@ -299,16 +357,17 @@ By tier parameter table:
 ### 10.1 HubSingularityChip (Hub Singularity Chip)
 
 - Steam Hub: **Required** to enable node transfer; hub total capacity ×5 when installed (same on Water Hub)
-- Water Hub: **Required** to enable node transfer
+- Water Hub: **Required** to enable node transfer (universal fluid cache node family and singularity fluid compartments)
 - Singularity Drilling Hub: Optional, only for debugging (right-click hub to send binding debug info)
 
 ### 10.2 ReinforcedHubSingularityChip (Reinforced Hub Singularity Upgrade Chip)
 
-- **Only effective on tier 3 (TungstenSteel) Steam Hub**
+- **Only effective on tier 3 (TungstenSteel) hubs — Steam Hub and Water Hub alike**
 - Functions:
-  - Enables dense/supercritical steam compatibility
-  - Capacity ×20
-  - Allows Overpressure Steam Cache Node binding
+  - Steam Hub: Enables dense/supercritical steam compatibility
+  - Both hubs: Capacity ×20 (takes priority over the Hub Chip's ×5; the two do not stack)
+  - Allows Overpressure Steam / Universal Fluid Cache Node binding
+  - Right-click a hub to send binding debug info (same as the normal chip)
   - Backward compatible with all `HubSingularityChip` functions
 - Not effective on non-tier-3 hubs (GUI shows red "Requires higher hub tier")
 
@@ -327,18 +386,22 @@ Hold a `HubSingularityChip` and right-click any hub to send binding debug info t
 
 > ⚠️ **Key Warnings:**
 > 1. Binding cost is not repeated (`gtsr.singularity_consumed` tag is never cleared)
-> 2. Overpressure Steam Cache Node binding costs 8 singularities
-> 3. Normal Steam/Water Cache Node binding costs no singularities
-> 4. Tier and storage units strictly correspond
-> 5. TungstenSteel tier requires at least 1 overpressure storage unit
-> 6. Reinforced chip only effective on TungstenSteel tier
-> 7. Screwdriver right-click toggles overflow input mode
-> 8. Singularity Drilling Hub requires superheated steam, no 4× speed
-> 9. Steam consumption scales with node tier
-> 10. Nodes can work cross-dimensionally (drilling node)
-> 11. Drilling node fluid lock
-> 12. Miner/Drilling node upgrade items are different
-> 13. Node upgrades must be done tier by tier
+> 2. Overpressure Steam Cache Node binding costs 8 singularities; each singularity steam (output) compartment costs 1
+> 3. Normal steam nodes and the whole universal fluid cache node family cost no singularities (universal fluid family all 0)
+> 4. Tier and storage units strictly correspond (3-tier structure on both hubs)
+> 5. TungstenSteel tier requires at least 1 overpressure storage unit (both hubs)
+> 6. Reinforced chip only effective on TungstenSteel tier (both hubs: ×20 capacity, overpressure node gating; Steam Hub additionally unlocks dense/supercritical)
+> 7. Water Hub accepts any fluid type, but only one fluid per hub at a time (single-type lock)
+> 8. Singularity compartments are mode-locked: right-click when bound only unbinds (no flip); terminal/GUI cannot switch their direction
+> 9. Screwdriver right-click toggles overflow input mode
+> 10. Singularity Drilling Hub requires superheated steam, no 4× speed
+> 11. Steam consumption scales with node tier
+> 12. Nodes can work cross-dimensionally (drilling node)
+> 13. Drilling node fluid lock
+> 14. Miner/Drilling node upgrade items are different
+> 15. Node upgrades must be done tier by tier
+> 16. Breaking a bound node/compartment drops it with the binding retained
+> 17. Transfer rate tiers apply to the six cache nodes and all four singularity compartments (compartment effective rate = fixed base × tier); capacity limit tier = six cache nodes + the two receiving compartments (terminal sneak+right-click or the UI button)
 
 > ℹ️ **Tip:** For full specs of each machine, see the Multiblock Machines Overview; for parameters of hatches and storage units, see the Components & Items detail page. For GTSR's recipe system, see [Recipes](Recipes_EN).
 
@@ -346,4 +409,4 @@ Hold a `HubSingularityChip` and right-click any hub to send binding debug info t
 
 [Back to Home](Home) | [中文](Hub-System_CN)
 
-> Last verified: v1.10.61 | Date: 2026-08-12
+> Last verified: v1.10.84 | Date: 2026-08-21

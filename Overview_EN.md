@@ -4,10 +4,10 @@
 
 **GT-Steam-Reborn (GTSR)** is a GregTech New Horizons (GTNH) expansion mod that **supplements the Steam Age and significantly expands steam usage**.
 
-The mod provides 22 multiblock steam machines, 6 single-block nodes, 14 hatch types and 3 storage units, 11 RecipeMaps, 11 Mixin mechanisms, and a Hub-Node binding system. It fills the gameplay gap between the steam age and the electric age in GTNH, making steam a viable and deep progression path rather than a transient phase.
+The mod provides 22 multiblock steam machines, 8 single-block nodes (6 cache + 2 remote), 15 hatch types, 4 singularity compartments and 3 storage units, 11 RecipeMaps, 11 Mixin mechanisms, and a Hub-Node binding system. It fills the gameplay gap between the steam age and the electric age in GTNH, making steam a viable and deep progression path rather than a transient phase.
 
 - 22 multiblock machines cover smelting, compressing, coking, steelmaking, geothermal, turbines, solar, kinetic processing, ammonia, primitive blast furnace, drilling, and more
-- 3 hubs (Steam / Water / Singularity Drilling) + 6 nodes (Steam Cache / Reinforced Steam / Overpressure Steam / Water Cache / Miner / Drilling), enabling cross-chunk/dimensional fluid transfer and remote work
+- 3 hubs (Steam / Water / Singularity Drilling) + 8 nodes (6 cache: Steam Cache / Reinforced Steam / Overpressure Steam / Universal Fluid / Reinforced Universal Fluid / Overpressure Universal Fluid + 2 remote: Miner / Drilling), enabling cross-chunk/dimensional fluid transfer and remote work
 - 11 Mixin mechanisms injected into GT5U/GT++, enhancing steam hatches, auto-input, cooling distribution, and superheated steam acceleration
 - 7 chip/catalyst systems that extend machine functionality and parallel capacity
 
@@ -21,7 +21,7 @@ GTSR provides four core features around Steam Age expansion:
 |---|---|---|
 | **Steam Processing** | 7 steam multiblock machines inheriting `MTESteamMultiBlockBase`, supporting Bronze/Steel dual-tier and superheated steam 4x speed acceleration. Covers furnace, air compressor, atmospheric centrifuge, fluid drill, crust borer, vein pyrolyzer, singularity drilling hub, etc. Steam consumption formula: `aSteamVal = (-lEUt × 10000) / max(1000, mEfficiency)`. | 01 / 02 |
 | **Enhanced Processing** | 11 advanced multiblock machines inheriting `MTEEnhancedMultiBlockBase`, supporting Steel-tier/multi-tier overclock. Covers coke oven, open-hearth furnace, geothermal boiler, mega turbine, solar array, kinetic processing array, gear compressor, ammonia plant, reinforced brick blast furnace, 2 hub arrays. | 01 / 03 |
-| **Hub-Node System** | 3 hubs + 6 nodes for cross-chunk fluid transfer and remote work. Steam/Water hubs support bidirectional transfer (every 20 ticks); drilling hub consumes superheated steam to drive remote miner/drilling nodes. Nodes bind to hubs via `gtsr.hubPos` NBT; binding consumes Steam Entangled Singularities. | 04 |
+| **Hub-Node System** | 3 hubs + 8 nodes for cross-chunk fluid transfer and remote work. Steam/Water hubs support bidirectional transfer (every 20 ticks); drilling hub consumes superheated steam to drive remote miner/drilling nodes. Nodes bind to hubs via `gtsr.hubPos` NBT; binding consumes Steam Entangled Singularities. | 04 |
 | **Mixin Enhancements** | 11 Mixin classes injected into GT5U/GT++, including steam multiblock core enhancement (superheated acceleration, cooling hatch support, dual-steam consumption), fluid hatch steam compatibility and auto-input, input hatch/bus 4-state switching, steam bus auto-output, rock breaker recipe fix, HatchElement extension, unified auto-input scheduling. | 06 |
 
 ## 3. Dependencies
@@ -95,4 +95,4 @@ Craft a **Steam Hub Array (SHA)** and **Steam Cache Node**, hold the node and ri
 
 Craft enhanced processing machines like **Large Coke Oven (LCO)**, **Siemens-Martin Furnace (SMF)**, or **Ammonia Plant (AP)** to enter the advanced processing phase with Steel-tier/multi-tier overclock. Craft a **Singularity Drilling Hub (SDH)** and miner/drilling nodes for remote void mining and fluid extraction.
 
-> 最后核对版本: v1.10.57 | 核对日期: 2026-08-11
+> 最后核对版本: v1.10.84 | 核对日期: 2026-08-21

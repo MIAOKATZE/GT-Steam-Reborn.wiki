@@ -19,7 +19,7 @@ GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。
 | # | 类名 | 中文名 | 英文名 | 尺寸 | 基类 | Tier | 蒸汽类型 | RecipeMap | 并行数 |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | [MTESteamHubArray](Enhanced-Machines_CN#1-蒸汽枢纽阵列-steam-hub-array) | 蒸汽枢纽阵列 | Steam Hub Array | 9×32×9（可变高 3~32） | Enhanced | Bronze/Steel/TungstenSteel | 普通+致密+超临界 | 无（枢纽型） | N/A |
-| 2 | [MTEWaterHubArray](Enhanced-Machines_CN#2-蓄水枢纽阵列-water-hub-array) | 蓄水枢纽阵列 | Water Hub Array | 7×7×2-31 | Enhanced | Bronze/Steel | N/A（水） | 无 | N/A |
+| 2 | [MTEWaterHubArray](Enhanced-Machines_CN#2-蓄水枢纽阵列-water-hub-array) | 蓄水枢纽阵列 | Water Hub Array | 7×7×2-31 | Enhanced | Bronze/Steel/TungstenSteel | N/A（任意流体） | 无 | N/A |
 | 3 | [MTESingularityDrillingHub](Steam-Base-Machines_CN#1-奇点钻井枢纽-singularity-drilling-hub) | 奇点钻井枢纽 | Singularity Drilling Hub | 12×12×12 | SteamMultiBase | Steel | 仅过热蒸汽 | 无 | N/A |
 | 4 | [MTELargeCokeOven](Enhanced-Machines_CN#3-大型焦炉-large-coke-oven) | 大型焦炉 | Large Coke Oven | 3×7×7 | Enhanced | Bronze/Steel | 无需供能 | largeCokeOvenRecipes | 24/64 |
 | 5 | [MTESiemensMartinFurnace](Enhanced-Machines_CN#4-平炉-siemens-martin-furnace) | 平炉 | Siemens-Martin Furnace | 12×19×14 | Enhanced | Steel | 过热蒸汽 | siemensMartinRecipes | 64~128 |

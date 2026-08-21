@@ -70,29 +70,29 @@ The Steam Hub Array is the core hub for steam storage and distribution, supporti
 | MetaTileEntityID | WATER_HUB_ARRAY (7) |
 | Class Name | MTEWaterHubArray |
 | Structure Size | 7×7×2-31 (BASE+1-30 STACK, total height 2~31 layers) |
-| Tier | 2-tier: Bronze(1) / Steel(2) |
+| Tier | 3-tier: Bronze(1) / Steel(2) / TungstenSteel(3) |
 | Auto Output Rate | 64,000 L/tick (= 1,280,000 L/s, true L/s since v1.10.64) |
-| Node Transmission Rate | By node effective interaction rate (since v1.10.61; Water Cache Node 64,000 L per 20tick, upgraded in v1.10.64) |
-| Storage Unit Capacity | Normal 1.28M L / Reinforced 5.12M L |
+| Node Transmission Rate | By node effective interaction rate (since v1.10.61; Universal Fluid Cache Node 64,000 L per 20tick, upgraded in v1.10.64) |
+| Storage Unit Capacity | Normal 1.28M L / Reinforced 5.12M L / Overpressure 20.48M L |
 | Storage Unit Limit | 9 × mStackCount (1-30 layers = 9-270 units) |
-| Max Total Capacity | 6.91G L (270 reinforced units × 5.12M L × chip ×5) |
-| Accepted Fluids | water / ic2distilledwater |
+| Max Total Capacity | 110.59G L (270 overpressure units × 20.48M L × reinforced chip ×20) |
+| Accepted Fluids | Any fluid (one fluid type per hub at a time, single-type lock) |
 | RecipeMap | None |
 | Cross-Dimension | Cross-dimension transmission supported |
-| Controller Slot | HubSingularityChip (capacity ×5, enables node binding) |
-| Special | Water buffer node binding consumes 0 singularities |
+| Controller Slot | HubSingularityChip (capacity ×5, enables node binding) / ReinforcedHubSingularityChip (tier 3: capacity ×20, takes priority over ×5, allows overpressure node binding) |
+| Special | Universal Fluid Cache Node family binding consumes 0 singularities |
 
 ### Working Mechanism
 
-The Water Hub Array is the storage and distribution center for water/distilled water, with a structure similar to the Steam Hub Array but smaller in scale. It accepts both `water` and `ic2distilledwater` fluids.
+The Water Hub Array is the storage and distribution center for universal fluids, with a structure similar to the Steam Hub Array but smaller in scale. It accepts any registered fluid (one fluid type per hub at a time, constrained by the `mStoredFluidType` single-type lock).
 
-**Storage Units**: Normal unit 1.28M L, Reinforced unit 5.12M L. Up to 9 units per layer; 1-30 layers can accommodate 9-270 units.
+**Storage Units**: Normal unit 1.28M L, Reinforced unit 5.12M L, Overpressure unit 20.48M L (tier-unit strict correspondence: Bronze can only use normal units / Steel only reinforced units / TungstenSteel must use overpressure units, at least 1). Up to 9 units per layer; 1-30 layers can accommodate 9-270 units.
 
-**Capacity Multiplier Chip**: Placing a HubSingularityChip in the controller slot multiplies capacity ×5. Max total capacity = 270 reinforced units × 5.12M L × 5 = 6.91G L.
+**Capacity Multiplier Chip**: Placing a HubSingularityChip in the controller slot multiplies capacity ×5; on tier 3 (TungstenSteel) the ReinforcedHubSingularityChip grants ×20 (taking priority over ×5) and unlocks overpressure node binding. Max total capacity = 270 overpressure units × 20.48M L × 20 = 110.59G L (with the reinforced chip ×20).
 
-**Transmission Limit**: Cross-dimension transmission is supported. The hub transmits with bound nodes at each node's effective interaction rate (since v1.10.61); the Water Cache Node's base interaction rate is 64,000 L per 20tick (upgraded in v1.10.64).
+**Transmission Limit**: Cross-dimension transmission is supported. The hub transmits with bound nodes at each node's effective interaction rate (since v1.10.61); the Universal Fluid Cache Node's base interaction rate is 64,000 L per 20tick (upgraded in v1.10.64).
 
-**Node Binding**: Water buffer node binding consumes 0 singularities, very low cost.
+**Node Binding**: Universal Fluid Cache Node family binding consumes 0 singularities, very low cost; the Overpressure Universal Fluid Cache Node requires a tier 3 hub + the reinforced chip (still no singularity cost).
 
 ---
 
@@ -248,7 +248,7 @@ The Large Geothermal Steam Boiler consumes lava to produce steam and is the main
 | Singularity Mode Steam Savings | +15% |
 | Tier 6+ Restriction | Required to use Dense/SC variants |
 | Steam Priority | Dense Supercritical > Supercritical > Dense Superheated > Dense > Superheated > Normal |
-| Cycle Overlimit Chip | SteamTurbineCycleOverlimitChip (controller slot): active when installed AND 4 extra stack groups (max-height structure); steam efficiency factors accumulate within the same steam family (SH 1.0→1.5, SC 1.0→2.5; Dense SH→1.5, Dense SC→2.5), boosting EU per liter |
+| Cycle Overlimit Chip | SteamTurbineCycleOverlimitChip (controller slot): active when installed AND 4 extra stack groups (max-height structure); steam efficiency factors accumulate within the same steam family (SH 1.0→1.5, SC 1.0→2.5; Dense SH→1.5, Dense SC→2.5), boosting EU per liter; the multiplier applies to the output side only — steam consumption is unchanged (EU/L converted in sync) |
 | Singularity Mode Trigger | Steam Entangled Singularity / Critical Steam Entangled Singularity in input buses, each lasts 200s (critical consumed first; checked once per second; seamless refill on expiry by current mode's fuel) |
 | Singularity Mode Effects | Steam Entangled: power ×2, max efficiency +100%, steam savings +15%; Critical: power ×5, max efficiency +200%, steam savings +20% |
 | Dynamo | Supports MTEHatchDynamo and MTEHatchDynamoMulti |
@@ -607,5 +607,5 @@ The Dense State Steam Manipulator (DSM) compresses or decompresses between norma
 
 ---
 
-**Last verified version: v1.10.61 | Verification date: 2026-08-12**
+**Last verified version: v1.10.84 | Verification date: 2026-08-21**
 

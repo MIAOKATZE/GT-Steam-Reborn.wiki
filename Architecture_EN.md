@@ -99,8 +99,8 @@ com.miaokatze.gtsr/
 │   │   ├── MTEFilteredCacheNode.java    — Filtered cache node abstract base
 │   │   ├── MTERemoteWorkerNode.java     — Remote worker node abstract base
 │   │   ├── MTESteamStorageUnit.java     — Storage unit abstract base
-│   │   ├── MTELegacyConverter.java      — Legacy ID placeholder converter (40 instances, converts on first tick)
-│   │   ├── [4 CacheNode implementations] — Steam/Reinforced/Overpressure/Water
+│   │   ├── MTELegacyConverter.java      — Legacy ID placeholder converter (44 instances, converts on first tick)
+│   │   ├── [6 CacheNode implementations] — Steam/Reinforced/Overpressure/Water/ReinforcedWater/OverpressureWater
 │   │   ├── [14 hatches]                 — Input/Output/Generic/Cooling/Pressure/Hub/Distilled/MegaAir series
 │   │   ├── [3 StorageUnit implementations] — Hub/ReinforcedHub/OverpressureHub
 │   │   └── VoidMinerUtilityShim.java    — Void miner compat shim
@@ -149,7 +149,7 @@ com.miaokatze.gtsr/
 │   └── Config.java                      — metaIdOffset / gtnlEnhancement configuration
 │
 ├── loader/                              # Registrars
-│   ├── MachineLoader.java              — Machine registration (incl. 40 LegacyConverters + 3 [OLD])
+│   ├── MachineLoader.java              — Machine registration (incl. 44 LegacyConverters + 3 [OLD])
 │   ├── GTSRRecipeLoader.java           — Recipe registration
 │   ├── ItemLoader.java                 — Item registration
 │   └── BlockLoader.java                — Block registration
@@ -247,7 +247,7 @@ MTESingularityMachineBase<T> (GTSR, extends MTEEnhancedMultiBlockBase)
 └── MTESteamSingularityEntangler   Steam Singularity Entangler (SSE)
 ```
 
-### Single-block Node System (6)
+### Single-block Node & Singularity Compartment System (8 nodes + 4 compartments)
 
 ```
 MetaTileEntity (GregTech)
@@ -255,12 +255,22 @@ MetaTileEntity (GregTech)
 │   ├── MTESingularityMinerNode      Singularity Miner Node
 │   └── MTESingularityDrillingNode   Singularity Drilling Node
 │
-└── MTEDigitalTankBase (GregTech)
-    └── MTEFilteredCacheNode (abstract)
-        ├── MTESteamCacheNode          Steam Cache Node
-        ├── MTEReinforcedSteamCacheNode Reinforced Steam Cache Node
-        ├── MTEOverpressureSteamCacheNode Overpressure Steam Cache Node
-        └── MTEWaterCacheNode          Water Cache Node
+├── MTEDigitalTankBase (GregTech)
+│   └── MTEFilteredCacheNode (abstract) [implements IHubCacheNode]
+│       ├── MTESteamCacheNode          Steam Cache Node
+│       ├── MTEReinforcedSteamCacheNode Reinforced Steam Cache Node
+│       ├── MTEOverpressureSteamCacheNode Overpressure Steam Cache Node
+│       ├── MTEWaterCacheNode          Universal Fluid Cache Node
+│       ├── MTEReinforcedWaterCacheNode Reinforced Universal Fluid Cache Node
+│       └── MTEOverpressureWaterCacheNode Overpressure Universal Fluid Cache Node
+│
+└── MTESingularityCompartmentBase (interface, extends IHubCacheNode)
+    │   # Common compartment contract: not an abstract class, no GUI; composed state holder HubCompartmentState
+    │   # carries rate tier / capacity tier / mode lock (isOutputModeLocked always true)
+    ├── MTESingularitySteamCompartment        Singularity Steam Compartment extends MTEHatchPressureSteamInput
+    ├── MTESingularitySteamOutputCompartment  Singularity Steam Output Compartment extends MTEPressureSteamOutputHatch
+    ├── MTESingularityFluidInputCompartment   Singularity Fluid Input Compartment extends MTEWaterHubInputHatch
+    └── MTESingularityFluidOutputCompartment  Singularity Fluid Output Compartment extends MTEWaterHubOutputHatch
 ```
 
 ---
@@ -272,7 +282,7 @@ The table below lists all 22 multiblock machines, including Chinese name, Englis
 | # | Class | Chinese Name | English Name | Abbr. | Base Class | Tiers |
 |---|---|---|---|---|---|---|
 | 1 | MTESteamHubArray | 蒸汽枢纽阵列 | Steam Hub Array | SHA | Enhanced | 3 |
-| 2 | MTEWaterHubArray | 蓄水枢纽阵列 | Water Hub Array | WHA | Enhanced | 2 |
+| 2 | MTEWaterHubArray | 蓄水枢纽阵列 | Water Hub Array | WHA | Enhanced | 3 |
 | 3 | MTESingularityDrillingHub | 奇点钻井枢纽 | Singularity Drilling Hub | SDH | SteamMultiBase | 1 |
 | 4 | MTELargeCokeOven | 大型焦炉 | Large Coke Oven | LCO | Enhanced | 2 |
 | 5 | MTESiemensMartinFurnace | 平炉 | Siemens-Martin Furnace | SMF | Enhanced | 1 |
@@ -294,7 +304,7 @@ The table below lists all 22 multiblock machines, including Chinese name, Englis
 | 21 | MTEDenseStateManipulator | 致密态蒸汽操控装置 | Dense State Steam Manipulator | DSM | SingularityMachineBase | 2 |
 | 22 | MTESteamSingularityEntangler | 蒸汽奇点纠缠装置 | Steam Singularity Entangler | SSE | SingularityMachineBase | 1 |
 
-> **Statistics:** Enhanced system 11 machines + SteamMultiBase system 7 machines + SingularityMachineBase system 4 machines = 22 multiblock machines. Additionally, 4 cache nodes + 2 remote worker nodes = 6 single-block nodes.
+> **Statistics:** Enhanced system 11 machines + SteamMultiBase system 7 machines + SingularityMachineBase system 4 machines = 22 multiblock machines. Additionally, 6 cache nodes + 2 remote worker nodes = 8 single-block nodes.
 
 ---
 
@@ -369,8 +379,9 @@ public interface IHubArray {
 
 | Base Class | Description |
 |---|---|
-| MTEFilteredCacheNode | Filtered cache node base class, extends MTEDigitalTankBase, supports fluid locking/auto-output/overflow voiding |
+| MTEFilteredCacheNode | Filtered cache node base class, extends MTEDigitalTankBase and implements IHubCacheNode; supports fluid locking/auto-output/overflow voiding/rate & capacity tiers |
 | MTERemoteWorkerNode | Remote worker node base class, binds to hub via gtsr.hubPos NBT, WORK_CYCLE=20 (1 second) |
+| MTESingularityCompartmentBase | Common singularity compartment interface (interface, extends IHubCacheNode); the composed state HubCompartmentState carries rate tier/capacity tier/direction lock; each of the four concrete compartments extends its hatch counterpart (pressure steam input/output, hub input/output) and implements this interface |
 
 ---
 
@@ -427,16 +438,19 @@ All GTSR custom NBT keys use the `gtsr.` prefix:
 
 ### MTE ID Allocation Table
 
-New segment `BASE = 14700 + Config.metaIdOffset` (default 0); legacy anchor `BASE_OLD = 14620`, both share the same offset. The legacy segment is occupied by **40 `MTELegacyConverter`** placeholders (converting old machines to new-ID machines on first tick), plus **3 `[OLD]` machines** that keep their legacy IDs for structure resets.
+New segment `BASE = 14700 + Config.metaIdOffset` (default 0); legacy anchor `BASE_OLD = 14620`, both share the same offset. The legacy migration segment is occupied by **44 `MTELegacyConverter`** placeholders (converting old machines to new-ID machines on first tick; 4 added in v1.10.84 for the published legacy node IDs), plus **3 `[OLD]` machines** that keep their legacy IDs for structure resets. Since v1.10.84, the published absolute IDs 14700-14703 of the four cache nodes map through `PUBLISHED_REMAP[4]` (`getMappedId`) to 14706-14709.
 
 | ID Segment | Relative IDs | Category |
 |---|---|---|
-| Single-block node segment | 0-5 | 6 nodes (4 cache nodes Steam/Reinforced/Overpressure/Water + 2 remote worker nodes Miner/Drilling) |
+| Published legacy node segment | 0-3 | Published cache node legacy slots (absolute 14700-14703): mapped via PUBLISHED_REMAP to 14706-14709, converted on placement by 4 [OLD] MTELegacyConverter machines |
+| Remote worker node segment | 4-5 | 2 remote worker nodes (Miner/Drilling, absolute 14704-14705) |
+| Cache node segment | 6-11 | 6 cache nodes (absolute 14706-14711: Steam/Reinforced Steam/Overpressure Steam/Water/Reinforced Water/Overpressure Water) |
+| Singularity compartment segment | 16-19 | Singularity compartment set (absolute 14716-14719: Singularity Steam/Steam Output/Fluid Input/Fluid Output Compartment) |
 | Hub segment | 50-52 | Steam Hub Array, Water Hub Array, Singularity Drilling Hub |
 | Steam base-class segment | 100-108 | 9 machines (SFD/CSB/CMA(occupies slot 102)/VSP/LSF/AC/ATC/LGB/LSOA) |
 | Working machine segment | 150-156 | 7 machines (MSTA/KPA/LCO/SMF/AP/GSC/RBBF) |
 | Critical segment | 200-202 | 3 singularity machines (CSC/DSM/SSE) |
-| Hatch segment | 250-266 | 17 hatches and storage units (Steam/Hub/Pressure/Cooling/MegaAir/Distilled/OverpressureTurbine/StorageUnit series) |
+| Hatch segment | 250-267 | 18 hatches and storage units (Steam/Hub/Pressure/Cooling/MegaAir/Distilled/OverpressureTurbine/Redstone/StorageUnit series) |
 
 ### Build Information
 
@@ -454,4 +468,4 @@ New segment `BASE = 14700 + Config.metaIdOffset` (default 0); legacy anchor `BAS
 
 ---
 
-> **Last verified version:** v1.10.57 | **Verification date:** 2026-08-11
+> **Last verified version:** v1.10.84 | **Verification date:** 2026-08-21

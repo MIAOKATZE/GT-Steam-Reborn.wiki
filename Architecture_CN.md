@@ -99,8 +99,8 @@ com.miaokatze.gtsr/
 │   │   ├── MTEFilteredCacheNode.java    — 缓存节点抽象基类
 │   │   ├── MTERemoteWorkerNode.java     — 远程工作节点抽象基类
 │   │   ├── MTESteamStorageUnit.java     — 存储单元抽象基类
-│   │   ├── MTELegacyConverter.java      — 旧 ID 占位转换器（40 个实例，首 tick 转换）
-│   │   ├── [4 个 CacheNode 实现]        — Steam/Reinforced/Overpressure/Water
+│   │   ├── MTELegacyConverter.java      — 旧 ID 占位转换器（44 个实例，首 tick 转换）
+│   │   ├── [6 个 CacheNode 实现]        — Steam/Reinforced/Overpressure/Water/ReinforcedWater/OverpressureWater
 │   │   ├── [14 个仓室]                  — Input/Output/Generic/Cooling/Pressure/Hub/Distilled/MegaAir 系列
 │   │   ├── [3 个 StorageUnit 实现]      — Hub/ReinforcedHub/OverpressureHub
 │   │   └── VoidMinerUtilityShim.java    — 虚空采矿兼容垫片
@@ -149,7 +149,7 @@ com.miaokatze.gtsr/
 │   └── Config.java                      — metaIdOffset / gtnlEnhancement 配置
 │
 ├── loader/                              # 注册器
-│   ├── MachineLoader.java              — 机器注册（含 40 个 LegacyConverter + 3 台 [OLD]）
+│   ├── MachineLoader.java              — 机器注册（含 44 个 LegacyConverter + 3 台 [OLD]）
 │   ├── GTSRRecipeLoader.java           — 配方注册
 │   ├── ItemLoader.java                 — 物品注册
 │   └── BlockLoader.java                — 方块注册
@@ -247,7 +247,7 @@ MTESingularityMachineBase<T> (GTSR, extends MTEEnhancedMultiBlockBase)
 └── MTESteamSingularityEntangler   蒸汽奇点纠缠装置 (SSE)
 ```
 
-### 单方块节点体系（6 个）
+### 单方块节点与奇点仓体系（8 节点 + 4 奇点仓）
 
 ```
 MetaTileEntity (GregTech)
@@ -255,12 +255,22 @@ MetaTileEntity (GregTech)
 │   ├── MTESingularityMinerNode      奇点采矿节点
 │   └── MTESingularityDrillingNode   奇点钻井节点
 │
-└── MTEDigitalTankBase (GregTech)
-    └── MTEFilteredCacheNode (abstract)
-        ├── MTESteamCacheNode          蒸汽缓存节点
-        ├── MTEReinforcedSteamCacheNode 强化蒸汽缓存节点
-        ├── MTEOverpressureSteamCacheNode 超压蒸汽缓存节点
-        └── MTEWaterCacheNode          水缓存节点
+├── MTEDigitalTankBase (GregTech)
+│   └── MTEFilteredCacheNode (abstract) [implements IHubCacheNode]
+│       ├── MTESteamCacheNode          蒸汽缓存节点
+│       ├── MTEReinforcedSteamCacheNode 强化蒸汽缓存节点
+│       ├── MTEOverpressureSteamCacheNode 超压蒸汽缓存节点
+│       ├── MTEWaterCacheNode          通用流体缓存节点
+│       ├── MTEReinforcedWaterCacheNode 耐压通用流体缓存节点
+│       └── MTEOverpressureWaterCacheNode 超压通用流体缓存节点
+│
+└── MTESingularityCompartmentBase (interface, extends IHubCacheNode)
+    │   # 奇点仓公共契约：非抽象类、无 GUI；组合状态载体 HubCompartmentState
+    │   # 承载传输速率档/容量上限档/模式锁定（isOutputModeLocked 恒真）
+    ├── MTESingularitySteamCompartment        奇点通用蒸汽仓 extends MTEHatchPressureSteamInput
+    ├── MTESingularitySteamOutputCompartment  奇点通用蒸汽输出仓 extends MTEPressureSteamOutputHatch
+    ├── MTESingularityFluidInputCompartment   奇点输入仓 extends MTEWaterHubInputHatch
+    └── MTESingularityFluidOutputCompartment  奇点输出仓 extends MTEWaterHubOutputHatch
 ```
 
 ---
@@ -272,7 +282,7 @@ MetaTileEntity (GregTech)
 | # | 类名 | 中文名 | 英文名 | 缩写 | 基类 | 等级数 |
 |---|---|---|---|---|---|---|
 | 1 | MTESteamHubArray | 蒸汽枢纽阵列 | Steam Hub Array | SHA | Enhanced | 3 |
-| 2 | MTEWaterHubArray | 蓄水枢纽阵列 | Water Hub Array | WHA | Enhanced | 2 |
+| 2 | MTEWaterHubArray | 蓄水枢纽阵列 | Water Hub Array | WHA | Enhanced | 3 |
 | 3 | MTESingularityDrillingHub | 奇点钻井枢纽 | Singularity Drilling Hub | SDH | SteamMultiBase | 1 |
 | 4 | MTELargeCokeOven | 大型焦炉 | Large Coke Oven | LCO | Enhanced | 2 |
 | 5 | MTESiemensMartinFurnace | 平炉 | Siemens-Martin Furnace | SMF | Enhanced | 1 |
@@ -294,7 +304,7 @@ MetaTileEntity (GregTech)
 | 21 | MTEDenseStateManipulator | 致密态蒸汽操控装置 | Dense State Steam Manipulator | DSM | SingularityMachineBase | 2 |
 | 22 | MTESteamSingularityEntangler | 蒸汽奇点纠缠装置 | Steam Singularity Entangler | SSE | SingularityMachineBase | 1 |
 
-> **统计：** Enhanced 体系 11 台 + SteamMultiBase 体系 7 台 + SingularityMachineBase 体系 4 台 = 22 台多方块机器。另有 4 个缓存节点 + 2 个远程工作节点 = 6 个单方块节点。
+> **统计：** Enhanced 体系 11 台 + SteamMultiBase 体系 7 台 + SingularityMachineBase 体系 4 台 = 22 台多方块机器。另有 6 个缓存节点 + 2 个远程工作节点 = 8 个单方块节点。
 
 ---
 
@@ -369,8 +379,9 @@ public interface IHubArray {
 
 | 基类 | 说明 |
 |---|---|
-| MTEFilteredCacheNode | 过滤型缓存节点基类，继承 MTEDigitalTankBase，支持流体锁定/自动输出/溢出虚空 |
+| MTEFilteredCacheNode | 过滤型缓存节点基类，继承 MTEDigitalTankBase 并实现 IHubCacheNode，支持流体锁定/自动输出/溢出虚空/速率档与容量档 |
 | MTERemoteWorkerNode | 远程工作节点基类，通过 gtsr.hubPos NBT 绑定枢纽，WORK_CYCLE=20（1 秒） |
+| MTESingularityCompartmentBase | 奇点仓公共接口（interface，extends IHubCacheNode），组合状态 HubCompartmentState 承载速率档/容量档/方向锁定；四个具体仓各自继承近亲仓室类（耐压蒸汽仓/耐压蒸汽输出仓/枢纽输入仓/枢纽输出仓）并实现该接口 |
 
 ---
 
@@ -427,16 +438,19 @@ ItemStack singularity = GTSRItemList.SteamEntangledSingularity.get(1);
 
 ### MTE ID 分配表
 
-新段 `BASE = 14700 + Config.metaIdOffset`（默认 0）；旧段锚点 `BASE_OLD = 14620`，两者共享偏移。旧段由 **40 个 `MTELegacyConverter`** 占位（首 tick 转换为新 ID 机器），另有 **3 台 `[OLD]` 实机**保留旧 ID 供结构重置。
+新段 `BASE = 14700 + Config.metaIdOffset`（默认 0）；旧段锚点 `BASE_OLD = 14620`，两者共享偏移。旧迁移段由 **44 个 `MTELegacyConverter`** 占位（首 tick 转换为新 ID 机器；v1.10.84 新增 4 台对应已发布旧 ID 段），另有 **3 台 `[OLD]` 实机**保留旧 ID 供结构重置。v1.10.84 起四个缓存节点的已发布绝对 ID 14700-14703 经 `PUBLISHED_REMAP[4]`（`getMappedId`）映射到 14706-14709。
 
 | ID 段 | 相对 ID | 类别 |
 |---|---|---|
-| 单方块节点段 | 0-5 | 6 个节点（4 缓存节点 Steam/Reinforced/Overpressure/Water + 2 远程节点 Miner/Drilling） |
+| 已发布旧节点段 | 0-3 | 已发布缓存节点旧位（绝对 14700-14703）：经 PUBLISHED_REMAP 映射到 14706-14709，由 4 台 [OLD] MTELegacyConverter 放置后转换 |
+| 远程工作节点段 | 4-5 | 2 个远程节点（Miner/Drilling，绝对 14704-14705） |
+| 缓存节点段 | 6-11 | 6 个缓存节点（绝对 14706-14711：Steam/Reinforced Steam/Overpressure Steam/Water/Reinforced Water/Overpressure Water） |
+| 奇点仓段 | 16-19 | 奇点仓四件套（绝对 14716-14719：Singularity Steam/Steam Output/Fluid Input/Fluid Output Compartment） |
 | 枢纽段 | 50-52 | 蒸汽枢纽阵列、蓄水枢纽阵列、奇点钻井枢纽 |
 | 蒸汽基类段 | 100-108 | 9 台（SFD/CSB/CMA(占 102 槽)/VSP/LSF/AC/ATC/LGB/LSOA） |
 | 工作机器段 | 150-156 | 7 台（MSTA/KPA/LCO/SMF/AP/GSC/RBBF） |
 | 临界段 | 200-202 | 3 台奇点机器（CSC/DSM/SSE） |
-| 仓室段 | 250-266 | 17 个仓室与存储单元（蒸汽/Hub/耐压/冷却/巨型空气/蒸馏水/超压轮机/存储单元系列） |
+| 仓室段 | 250-267 | 18 个仓室与存储单元（蒸汽/Hub/耐压/冷却/巨型空气/蒸馏水/超压轮机/红石/存储单元系列） |
 
 ### 构建信息
 
@@ -454,4 +468,4 @@ ItemStack singularity = GTSRItemList.SteamEntangledSingularity.get(1);
 
 ---
 
-> **最后核对版本：** v1.10.57 | **核对日期：** 2026-08-11
+> **最后核对版本：** v1.10.84 | **核对日期：** 2026-08-21
