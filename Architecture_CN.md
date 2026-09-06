@@ -28,7 +28,7 @@
 | 名称 | GTSteamReborn（GT-Steam-Reborn） |
 | 主包 | `com.miaokatze.gtsr` |
 | 主类 | `com.miaokatze.gtsr.main.GTSteamReborn` |
-| MTE ID 基准 | `BASE = 14700 + Config.metaIdOffset`（默认偏移 0）；旧段锚点 `BASE_OLD = 14620` |
+| MTE ID 基准 | `BASE = 14700 + Config.metaIdOffset`（默认偏移 0） |
 | Java 版本 | Java 17 → 8（jvmDowngrader），源码可用现代语法，编译为 J8 字节码 |
 | MC 版本 | Minecraft 1.7.10 / Forge 10.13.4.1614 |
 | 构建系统 | Gradle + GTNH Convention Plugin（`com.gtnewhorizons.gtnhconvention`） |
@@ -71,7 +71,7 @@ com.miaokatze.gtsr/
 │   ├── api/enums/
 │   │   ├── GTSRHatchElement.java        — 仓室元素枚举
 │   │   ├── GTSRItemList.java            — 物品统一索引枚举
-│   │   └── MetaTileEntityID.java        — MTE ID 枚举（BASE=14700 / BASE_OLD=14620）
+│   │   └── MetaTileEntityID.java        — MTE ID 枚举（BASE=14700）
 │   │
 │   ├── items/                           # 物品实现（10 个）
 │   │   ├── AmmoniaCatalyst.java         — 制氨催化剂×7 变体
@@ -85,11 +85,10 @@ com.miaokatze.gtsr/
 │   │   ├── SteamTurbineCycleOverlimitChip.java — 涡轮循环超限芯片
 │   │   └── VeinPyrolyzerChip.java       — 矿脉裂解器芯片 T1/T2/T3
 │   │
-│   ├── machine/                         # 机器实现（22 台多方块 + 2 单方块节点 + 3 台 [OLD]）
+│   ├── machine/                         # 机器实现（22 台多方块 + 2 单方块节点）
 │   │   ├── [7 台 MTESteamMultiBlockBase 体系机器]
 │   │   ├── [11 台 MTEEnhancedMultiBlockBase 体系机器]
 │   │   ├── [4 台 MTESingularityMachineBase 体系机器] — CMA/CSC/DSM/SSE
-│   │   ├── [3 台 [OLD] 旧 ID 实机]      — 旧 ID 结构重置保留
 │   │   ├── MTESingularityMinerNode.java — 奇点采矿节点
 │   │   └── MTESingularityDrillingNode.java — 奇点钻井节点
 │   │
@@ -99,7 +98,6 @@ com.miaokatze.gtsr/
 │   │   ├── MTEFilteredCacheNode.java    — 缓存节点抽象基类
 │   │   ├── MTERemoteWorkerNode.java     — 远程工作节点抽象基类
 │   │   ├── MTESteamStorageUnit.java     — 存储单元抽象基类
-│   │   ├── MTELegacyConverter.java      — 旧 ID 占位转换器（44 个实例，首 tick 转换）
 │   │   ├── [6 个 CacheNode 实现]        — Steam/Reinforced/Overpressure/Water/ReinforcedWater/OverpressureWater
 │   │   ├── [14 个仓室]                  — Input/Output/Generic/Cooling/Pressure/Hub/Distilled/MegaAir 系列
 │   │   ├── [3 个 StorageUnit 实现]      — Hub/ReinforcedHub/OverpressureHub
@@ -131,7 +129,6 @@ com.miaokatze.gtsr/
 │   │   └── LootInjectionRunawaySingularity.java — 蒸汽纠缠奇点战利品注入
 │   │
 │   ├── crossmod/                        # 跨模组兼容
-│   │   ├── postea/PosteaCompat.java     — Postea 旧 ID→新 ID 物品映射
 │   │   └── waila/GTSRWailaCompat.java   — WAILA 兼容
 │   │
 │   ├── commands/
@@ -149,7 +146,7 @@ com.miaokatze.gtsr/
 │   └── Config.java                      — metaIdOffset / gtnlEnhancement 配置
 │
 ├── loader/                              # 注册器
-│   ├── MachineLoader.java              — 机器注册（含 44 个 LegacyConverter + 3 台 [OLD]）
+│   ├── MachineLoader.java              — 机器注册
 │   ├── GTSRRecipeLoader.java           — 配方注册
 │   ├── ItemLoader.java                 — 物品注册
 │   └── BlockLoader.java                — 方块注册
@@ -393,7 +390,7 @@ public interface IHubArray {
 |---|---|
 | `GTSRRecipeMaps` | 11 个 RecipeMap 的公开静态字段，可供其他 mod 引用 |
 | `GTSRItemList` | 物品统一索引枚举，通过 `.get(amount)` 获取物品栈 |
-| `MetaTileEntityID` | MTE ID 枚举，BASE=14700 + Config.metaIdOffset（旧段 BASE_OLD=14620） |
+| `MetaTileEntityID` | MTE ID 枚举，BASE=14700 + Config.metaIdOffset |
 | `IHubArray` | 枢纽接口，定义枢纽与节点交互协议 |
 | `IAutoInputHatch` | 自动输入接口，由 CommonMetaTileEntityMixin 统一调度 |
 | `IShiftRightClickDecalcifiable` | 除垢交互接口，由 BaseMetaTileEntityMixin 统一分发 |
@@ -438,11 +435,11 @@ ItemStack singularity = GTSRItemList.SteamEntangledSingularity.get(1);
 
 ### MTE ID 分配表
 
-新段 `BASE = 14700 + Config.metaIdOffset`（默认 0）；旧段锚点 `BASE_OLD = 14620`，两者共享偏移。旧迁移段由 **44 个 `MTELegacyConverter`** 占位（首 tick 转换为新 ID 机器；v1.10.84 新增 4 台对应已发布旧 ID 段），另有 **3 台 `[OLD]` 实机**保留旧 ID 供结构重置。v1.10.84 起四个缓存节点的已发布绝对 ID 14700-14703 经 `PUBLISHED_REMAP[4]`（`getMappedId`）映射到 14706-14709。
+分段 `BASE = 14700 + Config.metaIdOffset`（默认 0）。旧 ID 映射机制（占位转换器/[OLD] 实机/Postea 物品迁移/转换配方）已于 v1.11.34 整体移除。
 
 | ID 段 | 相对 ID | 类别 |
 |---|---|---|
-| 已发布旧节点段 | 0-3 | 已发布缓存节点旧位（绝对 14700-14703）：经 PUBLISHED_REMAP 映射到 14706-14709，由 4 台 [OLD] MTELegacyConverter 放置后转换 |
+| 已发布旧节点段 | 0-3 | 预留（v1.10.84 前 14700-14703 已发布位，映射已于 v1.11.34 移除） |
 | 远程工作节点段 | 4-5 | 2 个远程节点（Miner/Drilling，绝对 14704-14705） |
 | 缓存节点段 | 6-11 | 6 个缓存节点（绝对 14706-14711：Steam/Reinforced Steam/Overpressure Steam/Water/Reinforced Water/Overpressure Water） |
 | 奇点仓段 | 16-19 | 奇点仓四件套（绝对 14716-14719：Singularity Steam/Steam Output/Fluid Input/Fluid Output Compartment） |
@@ -468,4 +465,4 @@ ItemStack singularity = GTSRItemList.SteamEntangledSingularity.get(1);
 
 ---
 
-> **最后核对版本：** v1.10.84 | **核对日期：** 2026-08-21
+> **最后核对版本：** v1.11.34 | **核对日期：** 2026-09-05

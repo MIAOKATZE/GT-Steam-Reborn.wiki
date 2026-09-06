@@ -11,6 +11,8 @@ The 22 multiblock machines are divided into three major systems by base class:
 - **MTESingularityMachineBase System (4 machines)**: Singularity-mechanic machines that run on Steam Entangled Singularities, featuring heat accumulation/singularity production and cross-dimensional void mining. See the corresponding detail pages.
 
 > Note: The Crust Matter Aggregator (CMA) is documented on the Steam Base Machines page but belongs to the MTESingularityMachineBase system, not MTESteamMultiBlockBase.
+>
+> Note: Besides the 22 regular multiblock machines above, GTSR also provides the **Mineral Processing Cluster (in development, rolling out progressively)** — a standalone structure/logistics system composed of 14 modular multiblock machines (1 controller + 7 work units + 5 amplifier units + 1 logistics unit). The cluster is counted separately, is not part of the 22 machines above, and does not form a 4th base class system. See [Mineral Processing Cluster](Mineral-Processing-Cluster_EN).
 
 ## 2. Overview Table
 
@@ -72,6 +74,10 @@ Singularity-mechanic multiblock machines that run on Steam Entangled Singulariti
 - **No 4x Speed**: This system does not enjoy the SteamMultiBlockBase superheated steam 4x speed acceleration.
 
 Included machines: [Crust Matter Aggregator](Steam-Base-Machines_EN#4-crust-matter-aggregator) (see the Steam Base Machines page), [Steam Singularity Entangler](Enhanced-Machines_EN#12-steam-singularity-entangler), [Critical Entangled Singularity Stabilizer](Enhanced-Machines_EN#13-critical-entangled-singularity-stabilizer), [Dense State Steam Manipulator](Enhanced-Machines_EN#14-dense-state-steam-manipulator) (see the Enhanced Machines page).
+
+### Mineral Processing Cluster (14 modular MTEs, counted separately)
+
+The Mineral Processing Cluster (in development, rolling out progressively) **does not belong to the three base class systems above** — it is a structure/logistics system: a main segment plus extension segments form the frame, logistics units define processing chains, work units process along the chains, and amplifier units provide bonuses. Its 14 modular multiblock machines (1 controller + 7 work units + 5 amplifier units + 1 logistics unit) are counted separately from the 22 machines on this page — **the count of 22 is unchanged; the cluster is not a 23rd machine**. See [Mineral Processing Cluster](Mineral-Processing-Cluster_EN).
 
 ## 4. Glossary
 
@@ -146,5 +152,5 @@ See [Enhanced Machines (14 machines)](Enhanced-Machines_EN), including:
 
 ---
 
-> Last verified: v1.10.61 | Date: 2026-08-12
+> Last verified: v1.11.8 | Date: 2026-08-27
 

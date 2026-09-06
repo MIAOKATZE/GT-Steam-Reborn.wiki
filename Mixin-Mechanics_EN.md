@@ -299,7 +299,7 @@ Injects into GT5U's `BaseMetaTileEntity` (the block-entity base class of all MTE
 | Behavior | Calls `decalcifiable.onShiftRightClick(...)`; if it returns true, cancels default behavior and returns true |
 | Interface | `com.miaokatze.gtsr.api.IShiftRightClickDecalcifiable` |
 
-> ℹ️ **Current implementors:** `MTELargeGeothermalSteamBoiler` (LGB), `MTELargeSolarOverpressureArray` (LSOA), and their `[OLD]` variants. This Mixin provides the generic dispatch entry; future machines only need to implement the interface to gain decalcify interaction.
+> ℹ️ **Current implementors:** `MTELargeGeothermalSteamBoiler` (LGB), `MTELargeSolarOverpressureArray` (LSOA). This Mixin provides the generic dispatch entry; future machines only need to implement the interface to gain decalcify interaction.
 
 ---
 

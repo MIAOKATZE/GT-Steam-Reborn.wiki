@@ -28,7 +28,7 @@ This page provides an architecture overview of the GTSR project, for agents or d
 | Name | GTSteamReborn (GT-Steam-Reborn) |
 | Main Package | `com.miaokatze.gtsr` |
 | Main Class | `com.miaokatze.gtsr.main.GTSteamReborn` |
-| MTE ID Base | `BASE = 14700 + Config.metaIdOffset` (default offset 0); legacy anchor `BASE_OLD = 14620` |
+| MTE ID Base | `BASE = 14700 + Config.metaIdOffset` (default offset 0) |
 | Java Version | Java 17 → 8 (jvmDowngrader), source uses modern syntax, compiles to J8 bytecode |
 | MC Version | Minecraft 1.7.10 / Forge 10.13.4.1614 |
 | Build System | Gradle + GTNH Convention Plugin (`com.gtnewhorizons.gtnhconvention`) |
@@ -71,7 +71,7 @@ com.miaokatze.gtsr/
 │   ├── api/enums/
 │   │   ├── GTSRHatchElement.java        — Hatch element enum
 │   │   ├── GTSRItemList.java            — Unified item index enum
-│   │   └── MetaTileEntityID.java        — MTE ID enum (BASE=14700 / BASE_OLD=14620)
+│   │   └── MetaTileEntityID.java        — MTE ID enum (BASE=14700)
 │   │
 │   ├── items/                           # Item implementations (10)
 │   │   ├── AmmoniaCatalyst.java         — Ammonia catalyst x7 variants
@@ -85,11 +85,10 @@ com.miaokatze.gtsr/
 │   │   ├── SteamTurbineCycleOverlimitChip.java — Turbine cycle overlimit chip
 │   │   └── VeinPyrolyzerChip.java       — Vein pyrolyzer chip T1/T2/T3
 │   │
-│   ├── machine/                         # Machine implementations (22 multiblocks + 2 single-block nodes + 3 [OLD])
+│   ├── machine/                         # Machine implementations (22 multiblocks + 2 single-block nodes)
 │   │   ├── [7 MTESteamMultiBlockBase-system machines]
 │   │   ├── [11 MTEEnhancedMultiBlockBase-system machines]
 │   │   ├── [4 MTESingularityMachineBase-system machines] — CMA/CSC/DSM/SSE
-│   │   ├── [3 [OLD] legacy-ID machines] — legacy-ID structure-reset retention
 │   │   ├── MTESingularityMinerNode.java — Singularity Miner Node
 │   │   └── MTESingularityDrillingNode.java — Singularity Drilling Node
 │   │
@@ -99,7 +98,6 @@ com.miaokatze.gtsr/
 │   │   ├── MTEFilteredCacheNode.java    — Filtered cache node abstract base
 │   │   ├── MTERemoteWorkerNode.java     — Remote worker node abstract base
 │   │   ├── MTESteamStorageUnit.java     — Storage unit abstract base
-│   │   ├── MTELegacyConverter.java      — Legacy ID placeholder converter (44 instances, converts on first tick)
 │   │   ├── [6 CacheNode implementations] — Steam/Reinforced/Overpressure/Water/ReinforcedWater/OverpressureWater
 │   │   ├── [14 hatches]                 — Input/Output/Generic/Cooling/Pressure/Hub/Distilled/MegaAir series
 │   │   ├── [3 StorageUnit implementations] — Hub/ReinforcedHub/OverpressureHub
@@ -131,7 +129,6 @@ com.miaokatze.gtsr/
 │   │   └── LootInjectionRunawaySingularity.java — Steam entangled singularity loot injection
 │   │
 │   ├── crossmod/                        # Cross-mod compatibility
-│   │   ├── postea/PosteaCompat.java     — Postea legacy→new ID item mapping
 │   │   └── waila/GTSRWailaCompat.java   — WAILA compatibility
 │   │
 │   ├── commands/
@@ -149,7 +146,7 @@ com.miaokatze.gtsr/
 │   └── Config.java                      — metaIdOffset / gtnlEnhancement configuration
 │
 ├── loader/                              # Registrars
-│   ├── MachineLoader.java              — Machine registration (incl. 44 LegacyConverters + 3 [OLD])
+│   ├── MachineLoader.java              — Machine registration
 │   ├── GTSRRecipeLoader.java           — Recipe registration
 │   ├── ItemLoader.java                 — Item registration
 │   └── BlockLoader.java                — Block registration
@@ -393,7 +390,7 @@ public interface IHubArray {
 |---|---|
 | `GTSRRecipeMaps` | Public static fields for 11 RecipeMaps, can be referenced by other mods |
 | `GTSRItemList` | Unified item index enum, get item stacks via `.get(amount)` |
-| `MetaTileEntityID` | MTE ID enum, BASE=14700 + Config.metaIdOffset (legacy BASE_OLD=14620) |
+| `MetaTileEntityID` | MTE ID enum, BASE=14700 + Config.metaIdOffset |
 | `IHubArray` | Hub interface, defines hub-node interaction protocol |
 | `IAutoInputHatch` | Auto-input interface, scheduled by CommonMetaTileEntityMixin |
 | `IShiftRightClickDecalcifiable` | Decalcify interaction interface, dispatched by BaseMetaTileEntityMixin |
@@ -438,11 +435,11 @@ All GTSR custom NBT keys use the `gtsr.` prefix:
 
 ### MTE ID Allocation Table
 
-New segment `BASE = 14700 + Config.metaIdOffset` (default 0); legacy anchor `BASE_OLD = 14620`, both share the same offset. The legacy migration segment is occupied by **44 `MTELegacyConverter`** placeholders (converting old machines to new-ID machines on first tick; 4 added in v1.10.84 for the published legacy node IDs), plus **3 `[OLD]` machines** that keep their legacy IDs for structure resets. Since v1.10.84, the published absolute IDs 14700-14703 of the four cache nodes map through `PUBLISHED_REMAP[4]` (`getMappedId`) to 14706-14709.
+Segmented `BASE = 14700 + Config.metaIdOffset` (default 0). The legacy-ID mapping mechanism (placeholder converters / [OLD] machines / Postea item migration / conversion recipes) was fully removed in v1.11.34.
 
 | ID Segment | Relative IDs | Category |
 |---|---|---|
-| Published legacy node segment | 0-3 | Published cache node legacy slots (absolute 14700-14703): mapped via PUBLISHED_REMAP to 14706-14709, converted on placement by 4 [OLD] MTELegacyConverter machines |
+| Published legacy node segment | 0-3 | Reserved (published slots 14700-14703 before v1.10.84; mapping removed in v1.11.34) |
 | Remote worker node segment | 4-5 | 2 remote worker nodes (Miner/Drilling, absolute 14704-14705) |
 | Cache node segment | 6-11 | 6 cache nodes (absolute 14706-14711: Steam/Reinforced Steam/Overpressure Steam/Water/Reinforced Water/Overpressure Water) |
 | Singularity compartment segment | 16-19 | Singularity compartment set (absolute 14716-14719: Singularity Steam/Steam Output/Fluid Input/Fluid Output Compartment) |
@@ -468,4 +465,4 @@ New segment `BASE = 14700 + Config.metaIdOffset` (default 0); legacy anchor `BAS
 
 ---
 
-> **Last verified version:** v1.10.84 | **Verification date:** 2026-08-21
+> **Last verified version:** v1.11.34 | **Verification date:** 2026-09-05

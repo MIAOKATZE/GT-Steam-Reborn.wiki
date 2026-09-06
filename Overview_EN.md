@@ -38,13 +38,12 @@ Dependencies required by the mod (runtime / compile-time) are listed below:
 | ModularUI | 1.3.4 | Required (runtime + compile) | Machine GUI construction |
 | ModularUI2 | 2.3.79 | Required (runtime + compile) | Next-gen GUI framework (Flow layout, SyncValue) |
 | GTNHLib | 0.11.23 | Required (runtime + compile) | GTNH common utility library, jvmDowngrader stubs |
-| Postea | 1.2.5 | Required (runtime + compile) | ItemStackReplacementManager legacy ID → new ID mapping (V2 meta migration) |
 | NEI (Not Enough Items) | 2.8.110-GTNH | Required (compile) | HandlerInfo / RecipeMapBuilder.neiHandlerInfo(), NEI pseudo-recipe display |
 | IC2 | 2.2.828-experimental (API) | Required (compile) | IElectricItem support for charging stations |
 | etfuturum (EFR) | (with GTNH beta-2) | Optional (recipe reference) | blast_furnace block reference |
 | BuildCraft | (with GTNH beta-2) | Optional (recipe reference) | Tank reference |
 
-> **Note:** etfuturum (EFR) and BuildCraft are only referenced for blocks in recipes; their absence won't cause crashes but related crafting will fail. NEI and IC2 are compile-time API dependencies (provided at runtime by the GTNH pack). GT5U, GT++, bartworks, AE2, StructureLib, ModularUI, ModularUI2, GTNHLib, and Postea are hard dependencies.
+> **Note:** etfuturum (EFR) and BuildCraft are only referenced for blocks in recipes; their absence won't cause crashes but related crafting will fail. NEI and IC2 are compile-time API dependencies (provided at runtime by the GTNH pack). GT5U, GT++, bartworks, AE2, StructureLib, ModularUI, ModularUI2, and GTNHLib are hard dependencies.
 
 ## 4. Compatibility Information
 

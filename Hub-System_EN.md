@@ -66,11 +66,9 @@ The table below lists the core parameters of the twelve node/compartment types i
 > - **Capacity limit tier** (S4): the whole cache node family plus the two receiving compartments (Singularity Steam Compartment, Singularity Fluid Input Compartment) support a 9-step cycle {100, 80, 60, 40, 20, 10, 5, 2, 1}% (see §4.5); send-type compartments are excluded.
 > - Breaking a bound node/compartment drops it with the hub binding retained.
 
-<img src="images/MTECacheNodes.png" width="300" alt="Cache Nodes">
+<img src="images/MTECacheNodesAndSingularityCompartments.png" width="300" alt="Cache Nodes & Singularity Compartments">
 
 <img src="images/MTERemoteWorkerNodes.png" width="300" alt="Remote Worker Nodes">
-
-Singularity compartment group image (image pending)
 
 > ℹ️ **Note:** Cache nodes are digital tanks; they can store and auto-output independently without binding to a hub.
 
@@ -84,6 +82,8 @@ Singularity compartment group image (image pending)
 2. Hold the node item and right-click the hub controller
 3. System checks: chip installed? Enough singularities in inventory? → Consumes singularity, writes NBT, hub registers node
 4. First binding defaults to **output mode** (hub → node pushes fluid)
+
+> ℹ️ **Whole-stack bind (since v1.11.32)**: hold a node item and **Alt+right-click** the hub controller to bind the entire held stack at once (singularity cost = per-node cost × stack size); a plain right-click still binds/flips/unbinds a single item.
 
 > ℹ️ **Binding maintenance (since v1.10.83)**: after a successful binding, the node/compartment re-registers with its hub idempotently every 600 ticks (30 seconds; retried 20 ticks after a failure); if a hub is demolished and rebuilt at the same position, bindings recover automatically within 30 seconds — no re-binding needed. Hubs without a chip also periodically prune dangling binding records (only fluid transfer itself requires a chip).
 

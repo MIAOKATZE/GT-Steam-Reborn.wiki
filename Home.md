@@ -12,9 +12,9 @@
 
 ## 项目简介 / Introduction
 
-GT-Steam-Reborn (GTSR) 是一个 GregTech New Horizons (GTNH) 扩展模组，**补充蒸汽时代并显著拓展蒸汽用途**，提供 22 台多方块蒸汽机器、8 个单方块节点、15 类仓室、4 个奇点仓与 3 种存储单元、11 个 RecipeMap 与 11 个 Mixin 机制，以及一套枢纽-节点绑定系统。它填补了 GTNH 蒸汽阶段到电力阶段之间的玩法空白，让蒸汽成为一条可行且有深度的进阶路线，而非过渡阶段。
+GT-Steam-Reborn (GTSR) 是一个 GregTech New Horizons (GTNH) 扩展模组，**补充蒸汽时代并显著拓展蒸汽用途**，提供 22 台多方块蒸汽机器、8 个单方块节点、15 类仓室、4 个奇点仓与 3 种存储单元、11 个 RecipeMap 与 11 个 Mixin 机制、一套枢纽-节点绑定系统，以及一套矿物处理集群（开发中，逐步实装）。它填补了 GTNH 蒸汽阶段到电力阶段之间的玩法空白，让蒸汽成为一条可行且有深度的进阶路线，而非过渡阶段。
 
-GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplements the Steam Age and significantly expands steam usage**, providing 22 multiblock steam machines, 8 single-block nodes, 15 hatch types, 4 singularity compartments and 3 storage units, 11 RecipeMaps, 11 Mixin mechanisms, and a Hub-Node binding system. It fills the gameplay gap between the steam age and the electric age in GTNH, making steam a viable and deep progression path rather than a transient phase.
+GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplements the Steam Age and significantly expands steam usage**, providing 22 multiblock steam machines, 8 single-block nodes, 15 hatch types, 4 singularity compartments and 3 storage units, 11 RecipeMaps, 11 Mixin mechanisms, a Hub-Node binding system, and a mineral processing cluster (in development, rolling out progressively). It fills the gameplay gap between the steam age and the electric age in GTNH, making steam a viable and deep progression path rather than a transient phase.
 
 > ⚠️ 这是一个非官方模组，请避免在 GTNH 官方论坛讨论。  
 > ⚠️ This is an unofficial mod. Please avoid discussing it in official GTNH forums.
@@ -36,6 +36,7 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 | 06 | Mixin 机制 | [Mixin-Mechanics_CN](Mixin-Mechanics_CN) |
 | 07 | 架构总览 | [Architecture_CN](Architecture_CN) |
 | 08 | 失控奇点系统 | [Singularity-System_CN](Singularity-System_CN) |
+| 09 | 矿物处理集群 | [Mineral-Processing-Cluster_CN](Mineral-Processing-Cluster_CN) |
 
 ### English Version / 英文版
 
@@ -50,6 +51,7 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 | 06 | Mixin Mechanics | [Mixin-Mechanics_EN](Mixin-Mechanics_EN) |
 | 07 | Architecture | [Architecture_EN](Architecture_EN) |
 | 08 | Runaway Singularity System | [Singularity-System_EN](Singularity-System_EN) |
+| 09 | Mineral Processing Cluster | [Mineral-Processing-Cluster_EN](Mineral-Processing-Cluster_EN) |
 
 ---
 
@@ -100,7 +102,7 @@ GT-Steam-Reborn (GTSR) is a GregTech New Horizons expansion mod that **supplemen
 | ModularUI2 | 2.3.79 |
 | Java | 17 → 8 (jvmDowngrader) |
 | Mixin | SpongePowered Mixin (GTNH branch, 11 classes) |
-| MTE ID 基准 / MTE ID Base | 14700 + Config.metaIdOffset（旧段锚点 14620） |
+| MTE ID 基准 / MTE ID Base | 14700 + Config.metaIdOffset |
 | 主包 / Main Package | `com.miaokatze.gtsr` |
 
 详见 [架构总览 / Architecture](Architecture_CN)。
@@ -120,4 +122,4 @@ All data in this wiki is verified against the project source code. In case of di
 - [GitHub 仓库 / Repository](https://github.com/MIAOKATZE/GT-Steam-Reborn)
 - [GTNH 官方 / GTNH Official](https://www.gtnewhorizons.com/)
 
-> 最后核对版本: v1.10.84 | 核对日期: 2026-08-21
+> 最后核对版本: v1.11.8 | 核对日期: 2026-08-27

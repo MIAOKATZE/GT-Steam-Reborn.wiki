@@ -299,7 +299,7 @@ GT5U 的 `OutputBus_Steam.mteClasses()` 仅返回 `MTEHatchSteamBusOutput.class`
 | 行为 | 调用 `decalcifiable.onShiftRightClick(...)`，返回 true 时取消默认行为并返回 true |
 | 接口 | `com.miaokatze.gtsr.api.IShiftRightClickDecalcifiable` |
 
-> ℹ️ **当前实现类：** `MTELargeGeothermalSteamBoiler`（LGB）、`MTELargeSolarOverpressureArray`（LSOA）及其 `[OLD]` 版本。该 Mixin 提供通用分发入口，后续机器只需实现接口即可获得除垢交互。
+> ℹ️ **当前实现类：** `MTELargeGeothermalSteamBoiler`（LGB）、`MTELargeSolarOverpressureArray`（LSOA）。该 Mixin 提供通用分发入口，后续机器只需实现接口即可获得除垢交互。
 
 ---
 

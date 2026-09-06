@@ -309,7 +309,7 @@ GTSR 的 RecipeMap 分为两类：
 | RecipeMap 注册 | `src/main/java/com/miaokatze/gtsr/api/recipe/GTSRRecipeMaps.java` |
 | 配方加载 | `src/main/java/com/miaokatze/gtsr/loader/GTSRRecipeLoader.java` |
 | 注册时机 | PostInit 阶段（`GTSRRecipeLoader.run()`） |
-| 注册顺序 | 焦炉 → 平炉 → 制氨 → 空压机 → 离心机 → 芯片 → 催化剂 → 缓存节点 → 魔力环绕器 → 枢纽终端 → 节点清 NBT → 节点 → 多方块工作台 → 多方块组装机 → 仓室 → 蒸馏水仓 → 地热锅炉显示 → 流体钻井显示 → GSC 显示 → SSE 显示 → CSC 显示 → DSM 显示 → 加固砖高炉 → 旧机器转换 |
+| 注册顺序 | 焦炉 → 平炉 → 制氨 → 空压机 → 离心机 → 芯片 → 催化剂 → 缓存节点 → 魔力环绕器 → 枢纽终端 → 节点清 NBT → 节点 → 多方块工作台 → 多方块组装机 → 仓室 → 蒸馏水仓 → 地热锅炉显示 → 流体钻井显示 → GSC 显示 → SSE 显示 → CSC 显示 → DSM 显示 → 加固砖高炉 |
 
 ### 11.2 空值安全机制
 

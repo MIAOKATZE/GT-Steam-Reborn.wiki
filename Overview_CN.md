@@ -38,13 +38,12 @@ GTSR 围绕蒸汽时代扩展提供四大核心功能：
 | ModularUI | 1.3.4 | 必需（运行时 + 编译时） | 机器 GUI 构建 |
 | ModularUI2 | 2.3.79 | 必需（运行时 + 编译时） | 新一代 GUI 框架（Flow 布局、SyncValue） |
 | GTNHLib | 0.11.23 | 必需（运行时 + 编译时） | GTNH 通用工具库、jvmDowngrader stubs |
-| Postea | 1.2.5 | 必需（运行时 + 编译时） | ItemStackReplacementManager 旧 ID → 新 ID 映射（V2 meta 迁移） |
 | NEI (Not Enough Items) | 2.8.110-GTNH | 必需（编译时） | HandlerInfo / RecipeMapBuilder.neiHandlerInfo()、NEI 伪配方展示 |
 | IC2 | 2.2.828-experimental（API） | 必需（编译时） | IElectricItem 充电站支持 |
 | etfuturum（EFR） | （随 GTNH beta-2） | 可选（配方引用） | 高炉方块 blast_furnace 引用 |
 | BuildCraft | （随 GTNH beta-2） | 可选（配方引用） | 储罐引用 |
 
-> **说明：** etfuturum（EFR）、BuildCraft 仅在配方中被引用方块，缺失不会导致崩溃但相关合成会失效。NEI、IC2 为编译期 API 依赖（运行时随 GTNH 整合包提供）。GT5U、GT++、bartworks、AE2、StructureLib、ModularUI、ModularUI2、GTNHLib、Postea 为硬依赖。
+> **说明：** etfuturum（EFR）、BuildCraft 仅在配方中被引用方块，缺失不会导致崩溃但相关合成会失效。NEI、IC2 为编译期 API 依赖（运行时随 GTNH 整合包提供）。GT5U、GT++、bartworks、AE2、StructureLib、ModularUI、ModularUI2、GTNHLib 为硬依赖。
 
 ## 4. 兼容性信息
 

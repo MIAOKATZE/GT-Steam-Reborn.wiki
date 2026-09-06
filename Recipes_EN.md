@@ -309,7 +309,7 @@ The Gear Steam Compressor (GSC, 自驱式机械蒸汽压缩机) compresses regul
 | RecipeMap Registration | `src/main/java/com/miaokatze/gtsr/api/recipe/GTSRRecipeMaps.java` |
 | Recipe Loading | `src/main/java/com/miaokatze/gtsr/loader/GTSRRecipeLoader.java` |
 | Registration Timing | PostInit phase (`GTSRRecipeLoader.run()`) |
-| Registration Order | Coke Oven → Siemens-Martin → Ammonia → Air Compressor → Centrifuge → Chips → Catalysts → Cache Nodes → Tiny Planet → Hub Terminal → Node NBT Clear → Nodes → Multiblock Workbench → Multiblock Assembler → Hatches → Distilled Water Hatch → Geothermal Boiler Display → Fluid Drill Display → GSC Display → SSE Display → CSC Display → DSM Display → Reinforced Brick Blast Furnace → Legacy Conversion |
+| Registration Order | Coke Oven → Siemens-Martin → Ammonia → Air Compressor → Centrifuge → Chips → Catalysts → Cache Nodes → Tiny Planet → Hub Terminal → Node NBT Clear → Nodes → Multiblock Workbench → Multiblock Assembler → Hatches → Distilled Water Hatch → Geothermal Boiler Display → Fluid Drill Display → GSC Display → SSE Display → CSC Display → DSM Display → Reinforced Brick Blast Furnace |
 
 ### 11.2 Null Safety Mechanism
 
