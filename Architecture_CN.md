@@ -2,16 +2,16 @@
 
 本页为 GTSR 项目的架构概览，供 agent 或开发者快速预览项目结构、包组织、类继承体系与核心接口。所有数据与源码核对。
 
-> ℹ️ **数据声明：** 本页数据核对自 `MetaTileEntityID.java`、`GTSRRecipeMaps.java`、`mixin/` 目录下 11 个源码文件。与 sum 文档不一致处以源码为准。
+> ℹ️ **数据声明：** 本页数据核对自 `MetaTileEntityID.java`、`GTSRRecipeMaps.java`、`mixin/` 目录下 12 个源码文件。与 sum 文档不一致处以源码为准。
 
 ## 目录
 
 1. [项目架构概述](#1-项目架构概述)
 2. [源码包结构](#2-源码包结构)
 3. [核心基类体系](#3-核心基类体系)
-4. [机器列表（22 台）](#4-机器列表22-台)
+4. [机器列表（23 台）](#4-机器列表23-台)
 5. [RecipeMap 列表（11 个）](#5-recipemap-列表11-个)
-6. [Mixin 列表（11 个）](#6-mixin-列表11-个)
+6. [Mixin 列表（12 个）](#6-mixin-列表12-个)
 7. [Hub-Node 系统架构](#7-hub-node-系统架构)
 8. [开发接口](#8-开发接口)
 9. [附录](#9-附录)
@@ -29,10 +29,10 @@
 | 主包 | `com.miaokatze.gtsr` |
 | 主类 | `com.miaokatze.gtsr.main.GTSteamReborn` |
 | MTE ID 基准 | `BASE = 14700 + Config.metaIdOffset`（默认偏移 0） |
-| Java 版本 | Java 17 → 8（jvmDowngrader），源码可用现代语法，编译为 J8 字节码 |
+| Java 版本 | Java 17 → 8（jabel），源码可用现代语法，编译为 J8 字节码 |
 | MC 版本 | Minecraft 1.7.10 / Forge 10.13.4.1614 |
 | 构建系统 | Gradle + GTNH Convention Plugin（`com.gtnewhorizons.gtnhconvention`） |
-| Mixin | SpongePowered Mixin（GTNH 分支，11 个 Mixin 类，`required: true`） |
+| Mixin | SpongePowered Mixin（GTNH 分支，12 个 Mixin 类，`required: true`） |
 
 ### 依赖关系
 
@@ -58,7 +58,7 @@ com.miaokatze.gtsr/
 │   │   ├── GTSRRecipeMaps.java          — 11 个 RecipeMap 定义
 │   │   └── FluidGridFrontend.java       — 大气离心机专用 Frontend
 │   ├── compat/                          # 上游兼容层
-│   │   ├── GTVersionCompat.java         — GT5U beta-1/beta-2 版本差异兼容
+│   │   ├── GTVersionCompat.java         — GT5U beta-1/beta-2/beta-3 三态版本差异兼容（beta-3 为编译目标）
 │   │   ├── SteamCoolingSupport.java     — 冷却产物推送辅助
 │   │   ├── ICoolingHatchHolder.java     — 冷却仓列表访问接口（Mixin 用）
 │   │   └── GTSRHatchFluidAccess.java    — 仓流体访问辅助
@@ -73,6 +73,11 @@ com.miaokatze.gtsr/
 │   │   ├── GTSRItemList.java            — 物品统一索引枚举
 │   │   └── MetaTileEntityID.java        — MTE ID 枚举（BASE=14700）
 │   │
+│   ├── api/progress/                    # 进度词条（机器进度显示）
+│   │   ├── GTSRProgressEntry.java       — 进度显示词条（取值与格式化口径）
+│   │   ├── GTSRProgressBar.java         — 进度条容器（词条注册/查询/客户端同步）
+│   │   └── IGTSRProgressProvider.java   — 进度提供者接口
+│   │
 │   ├── items/                           # 物品实现（10 个）
 │   │   ├── AmmoniaCatalyst.java         — 制氨催化剂×7 变体
 │   │   ├── CriticalSteamEntangledSingularity.java — 临界纠缠奇点
@@ -85,15 +90,26 @@ com.miaokatze.gtsr/
 │   │   ├── SteamTurbineCycleOverlimitChip.java — 涡轮循环超限芯片
 │   │   └── VeinPyrolyzerChip.java       — 矿脉裂解器芯片 T1/T2/T3
 │   │
-│   ├── machine/                         # 机器实现（22 台多方块 + 2 单方块节点）
+│   ├── machine/                         # 机器实现（23 台多方块 + 2 单方块节点）
 │   │   ├── [7 台 MTESteamMultiBlockBase 体系机器]
 │   │   ├── [11 台 MTEEnhancedMultiBlockBase 体系机器]
 │   │   ├── [4 台 MTESingularityMachineBase 体系机器] — CMA/CSC/DSM/SSE
+│   │   ├── MTEThermoChemicalDenseSteamGenerator.java — 热化学致密蒸汽发生系统 (TCDS)
 │   │   ├── MTESingularityMinerNode.java — 奇点采矿节点
-│   │   └── MTESingularityDrillingNode.java — 奇点钻井节点
+│   │   ├── MTESingularityDrillingNode.java — 奇点钻井节点
+│   │   ├── tcds/                        # TCDS 机器族配套
+│   │   │   └── TcdsParticleFx / TcdsParticleFxClient — TCDS 粒子特效
+│   │   ├── cluster/                     # 矿物处理集群（主控 + 单元/增幅 + 支撑类）
+│   │   │   ├── MTESteamMineralLogisticsCluster.java — 集群主控（Steam Mineral Logistics Cluster）
+│   │   │   ├── MTEClusterUnitBase.java  — 集群单元抽象基类（extends MTEGTSRMultiBlockBase）
+│   │   │   ├── [13 个注册单元/增幅 MTE]  — 破碎/洗矿/离心/热离心/筛分/磁选/熔炼单元 + 并行/速度/初级/次级/省汽增幅 + 物流单元
+│   │   │   └── [支撑类]                 — 链执行 FSM/拓扑/蒸汽经济/持久化/粒子特效等
+│   │   └── turbine/                     # MSTA 配套（结构定义与蒸汽类型表）
 │   │
 │   ├── machine/base/                    # 机器基类与仓室
 │   │   ├── IHubArray.java              — 枢纽接口
+│   │   ├── MTEGTSRMultiBlockBase.java  — GTSR 多方块机器基类（extends MTEEnhancedMultiBlockBase）
+│   │   ├── MTEHubArrayBase.java        — 枢纽阵列抽象基类（跨维度节点解析，extends MTEGTSRMultiBlockBase）
 │   │   ├── MTESingularityMachineBase.java — 奇点机器抽象基类
 │   │   ├── MTEFilteredCacheNode.java    — 缓存节点抽象基类
 │   │   ├── MTERemoteWorkerNode.java     — 远程工作节点抽象基类
@@ -139,8 +155,14 @@ com.miaokatze.gtsr/
 │       ├── HubTeleportUtil.java         — 枢纽跨维度传送
 │       ├── OreCrushedUtil.java          — 粗矿产出辅助
 │       ├── CriticalSingularityTexture.java — 临界奇点材质
+│       ├── GTSRFluidWindowTexture.java — 流体窗口贴图（自定义 ITexture，方块面绘制流体 still 贴图）
 │       ├── SingularityDropExplosion.java — 奇点爆炸
 │       └── UnitFormatUtil.java          — 单位格式化
+│
+├── crossmod/                           # 跨模组任务注入
+│   └── bq/
+│       ├── BqCompat.java               — BetterQuesting 兼容入口
+│       └── BqQuestInjector.java        — BQ 任务注入
 │
 ├── config/
 │   └── Config.java                      — metaIdOffset / gtnlEnhancement 配置
@@ -149,14 +171,16 @@ com.miaokatze.gtsr/
 │   ├── MachineLoader.java              — 机器注册
 │   ├── GTSRRecipeLoader.java           — 配方注册
 │   ├── ItemLoader.java                 — 物品注册
-│   └── BlockLoader.java                — 方块注册
+│   ├── BlockLoader.java                — 方块注册
+│   └── recipes/                        # 配方实现类
+│       └── MultiblockMachineRecipes / ProcessingMachineRecipes / ClusterRecipes 等 — 多方块机器/加工机器/集群配方
 │
 ├── main/
 │   ├── GTSteamReborn.java              — @Mod 主类
 │   ├── CommonProxy.java                — 通用代理
 │   └── ClientProxy.java                — 客户端代理
 │
-├── mixin/                               # 11 个 Mixin 类
+├── mixin/                               # 12 个 Mixin 类
 │   ├── MTESteamMultiBaseMixin.java
 │   ├── MTEHatchCustomFluidBaseMixin.java
 │   ├── MTEHatchInputMixin.java
@@ -167,6 +191,7 @@ com.miaokatze.gtsr/
 │   ├── SteamHatchElementOutputBusMixin.java
 │   ├── CommonMetaTileEntityMixin.java
 │   ├── BaseMetaTileEntityMixin.java
+│   ├── StructureCheckerMixin.java      — StructureChecker 红石仓放行
 │   ├── GTSRMixinPlugin.java             — Mixin 配置插件（GTNL 加载探测）
 │   └── gtnl/
 │       └── SteamMultiMachineBaseGTNLMixin.java — GTNL 蒸汽机兼容（@Pseudo）
@@ -181,7 +206,7 @@ com.miaokatze.gtsr/
 
 ## 3. 核心基类体系
 
-GTSR 的 22 台多方块机器分为三大体系，分别继承自不同的基类。
+GTSR 的多方块机器分为四大体系，分别继承自不同的基类：前三大体系覆盖 22 台主力机器，第四体系为 GTSR 自有基类 `MTEGTSRMultiBlockBase`（TCDS 与矿物处理集群机器族）。
 
 ### A. MTESteamMultiBlockBase 体系（7 台）— 双级蒸汽多方块
 
@@ -244,6 +269,23 @@ MTESingularityMachineBase<T> (GTSR, extends MTEEnhancedMultiBlockBase)
 └── MTESteamSingularityEntangler   蒸汽奇点纠缠装置 (SSE)
 ```
 
+### D. MTEGTSRMultiBlockBase 体系 — GTSR 自有多方块基类（TCDS + 集群）
+
+继承自 GTSR 自有的 `MTEGTSRMultiBlockBase<T>`（`common/machine/base/`，本身继承 GTNH `MTEEnhancedMultiBlockBase`）。枢纽阵列层（Steam/Water Hub）与 TCDS、矿物处理集群机器族均基于此基类。
+
+```
+MTEGTSRMultiBlockBase<T> (GTSR, extends MTEEnhancedMultiBlockBase)
+│
+├── MTEHubArrayBase (abstract)            枢纽阵列抽象基类（跨维度节点解析）
+│   ├── MTESteamHubArray                  蒸汽枢纽阵列 (SHA)
+│   └── MTEWaterHubArray                  蓄水枢纽阵列 (WHA)
+├── MTEThermoChemicalDenseSteamGenerator  热化学致密蒸汽发生系统 (TCDS)
+├── MTESteamMineralLogisticsCluster       蒸汽矿物物流集群主控
+└── MTEClusterUnitBase (abstract)         集群单元/增幅抽象基类
+```
+
+> TCDS 详情见 [热化学致密蒸汽发生系统](Dense-Steam-Generator_CN)；集群 14 个 MTE（相对 ID 351-364）见 [矿物处理集群](Mineral-Processing-Cluster_CN)。
+
 ### 单方块节点与奇点仓体系（8 节点 + 4 奇点仓）
 
 ```
@@ -272,9 +314,9 @@ MetaTileEntity (GregTech)
 
 ---
 
-## 4. 机器列表（22 台）
+## 4. 机器列表（23 台）
 
-下表列出全部 22 台多方块机器，含中文名、英文名、缩写、基类与等级数。
+下表列出全部 23 台多方块机器，含中文名、英文名、缩写、基类与等级数。
 
 | # | 类名 | 中文名 | 英文名 | 缩写 | 基类 | 等级数 |
 |---|---|---|---|---|---|---|
@@ -300,8 +342,9 @@ MetaTileEntity (GregTech)
 | 20 | MTECriticalSingularityCompressor | 临界纠缠奇点稳定装置 | Critical Entangled Singularity Stabilizer | CSC | SingularityMachineBase | 2 |
 | 21 | MTEDenseStateManipulator | 致密态蒸汽操控装置 | Dense State Steam Manipulator | DSM | SingularityMachineBase | 2 |
 | 22 | MTESteamSingularityEntangler | 蒸汽奇点纠缠装置 | Steam Singularity Entangler | SSE | SingularityMachineBase | 1 |
+| 23 | MTEThermoChemicalDenseSteamGenerator | 热化学致密蒸汽发生系统 | ThermoChemical Dense Steam Generator | TCDS | GTSRMultiBlockBase | 1 |
 
-> **统计：** Enhanced 体系 11 台 + SteamMultiBase 体系 7 台 + SingularityMachineBase 体系 4 台 = 22 台多方块机器。另有 6 个缓存节点 + 2 个远程工作节点 = 8 个单方块节点。
+> **统计：** Enhanced 体系 11 台 + SteamMultiBase 体系 7 台 + SingularityMachineBase 体系 4 台 + GTSRMultiBlockBase 体系（TCDS）1 台 = 23 台多方块机器。另有矿物处理集群 14 个 MTE（相对 ID 351-364：集群主控 + 破碎/洗矿/离心/热离心/筛分/磁选/熔炼 7 个工作单元 + 并行/速度/初级/次级/省汽 5 个增幅单元 + 物流单元，基类 `MTEClusterUnitBase`，见 [矿物处理集群](Mineral-Processing-Cluster_CN)），以及 6 个缓存节点 + 2 个远程工作节点 = 8 个单方块节点。
 
 ---
 
@@ -327,9 +370,9 @@ GTSR 定义了 11 个自定义 RecipeMap，均在 `com.miaokatze.gtsr.api.recipe
 
 ---
 
-## 6. Mixin 列表（11 个）
+## 6. Mixin 列表（12 个）
 
-GTSR 通过 11 个 Mixin 类向 GT5U、GT++ 与 GTNL 注入增强行为。详细说明见 [Mixin 机制](Mixin-Mechanics_CN) 页面。
+GTSR 通过 12 个 Mixin 类向 GT5U、GT++ 与 GTNL 注入增强行为。详细说明见 [Mixin 机制](Mixin-Mechanics_CN) 页面。
 
 | # | Mixin 类 | 目标类 | 用途 | 详情 |
 |---|---|---|---|---|
@@ -344,6 +387,7 @@ GTSR 通过 11 个 Mixin 类向 GT5U、GT++ 与 GTNL 注入增强行为。详细
 | 9 | CommonMetaTileEntityMixin | `CommonMetaTileEntity` | 统一自动输入调度 | [查看](Mixin-Mechanics_CN) |
 | 10 | BaseMetaTileEntityMixin | `BaseMetaTileEntity` | 空手潜行右击除垢 | [查看](Mixin-Mechanics_CN) |
 | 11 | SteamMultiMachineBaseGTNLMixin | `com.science.gtnl...SteamMultiMachineBase`（@Pseudo） | GTNL 蒸汽机过热加速 + 冷却产物推送 | [查看](Mixin-Mechanics_CN) |
+| 12 | StructureCheckerMixin | `gregtech.api.structure.StructureChecker` | 红石仓结构校验放行：任意多方块可装入最多 4 个红石仓（第 5 个起结构失败并写入超限错误），并向红石仓注册控制器供其输出红石信号 | [查看](Mixin-Mechanics_CN) |
 
 ---
 
@@ -369,7 +413,7 @@ public interface IHubArray {
 | 实现类 | 接受节点类型 | 跨维度 |
 |---|---|---|
 | MTESteamHubArray | `steam` | ✔️ 支持 |
-| MTEWaterHubArray | `water` | ❌ 仅同维度 |
+| MTEWaterHubArray | `water` | ✔️ 支持（MTEHubArrayBase 以 `DimensionManager.getWorld(bound.dimensionId)` 解析跨维度节点，dim 字段随 NBT 持久化） |
 | MTESingularityDrillingHub | `singularity` | ✔️ 支持 |
 
 ### 节点体系
@@ -444,10 +488,12 @@ ItemStack singularity = GTSRItemList.SteamEntangledSingularity.get(1);
 | 缓存节点段 | 6-11 | 6 个缓存节点（绝对 14706-14711：Steam/Reinforced Steam/Overpressure Steam/Water/Reinforced Water/Overpressure Water） |
 | 奇点仓段 | 16-19 | 奇点仓四件套（绝对 14716-14719：Singularity Steam/Steam Output/Fluid Input/Fluid Output Compartment） |
 | 枢纽段 | 50-52 | 蒸汽枢纽阵列、蓄水枢纽阵列、奇点钻井枢纽 |
-| 蒸汽基类段 | 100-108 | 9 台（SFD/CSB/CMA(占 102 槽)/VSP/LSF/AC/ATC/LGB/LSOA） |
+| 蒸汽基类段 | 100-109 | 10 台（SFD/CSB/CMA(占 102 槽)/VSP/LSF/AC/ATC/LGB/LSOA/TCDS=109 即绝对 14809） |
 | 工作机器段 | 150-156 | 7 台（MSTA/KPA/LCO/SMF/AP/GSC/RBBF） |
 | 临界段 | 200-202 | 3 台奇点机器（CSC/DSM/SSE） |
 | 仓室段 | 250-267 | 18 个仓室与存储单元（蒸汽/Hub/耐压/冷却/巨型空气/蒸馏水/超压轮机/红石/存储单元系列） |
+| 集群段 | 351-364 | 14 个集群 MTE（绝对 15051-15064：主控 + 7 工作单元 + 5 增幅单元 + 物流单元） |
+| 硬边界 | 365+ | 禁用：GT5U 自绝对 15065 起为 EV*A 无线能量仓连续占用区（v1.20.2 曾误置 TCDS 于相对 366 引发注册冲突，v1.20.3 迁至 109） |
 
 ### 构建信息
 
@@ -462,7 +508,9 @@ ItemStack singularity = GTSRItemList.SteamEntangledSingularity.get(1);
 - [Hub-Node 系统完整指南](Hub-System_CN)
 - [配方系统](Recipes_CN)
 - [Mixin 机制详解](Mixin-Mechanics_CN)
+- [热化学致密蒸汽发生系统](Dense-Steam-Generator_CN)
+- [矿物处理集群](Mineral-Processing-Cluster_CN)
 
 ---
 
-> **最后核对版本：** v1.11.34 | **核对日期：** 2026-09-05
+> **最后核对版本：** v1.20.8 | **核对日期：** 2026-09-07

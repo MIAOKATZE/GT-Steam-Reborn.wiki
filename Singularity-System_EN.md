@@ -17,7 +17,7 @@ The Runaway Singularity is a placeable special block entity in GTSR, spawned aut
 
 ## 1. Overview
 
-(Picture pending)
+> 📷 Image placeholder: runaway singularity rendering (accretion disk / glow / light-sheet visuals under different parameter combinations)
 
 The runaway singularity block (`BlockRunawaySingularity`, tile entity `TileRunawaySingularity`) can be placed in the world. Multiblock machines (Steam Singularity Entangler SSE, Critical Singularity Compressor CSC, Dense State Steam Manipulator DSM, Crust Matter Aggregator CMA) spawn it **lazily** at their locator positions according to per-machine specs: the block is only placed when the position is air (existing NBT is never overwritten); it is lazily removed on the next check when the machine stops, idles, or its structure breaks; removing the controller also cleans up the singularity.
 
@@ -114,4 +114,4 @@ Dropping the Critical Steam Entangled Singularity item triggers a delayed explos
 
 [Back to Home](Home) | [中文](Singularity-System_CN)
 
-> Last verified: v1.10.57 | Date: 2026-08-11
+> Last verified: v1.20.8 | Date: 2026-09-07

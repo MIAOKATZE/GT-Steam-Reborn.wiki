@@ -40,6 +40,8 @@ GTSR defines a total of **11 RecipeMaps**, each bound to one or more multiblock 
 | 10 | `steamFluidDrillRecipes` | Steam Fluid Drill (蒸汽流体钻井, SFD) | Water / Distilled Water / Saltwater / Lava output display | 0 / 0, 0 / 1 |
 | 11 | `gearSteamCompressorRecipes` | Gear Steam Compressor (自驱式机械蒸汽压缩机, GSC) | Steam → Superheated Steam + Distilled Water (NEI display) | 0 / 0, 1 / 2 |
 
+> ℹ️ **Counting Scope:** The 11 RecipeMaps above are GTSR's own registrations. The Mineral Processing Cluster's 14 recipes (v1.11.26) and the two TCDS assembler recipes (v1.20.5: TcdsController / TcdsBoostChip) are **assembler recipes** registered into GT5U's `RecipeMaps.assemblerRecipes` (programming circuit 24 matches and is never consumed); they add no new GTSR-owned RecipeMap, so the count of 11 is unchanged.
+
 ### 1.2 Recipe Lookup and Execution Mechanism
 
 GTSR RecipeMaps fall into two categories:
@@ -198,7 +200,7 @@ The Steam Singularity Entangler (SSE) registers `steamSingularityEntanglerRecipe
 
 ### 7.3 CSC (Critical Singularity Compressor) NEI Display Recipes (3)
 
-The Critical Singularity Compressor (CSC, 临界纠缠奇点稳定装置) is a Tier 2 machine registering `criticalSingularityCompressorRecipes` with 3 NEI display recipes for display only. CSC accepts dense steam variants (Dense Steam / Dense Superheated / Dense Supercritical), uses the heat formula y=0.005x/(x+5000) (cap 0.5%/s), and produces a **Critical Steam Entangled Singularity** at 100% heat; the structure requires an input bus and an output bus:
+The Critical Singularity Compressor (CSC, 临界纠缠奇点稳定装置) is a Tier 2 machine registering `criticalSingularityCompressorRecipes` with 3 NEI display recipes for display only. CSC accepts dense steam variants (Dense Steam / Dense Superheated / Dense Supercritical), uses the heat formula y=0.005x/(x+5000) (cap 0.5%/s), and produces a **Critical Steam Entangled Singularity** at 100% heat; the structure requires an output bus (input bus optional since v1.11.19):
 
 | # | Input (Fluid) | Output (Item) | Processing Time | EU/t | Notes |
 |---|---|---|---|---|---|
@@ -307,9 +309,11 @@ The Gear Steam Compressor (GSC, 自驱式机械蒸汽压缩机) compresses regul
 | Item | Location |
 |---|---|
 | RecipeMap Registration | `src/main/java/com/miaokatze/gtsr/api/recipe/GTSRRecipeMaps.java` |
-| Recipe Loading | `src/main/java/com/miaokatze/gtsr/loader/GTSRRecipeLoader.java` |
+| Recipe Loading (facade) | `src/main/java/com/miaokatze/gtsr/loader/GTSRRecipeLoader.java` |
+| Recipe Implementation Entries | Domain-split classes under `src/main/java/com/miaokatze/gtsr/loader/recipes/`: ProcessingMachineRecipes (processing machines / chips / catalysts, incl. the v1.20.5 TcdsBoostChip), MultiblockMachineRecipes (multiblock workbench / assembler, incl. the v1.20.5 TcdsController), ClusterRecipes (v1.11.26 cluster, 14 recipes), etc. |
+| Dispatch Chain | CommonProxy.postInit → `GTSRRecipeLoader.run()` → `safeRegister` (per-item try-catch error isolation; a single failure does not take down the rest) → static registration methods of each domain class |
 | Registration Timing | PostInit phase (`GTSRRecipeLoader.run()`) |
-| Registration Order | Coke Oven → Siemens-Martin → Ammonia → Air Compressor → Centrifuge → Chips → Catalysts → Cache Nodes → Tiny Planet → Hub Terminal → Node NBT Clear → Nodes → Multiblock Workbench → Multiblock Assembler → Hatches → Distilled Water Hatch → Geothermal Boiler Display → Fluid Drill Display → GSC Display → SSE Display → CSC Display → DSM Display → Reinforced Brick Blast Furnace |
+| Registration Order | Coke Oven → Siemens-Martin → Ammonia → Air Compressor → Centrifuge → Chips (incl. v1.20.5 TcdsBoostChip) → Catalysts → Cache Nodes → Tiny Planet → Hub Terminal → Node NBT Clear → Nodes → Multiblock Workbench → Multiblock Assembler (incl. v1.20.5 TcdsController) → Hatches → Distilled Water Hatch → Geothermal Boiler Display → Fluid Drill Display → GSC Display → SSE Display → CSC Display → Implosion → DSM Display → Reinforced Brick Blast Furnace → Cluster (v1.11.26, 14 all-assembler recipes: 2400 ticks each, EUt 30/32 (LV tier) and 128 (MV tier), programming circuit 24 with zero consumption) |
 
 ### 11.2 Null Safety Mechanism
 
@@ -340,6 +344,6 @@ Layout: `AAA / BCB / AAA` (A=`gt.metaitem.01:19305`, B=any LV circuit, C=Steam E
 
 ---
 
-> ℹ️ **Last verified version: v1.10.57 | Verification date: 2026-08-11**
+> ℹ️ **Last verified version: v1.20.8 | Verification date: 2026-09-07**
 
 [Back to Home](Home) | [中文](Recipes_CN)

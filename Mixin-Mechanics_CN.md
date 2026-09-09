@@ -1,8 +1,8 @@
 # Mixin 机制
 
-GTSR 通过 SpongePowered Mixin 向 GT5U、GT++ 与 GTNL 的核心类注入 11 个增强类，在不修改上游源码的前提下扩展蒸汽机器体验。本页从用户视角说明每个 Mixin 带来的行为变化，并在附录提供源码定位供开发者参考。
+GTSR 通过 SpongePowered Mixin 向 GT5U、GT++ 与 GTNL 的核心类注入 12 个增强类，在不修改上游源码的前提下扩展蒸汽机器体验。本页从用户视角说明每个 Mixin 带来的行为变化，并在附录提供源码定位供开发者参考。
 
-> ℹ️ **数据声明：** 本页所有数值与 `src/main/java/com/miaokatze/gtsr/mixin/` 下 11 个源码文件核对。Mixin 配置文件为 `src/main/resources/mixins.gtsr.json`。
+> ℹ️ **数据声明：** 本页所有数值与 `src/main/java/com/miaokatze/gtsr/mixin/` 下 12 个 Mixin 源码文件核对。Mixin 配置文件为 `src/main/resources/mixins.gtsr.json`。
 
 ## 目录
 
@@ -17,15 +17,16 @@ GTSR 通过 SpongePowered Mixin 向 GT5U、GT++ 与 GTNL 的核心类注入 11 �
 9. [CommonMetaTileEntityMixin — 统一自动输入调度](#9-commonmetatileentitymixin--统一自动输入调度)
 10. [BaseMetaTileEntityMixin — 空手潜行右击除垢](#10-basemetatileentitymixin--空手潜行右击除垢)
 11. [GTNL 蒸汽机兼容 Mixin](#11-gtnl-蒸汽机兼容-mixin)
-12. [附录](#12-附录)
+12. [StructureCheckerMixin — 红石仓结构放行](#12-structurecheckermixin--红石仓结构放行)
+13. [附录](#13-附录)
 
 ---
 
 ## 1. Mixin 系统概述
 
-GTSR 使用 SpongePowered Mixin（GTNH 分支，最低版本 `0.8.5-GTNH`）向 GT5U、GT++ 与 GTNL 的核心类注入行为。配置文件 `mixins.gtsr.json` 声明所有 11 个 Mixin 类（`required: true`，任一 Mixin 应用失败即拒绝启动），全部在通用侧加载（无客户端/服务端专属注入）。
+GTSR 使用 SpongePowered Mixin（GTNH 分支，最低版本 `0.8.5-GTNH`）向 GT5U、GT++ 与 GTNL 的核心类注入行为。配置文件 `mixins.gtsr.json` 声明所有 12 个 Mixin 类（`required: true`，任一 Mixin 应用失败即拒绝启动），全部在通用侧加载（无客户端/服务端专属注入）。
 
-### 11 个 Mixin 类总览
+### 12 个 Mixin 类总览
 
 | # | Mixin 类 | 目标类 | 用途 | 来源 |
 |---|---|---|---|---|
@@ -40,6 +41,7 @@ GTSR 使用 SpongePowered Mixin（GTNH 分支，最低版本 `0.8.5-GTNH`）向 
 | 9 | [CommonMetaTileEntityMixin](#9-commonmetatileentitymixin--统一自动输入调度) | `CommonMetaTileEntity` | 统一自动输入调度（IAutoInputHatch 接口分发） | GT5U |
 | 10 | [BaseMetaTileEntityMixin](#10-basemetatileentitymixin--空手潜行右击除垢) | `BaseMetaTileEntity` | 空手潜行右击除垢（IShiftRightClickDecalcifiable 接口分发） | GT5U |
 | 11 | [SteamMultiMachineBaseGTNLMixin](#11-gtnl-蒸汽机兼容-mixin) | `com.science.gtnl.common.machine.multiMachineBase.SteamMultiMachineBase` | GTNL 蒸汽机过热加速 + 冷却产物推送（@Pseudo 软兼容，配置开关门控） | GTNL |
+| 12 | [StructureCheckerMixin](#12-structurecheckermixin--红石仓结构放行) | `gregtech.api.structure.StructureChecker` | 红石仓结构放行：任意多方块可装入 ≤4 个红石仓并施加底材，超限报结构错误 | GT5U |
 
 > ℹ️ **说明：** 核心目标类 `MTESteamMultiBlockBase` 位于 GT++ 包（`gtPlusPlus.xmod.gregtech.api.metatileentity.implementations.base`），GTSR 的 7 台蒸汽多方块机器直接继承该类。GTNL 软兼容采用三层防护：① 核心机器逻辑全部使用 `@Inject`（HEAD cancellable）+ `gtsr$isGTNLMachine()` 守卫，GTNL 子类机器（覆写 `onRunningTick` 且不调用 super）自动走原生行为；② GTNL 专用 Mixin 使用 `@Pseudo` 注解，编译期跳过目标类存在性校验，目标类不存在时静默跳过；③ `GTSRMixinPlugin.shouldApplyMixin()` 在 GTNL 未加载时跳过 `mixin.gtnl` 包，与 `@Pseudo` 形成双重控制。
 
@@ -320,7 +322,22 @@ GT5U 的 `OutputBus_Steam.mteClasses()` 仅返回 `MTEHatchSteamBusOutput.class`
 
 ---
 
-## 12. 附录
+## 12. StructureCheckerMixin — 红石仓结构放行
+
+向 GT5U 的 `gregtech.api.structure.StructureChecker`（多方块结构校验器）注入，使 GTSR 红石仓（`MTEGTSRRedstoneHatch`）可以装入任意多方块机器的任意结构位并输出红石信号。本 Mixin 无条件加载（非 GTNL 条件 Mixin），对所有走 GT 结构校验的多方块机器生效。
+
+| 项 | 值 |
+|---|---|
+| 目标类 | `gregtech.api.structure.StructureChecker`（GT5U） |
+| 注入方法 | `visit` @Inject HEAD cancellable（1 个 @Inject，0 个 @Overwrite） |
+| 放行逻辑 | 结构校验访问到红石仓所在位置时直接放行（返回 true，红石仓替换该位的结构方块），并把控制器元实体注册给红石仓（setController），供其读取机器词条/GT 标准键并输出红石信号 |
+| 数量上限 | 同一轮结构校验最多放行 4 个红石仓；第 5 个起该位置校验失败（visit 返回 false 并终止遍历，结构不成立），并向结构错误列表写入超限位置与提示文案 |
+| 底材施加 | 优先经控制器 `IGTSRHatchCasingProvider` 解析机壳贴图，否则从结构元素的期望方块提取 casing 贴图应用到红石仓；解析失败仅保持当前底材，不否决结构 |
+| 失败回滚 | 任一结构位置校验失败时，统一解除本轮已绑定红石仓的控制器绑定，避免失败结构继续输出信号 |
+
+---
+
+## 13. 附录
 
 ### 源码位置
 
@@ -353,6 +370,7 @@ GT5U 的 `OutputBus_Steam.mteClasses()` 仅返回 `MTEHatchSteamBusOutput.class`
     "MTEHatchInputBusMixin",
     "CommonMetaTileEntityMixin",
     "SteamHatchElementOutputBusMixin",
+    "StructureCheckerMixin",
     "BaseMetaTileEntityMixin",
     "gtnl/SteamMultiMachineBaseGTNLMixin"
   ],
@@ -367,7 +385,7 @@ GT5U 的 `OutputBus_Steam.mteClasses()` 仅返回 `MTEHatchSteamBusOutput.class`
 |---|---|---|
 | @Overwrite | 6 | MTEHatchInputMixin(1), MTEHatchInputBusMixin(1), MTEHatchSteamBusInputMixin(1), MTEHatchSteamBusOutputMixin(1), MTERockBreakerRecipeBuilderMixin(1), SteamHatchElementOutputBusMixin(1) |
 | 普通方法注入 | 1 | SteamHatchElementOutputBusMixin(mteBlacklist) |
-| @Inject | 26 | MTESteamMultiBaseMixin(14), MTEHatchCustomFluidBaseMixin(3), MTEHatchInputMixin(2), MTEHatchInputBusMixin(3), CommonMetaTileEntityMixin(2), BaseMetaTileEntityMixin(1), gtnl/SteamMultiMachineBaseGTNLMixin(1) |
+| @Inject | 27 | MTESteamMultiBaseMixin(14), MTEHatchCustomFluidBaseMixin(3), MTEHatchInputMixin(2), MTEHatchInputBusMixin(3), CommonMetaTileEntityMixin(2), BaseMetaTileEntityMixin(1), gtnl/SteamMultiMachineBaseGTNLMixin(1), StructureCheckerMixin(1) |
 
 ### 相关页面
 
@@ -375,6 +393,6 @@ GT5U 的 `OutputBus_Steam.mteClasses()` 仅返回 `MTEHatchSteamBusOutput.class`
 
 ---
 
-> **最后核对版本：** v1.10.57 | **核对日期：** 2026-08-11
+> **最后核对版本：** v1.20.8 | **核对日期：** 2026-09-07
 
 [返回首页](Home) | [English](Mixin-Mechanics_EN)

@@ -1,8 +1,8 @@
 # Mixin Mechanics
 
-GTSR injects 11 Mixin classes into core classes of GT5U, GT++, and GTNL via SpongePowered Mixin, extending the steam machine experience without modifying upstream source code. This page explains the behavior changes each Mixin brings from a user perspective, with source code references in the appendix for developers.
+GTSR injects 12 Mixin classes into core classes of GT5U, GT++, and GTNL via SpongePowered Mixin, extending the steam machine experience without modifying upstream source code. This page explains the behavior changes each Mixin brings from a user perspective, with source code references in the appendix for developers.
 
-> ℹ️ **Data statement:** All values on this page are verified against the 11 source files under `src/main/java/com/miaokatze/gtsr/mixin/`. Mixin config file: `src/main/resources/mixins.gtsr.json`.
+> ℹ️ **Data statement:** All values on this page are verified against the 12 Mixin source files under `src/main/java/com/miaokatze/gtsr/mixin/`. Mixin config file: `src/main/resources/mixins.gtsr.json`.
 
 ## Contents
 
@@ -17,15 +17,16 @@ GTSR injects 11 Mixin classes into core classes of GT5U, GT++, and GTNL via Spon
 9. [CommonMetaTileEntityMixin — Unified Auto-Input Dispatch](#9-commonmetatileentitymixin--unified-auto-input-dispatch)
 10. [BaseMetaTileEntityMixin — Sneak Right-Click Decalcify](#10-basemetatileentitymixin--sneak-right-click-decalcify)
 11. [GTNL Steam Machine Compat Mixin](#11-gtnl-steam-machine-compat-mixin)
-12. [Appendix](#12-appendix)
+12. [StructureCheckerMixin — Redstone Hatch Structure Passthrough](#12-structurecheckermixin--redstone-hatch-structure-passthrough)
+13. [Appendix](#13-appendix)
 
 ---
 
 ## 1. Mixin System Overview
 
-GTSR uses SpongePowered Mixin (GTNH branch, min version `0.8.5-GTNH`) to inject behavior into core classes of GT5U, GT++, and GTNL. The config file `mixins.gtsr.json` declares all 11 Mixin classes (`required: true` — startup is refused if any Mixin fails to apply), all loaded on the common side (no client/server-specific injections).
+GTSR uses SpongePowered Mixin (GTNH branch, min version `0.8.5-GTNH`) to inject behavior into core classes of GT5U, GT++, and GTNL. The config file `mixins.gtsr.json` declares all 12 Mixin classes (`required: true` — startup is refused if any Mixin fails to apply), all loaded on the common side (no client/server-specific injections).
 
-### 11 Mixin Classes Overview
+### 12 Mixin Classes Overview
 
 | # | Mixin Class | Target Class | Purpose | Source |
 |---|---|---|---|---|
@@ -40,6 +41,7 @@ GTSR uses SpongePowered Mixin (GTNH branch, min version `0.8.5-GTNH`) to inject 
 | 9 | [CommonMetaTileEntityMixin](#9-commonmetatileentitymixin--unified-auto-input-dispatch) | `CommonMetaTileEntity` | Unified auto-input dispatch (IAutoInputHatch interface) | GT5U |
 | 10 | [BaseMetaTileEntityMixin](#10-basemetatileentitymixin--sneak-right-click-decalcify) | `BaseMetaTileEntity` | Empty-hand sneak right-click decalcify (IShiftRightClickDecalcifiable dispatch) | GT5U |
 | 11 | [SteamMultiMachineBaseGTNLMixin](#11-gtnl-steam-machine-compat-mixin) | `com.science.gtnl.common.machine.multiMachineBase.SteamMultiMachineBase` | GTNL steam machine superheated acceleration + cooling product push (@Pseudo soft compat, config-gated) | GTNL |
+| 12 | [StructureCheckerMixin](#12-structurecheckermixin--redstone-hatch-structure-passthrough) | `gregtech.api.structure.StructureChecker` | Redstone hatch structure passthrough: any multiblock accepts ≤4 redstone hatches with casing applied; limit exceeded reports a structure error | GT5U |
 
 > ℹ️ **Note:** The core target `MTESteamMultiBlockBase` lives in the GT++ package (`gtPlusPlus.xmod.gregtech.api.metatileentity.implementations.base`), and GTSR's 7 steam multiblock machines extend it directly. GTNL soft compatibility uses three layers of protection: ① Core machine logic uses `@Inject` (HEAD cancellable) exclusively with the `gtsr$isGTNLMachine()` guard, so GTNL subclass machines (which override `onRunningTick` without calling super) automatically fall back to vanilla behavior; ② The GTNL-specific Mixin uses `@Pseudo`, skipping compile-time target-class validation and being silently skipped at runtime when the target is absent; ③ `GTSRMixinPlugin.shouldApplyMixin()` skips the `mixin.gtnl` package when GTNL is not loaded, forming double control with `@Pseudo`.
 
@@ -320,7 +322,22 @@ Injects into GTNL's steam machine base class `com.science.gtnl.common.machine.mu
 
 ---
 
-## 12. Appendix
+## 12. StructureCheckerMixin — Redstone Hatch Structure Passthrough
+
+Injects into GT5U's `gregtech.api.structure.StructureChecker` (the multiblock structure validator), letting GTSR's redstone hatch (`MTEGTSRRedstoneHatch`) occupy any structure position of any multiblock machine and emit redstone signals. This Mixin loads unconditionally (not a GTNL-conditional Mixin) and applies to every multiblock validated through GT's structure checking.
+
+| Item | Value |
+|---|---|
+| Target class | `gregtech.api.structure.StructureChecker` (GT5U) |
+| Injection method | `visit` @Inject HEAD cancellable (1 @Inject, 0 @Overwrite) |
+| Passthrough logic | When structure checking reaches a redstone hatch position, the position is passed directly (returns true — the hatch replaces that structure block), and the controller meta-tile-entity is registered to the hatch (setController) so it can read the machine's entries / GT standard keys and emit redstone signals |
+| Count limit | At most 4 redstone hatches pass per structure check; from the 5th onward that position fails (visit returns false and terminates the traversal — structure invalid), writing the over-limit position and a hint message into the structure error list |
+| Casing application | Resolves the casing texture first via the controller's `IGTSRHatchCasingProvider`, otherwise extracts it from the structure element's expected blocks and applies it to the hatch; on resolution failure the current casing is kept and the structure is not rejected |
+| Failure rollback | When any structure position fails the check, the controller bindings of all hatches passed this round are released, preventing a failed structure from continuing to emit signals |
+
+---
+
+## 13. Appendix
 
 ### Source Locations
 
@@ -353,6 +370,7 @@ Injects into GTNL's steam machine base class `com.science.gtnl.common.machine.mu
     "MTEHatchInputBusMixin",
     "CommonMetaTileEntityMixin",
     "SteamHatchElementOutputBusMixin",
+    "StructureCheckerMixin",
     "BaseMetaTileEntityMixin",
     "gtnl/SteamMultiMachineBaseGTNLMixin"
   ],
@@ -367,7 +385,7 @@ Injects into GTNL's steam machine base class `com.science.gtnl.common.machine.mu
 |---|---|---|
 | @Overwrite | 6 | MTEHatchInputMixin(1), MTEHatchInputBusMixin(1), MTEHatchSteamBusInputMixin(1), MTEHatchSteamBusOutputMixin(1), MTERockBreakerRecipeBuilderMixin(1), SteamHatchElementOutputBusMixin(1) |
 | Plain method injection | 1 | SteamHatchElementOutputBusMixin(mteBlacklist) |
-| @Inject | 26 | MTESteamMultiBaseMixin(14), MTEHatchCustomFluidBaseMixin(3), MTEHatchInputMixin(2), MTEHatchInputBusMixin(3), CommonMetaTileEntityMixin(2), BaseMetaTileEntityMixin(1), gtnl/SteamMultiMachineBaseGTNLMixin(1) |
+| @Inject | 27 | MTESteamMultiBaseMixin(14), MTEHatchCustomFluidBaseMixin(3), MTEHatchInputMixin(2), MTEHatchInputBusMixin(3), CommonMetaTileEntityMixin(2), BaseMetaTileEntityMixin(1), gtnl/SteamMultiMachineBaseGTNLMixin(1), StructureCheckerMixin(1) |
 
 ### Related Pages
 
@@ -375,6 +393,6 @@ Injects into GTNL's steam machine base class `com.science.gtnl.common.machine.mu
 
 ---
 
-> **Last verified version:** v1.10.57 | **Verification date:** 2026-08-11
+> **Last verified version:** v1.20.8 | **Verification date:** 2026-09-07
 
 [Back to Home](Home) | [中文](Mixin-Mechanics_CN)

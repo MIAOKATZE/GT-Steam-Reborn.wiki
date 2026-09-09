@@ -1,22 +1,23 @@
 # Multiblock Machines Overview
 
-The GTSR mod includes a total of **22 multiblock machines**, belonging to **3 major base class systems**. This page provides an overview table, classification descriptions, a glossary, and general specifications. For detailed parameters of each machine, please refer to the corresponding detail page.
+The GTSR mod includes a total of **23 multiblock machines**, belonging to **4 major base class systems**. This page provides an overview table, classification descriptions, a glossary, and general specifications. For detailed parameters of each machine, please refer to the corresponding detail page.
 
 ## 1. Overview
 
-The 22 multiblock machines are divided into three major systems by base class:
+The 23 multiblock machines are divided into four major systems by base class:
 
 - **MTESteamMultiBlockBase System (7 machines)**: Steam consumption machines that use steam as their primary energy source, supporting 4x speed acceleration with superheated steam. See [Steam Base Machines](Steam-Base-Machines_EN).
 - **MTEEnhancedMultiBlockBase System (11 machines)**: Enhanced machines, most of which do not directly consume steam (unless specifically noted), featuring more complex operating mechanisms. See [Enhanced Machines](Enhanced-Machines_EN).
 - **MTESingularityMachineBase System (4 machines)**: Singularity-mechanic machines that run on Steam Entangled Singularities, featuring heat accumulation/singularity production and cross-dimensional void mining. See the corresponding detail pages.
+- **MTEGTSRMultiBlockBase System (1 machine + cluster)**: GTSR's in-house multiblock base class (`com.miaokatze.gtsr.common.machine.base.MTEGTSRMultiBlockBase`, derived from GT5U's `MTEEnhancedMultiBlockBase`), hosting machines that need custom structure/logistics paradigms — the 23rd regular multiblock, the TCDS Thermochemical Dense Steam Generator (introduced in v1.20.2), and the 14 modular units of the Mineral Processing Cluster are all implemented on this base class. For TCDS see [Dense Steam Generator](Dense-Steam-Generator_EN); the cluster has its own dedicated page.
 
 > Note: The Crust Matter Aggregator (CMA) is documented on the Steam Base Machines page but belongs to the MTESingularityMachineBase system, not MTESteamMultiBlockBase.
 >
-> Note: Besides the 22 regular multiblock machines above, GTSR also provides the **Mineral Processing Cluster (in development, rolling out progressively)** — a standalone structure/logistics system composed of 14 modular multiblock machines (1 controller + 7 work units + 5 amplifier units + 1 logistics unit). The cluster is counted separately, is not part of the 22 machines above, and does not form a 4th base class system. See [Mineral Processing Cluster](Mineral-Processing-Cluster_EN).
+> Note: The Mineral Processing Cluster (in development, rolling out progressively) is not counted per-machine in the regular machine count — the regular multiblocks are 22 steam machines + TCDS (the 23rd regular multiblock, introduced in v1.20.2, belonging to the MTEGTSRMultiBlockBase system); the cluster consists of 14 modular multiblock machines (1 controller + 7 work units + 5 amplifier units + 1 logistics unit) and, as a standalone structure/logistics system, has its own dedicated page. See [Mineral Processing Cluster](Mineral-Processing-Cluster_EN).
 
 ## 2. Overview Table
 
-The table below lists the core parameters of all 22 multiblock machines. Click the class name to jump to the corresponding detail page.
+The table below lists the core parameters of all 23 multiblock machines. Click the class name to jump to the corresponding detail page.
 
 | # | Class Name | Chinese Name | English Name | Size | Base Class | Tier | Steam Type | RecipeMap | Parallel Count |
 |---|---|---|---|---|---|---|---|---|---|
@@ -42,6 +43,7 @@ The table below lists the core parameters of all 22 multiblock machines. Click t
 | 20 | [MTEReinforcedBrickBlastFurnace](Enhanced-Machines_EN#11-reinforced-brick-blast-furnace) | 加固砖高炉 | Reinforced Brick Blast Furnace | 3×3×5 | Enhanced | Single-tier | No power required | primitiveBlastRecipes | 1-4 |
 | 21 | [MTECriticalSingularityCompressor](Enhanced-Machines_EN#13-critical-entangled-singularity-stabilizer) | 临界纠缠奇点稳定装置 | Critical Entangled Singularity Stabilizer | 27×27×21 | SingularityMachineBase | Steel | Dense variants only (Tier 2) | criticalSingularityCompressorRecipes | N/A |
 | 22 | [MTEDenseStateManipulator](Enhanced-Machines_EN#14-dense-state-steam-manipulator) | 致密态蒸汽操控装置 | Dense State Steam Manipulator | 21×30×11 | SingularityMachineBase | Steel | Steam/Dense | denseStateManipulatorRecipes | N/A |
+| 23 | [MTEThermoChemicalDenseSteamGenerator](Dense-Steam-Generator_EN) | 热化学致密蒸汽发生系统 | Thermochemical Dense Steam Generator | 12×11×28 | GTSRMultiBlockBase | Single-tier (output tier switching) | Produces Normal/Dense (superheated dense tier) | None (GT5U fuel-table driven) | N/A |
 
 ## 3. Classification Description
 
@@ -75,9 +77,17 @@ Singularity-mechanic multiblock machines that run on Steam Entangled Singulariti
 
 Included machines: [Crust Matter Aggregator](Steam-Base-Machines_EN#4-crust-matter-aggregator) (see the Steam Base Machines page), [Steam Singularity Entangler](Enhanced-Machines_EN#12-steam-singularity-entangler), [Critical Entangled Singularity Stabilizer](Enhanced-Machines_EN#13-critical-entangled-singularity-stabilizer), [Dense State Steam Manipulator](Enhanced-Machines_EN#14-dense-state-steam-manipulator) (see the Enhanced Machines page).
 
-### Mineral Processing Cluster (14 modular MTEs, counted separately)
+### MTEGTSRMultiBlockBase System (1 regular machine + cluster)
 
-The Mineral Processing Cluster (in development, rolling out progressively) **does not belong to the three base class systems above** — it is a structure/logistics system: a main segment plus extension segments form the frame, logistics units define processing chains, work units process along the chains, and amplifier units provide bonuses. Its 14 modular multiblock machines (1 controller + 7 work units + 5 amplifier units + 1 logistics unit) are counted separately from the 22 machines on this page — **the count of 22 is unchanged; the cluster is not a 23rd machine**. See [Mineral Processing Cluster](Mineral-Processing-Cluster_EN).
+GTSR's in-house multiblock base class (derived from GT5U's `MTEEnhancedMultiBlockBase`), hosting machines that need custom structure/logistics paradigms. Core features:
+
+- **Custom structure paradigm**: Instead of directly following the other three base classes' power/recipe paths, structure definitions and runtime logic are customized per machine mechanism.
+- **TCDS (23rd regular multiblock, introduced in v1.20.2)**: Thermochemical Dense Steam Generator — a multiblock steam powerhouse that devours any combustible fluid, accepting everything from GT5U's gas turbine / diesel / semi-fluid fuel tables, driving steam output through its heat system, with gas-oil synergy combustion and output tier switching. See [Dense Steam Generator](Dense-Steam-Generator_EN).
+- **The 14 modular units of the Mineral Processing Cluster** also belong to this base class, but the cluster is a structure/logistics system not counted per-machine in the regular machine count (see below).
+
+### Mineral Processing Cluster (14 modular MTEs, dedicated page)
+
+Although the 14 modular multiblock machines of the Mineral Processing Cluster (in development, rolling out progressively) (1 controller + 7 work units + 5 amplifier units + 1 logistics unit) are implemented on the MTEGTSRMultiBlockBase base class, the cluster is a structure/logistics system rather than a single machine: a main segment plus extension segments form the frame, logistics units define processing chains, work units process along the chains, and amplifier units provide bonuses. The cluster is not counted per-machine in the regular machine count — **the regular multiblocks are 22 steam machines + TCDS (the 23rd, introduced in v1.20.2, see row #23 in the table); the cluster has its own dedicated page**. See [Mineral Processing Cluster](Mineral-Processing-Cluster_EN).
 
 ## 4. Glossary
 
@@ -150,7 +160,15 @@ See [Enhanced Machines (14 machines)](Enhanced-Machines_EN), including:
 - [Critical Entangled Singularity Stabilizer](Enhanced-Machines_EN#13-critical-entangled-singularity-stabilizer)
 - [Dense State Steam Manipulator](Enhanced-Machines_EN#14-dense-state-steam-manipulator)
 
+### GTSRMultiBlockBase System
+
+See [Dense Steam Generator (TCDS, 1 machine)](Dense-Steam-Generator_EN), including:
+
+- [Thermochemical Dense Steam Generator](Dense-Steam-Generator_EN) (23rd regular multiblock, introduced in v1.20.2)
+
+Also: the 14 modular units of the [Mineral Processing Cluster](Mineral-Processing-Cluster_EN) (in development, rolling out progressively) belong to this base class and, as a structure/logistics system, have a dedicated page.
+
 ---
 
-> Last verified: v1.11.8 | Date: 2026-08-27
+> Last verified: v1.20.8 | Date: 2026-09-07
 

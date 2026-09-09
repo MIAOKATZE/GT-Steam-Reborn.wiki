@@ -294,10 +294,10 @@ The Atmospheric Centrifuge separates air into various gas components and is the 
 
 ---
 
-[Back to Machines Overview](Machines-Overview_EN)
+[Back to Machines Overview](Machines-Overview_EN) | [Back to Home](Home) | [中文](Steam-Base-Machines_CN)
 
 ---
 
-*Last verified: v1.10.61 | Date: 2026-08-12*
+*Last verified: v1.20.8 | Date: 2026-09-07*
 
 > Note: The MetaTileEntityID column lists current absolute IDs (`BASE 14700 + relative ID + Config.metaIdOffset`, default 0).

@@ -4,6 +4,8 @@ This page details the 14 multiblock machines of the **MTEEnhancedMultiBlockBase*
 
 Back to [Machines Overview](Machines-Overview_EN).
 
+> Note: See also [Thermochemical Dense Steam Generator (TCDS)](Dense-Steam-Generator_EN) — the 23rd multiblock (introduced in v1.20.2), built on the separate MTEGTSRMultiBlockBase base class and not counted in the 14-machine MTEEnhancedMultiBlockBase scope of this page.
+
 ## Table of Contents
 
 1. [Steam Hub Array](#1-steam-hub-array)
@@ -543,7 +545,7 @@ The Steam Singularity Entangler (SSE) is the starting point of the singularity m
 | Heat Decay | 1%/s (when stopped or no steam) |
 | Output | At 100% heat, resets to 0 and produces 1 Critical Steam Entangled Singularity |
 | RecipeMap | GTSRRecipeMaps.criticalSingularityCompressorRecipes (NEI display only, 3 recipes) |
-| Hatch | Steam Hatch / Pressure Steam Hatch / Input Hatch / Mega Overpressure Steam Input Hatch + Input Bus (required) + Output Bus (required); Output Hatch optional |
+| Hatch | Steam Hatch / Pressure Steam Hatch / Input Hatch / Mega Overpressure Steam Input Hatch + Input Bus (optional since v1.11.19) + Output Bus (required); Output Hatch optional |
 | Runaway Singularity | Gray entanglement singularity animation at the structure core (rendered whenever the structure is formed, even when stopped; range 9, fx radius 40) |
 
 ### Working Mechanism
@@ -558,7 +560,7 @@ The Critical Entangled Singularity Stabilizer (CSC) is the higher-tier machine o
 
 **NEI Recipes**: 3 display recipes (Dense Steam/Dense Superheated Steam/Dense Supercritical Steam → Critical Steam Entangled Singularity, eut=0).
 
-**Hatch Requirements**: Steam Hatch / Pressure Steam Hatch / Input Hatch / Mega Overpressure Steam Input Hatch (steam input), Input Bus (requiresInputBus()=true) and Output Bus are all mandatory; Output Hatch is optional.
+**Hatch Requirements**: Steam Hatch / Pressure Steam Hatch / Input Hatch / Mega Overpressure Steam Input Hatch (steam input) and Output Bus are mandatory; the Input Bus is optional (`requiresInputBus()`=false since v1.11.19, reserved as a singularity-mode outlet — placeable but not required); Output Hatch is optional.
 
 **Singularity Animation**: The gray entanglement singularity is rendered whenever the structure is formed (overriding the default "only while working" condition) — it also renders while stopped or soft-hammered, and only disappears when the structure is destroyed.
 
@@ -607,5 +609,7 @@ The Dense State Steam Manipulator (DSM) compresses or decompresses between norma
 
 ---
 
-**Last verified version: v1.10.84 | Verification date: 2026-08-21**
+**Last verified version: v1.20.8 | Verification date: 2026-09-07**
+
+[Back to Home](Home) | [中文](Enhanced-Machines_CN)
 

@@ -40,6 +40,8 @@ GTSR 共定义了 **11 个 RecipeMap**，每个 RecipeMap 绑定到一台或多�
 | 10 | `steamFluidDrillRecipes` | 蒸汽流体钻井 (SFD) | 水 / 蒸馏水 / 盐水 / 岩浆产出显示 | 0 / 0, 0 / 1 |
 | 11 | `gearSteamCompressorRecipes` | 自驱式机械蒸汽压缩机 (GSC) | 蒸汽 → 过热蒸汽 + 蒸馏水（NEI 显示） | 0 / 0, 1 / 2 |
 
+> ℹ️ **计数口径：** 上表 11 个 RecipeMap 为 GTSR 自有注册。v1.11.26 的矿物处理集群 14 条配方与 v1.20.5 的 TCDS 两条组装配方（TcdsController / TcdsBoostChip）均为**组装机配方**，注册进 GT5U 的 `RecipeMaps.assemblerRecipes`（编程电路 24 号匹配且零消耗），不新增 GTSR 自有 RecipeMap，11 的计数不变。
+
 ### 1.2 配方查找与运行机制
 
 GTSR 的 RecipeMap 分为两类：
@@ -198,7 +200,7 @@ GTSR 的 RecipeMap 分为两类：
 
 ### 7.3 CSC（临界纠缠奇点稳定装置）NEI 显示配方（3 条）
 
-临界纠缠奇点稳定装置 (CSC) 为等级2 机器，注册了 `criticalSingularityCompressorRecipes`，共 3 条 NEI 显示配方，仅用于 NEI 展示。CSC 接受致密蒸汽变体（致密蒸汽/致密过热/致密超临界），热量公式 y=0.005x/(x+5000)（上限 0.5%/s），热量 100% 时产出 **临界蒸汽纠缠奇点**；结构需输入总线 + 输出仓：
+临界纠缠奇点稳定装置 (CSC) 为等级2 机器，注册了 `criticalSingularityCompressorRecipes`，共 3 条 NEI 显示配方，仅用于 NEI 展示。CSC 接受致密蒸汽变体（致密蒸汽/致密过热/致密超临界），热量公式 y=0.005x/(x+5000)（上限 0.5%/s），热量 100% 时产出 **临界蒸汽纠缠奇点**；结构需输出总线（输入总线 v1.11.19 起可选）：
 
 | # | 输入（流体） | 输出（物品） | 处理时间 | EU/t | 备注 |
 |---|---|---|---|---|---|
@@ -307,9 +309,11 @@ GTSR 的 RecipeMap 分为两类：
 | 项 | 位置 |
 |---|---|
 | RecipeMap 注册 | `src/main/java/com/miaokatze/gtsr/api/recipe/GTSRRecipeMaps.java` |
-| 配方加载 | `src/main/java/com/miaokatze/gtsr/loader/GTSRRecipeLoader.java` |
+| 配方加载（门面） | `src/main/java/com/miaokatze/gtsr/loader/GTSRRecipeLoader.java` |
+| 配方实现入口 | `src/main/java/com/miaokatze/gtsr/loader/recipes/` 按域拆分类：ProcessingMachineRecipes（处理机/芯片/催化剂，含 v1.20.5 TcdsBoostChip）、MultiblockMachineRecipes（多方块工作台/组装机，含 v1.20.5 TcdsController）、ClusterRecipes（v1.11.26 集群 14 条）等 |
+| 派发链 | CommonProxy.postInit → `GTSRRecipeLoader.run()` → `safeRegister`（逐注册项 try-catch 错误隔离，单点失败不拖垮其余配方）→ 各域类静态注册方法 |
 | 注册时机 | PostInit 阶段（`GTSRRecipeLoader.run()`） |
-| 注册顺序 | 焦炉 → 平炉 → 制氨 → 空压机 → 离心机 → 芯片 → 催化剂 → 缓存节点 → 魔力环绕器 → 枢纽终端 → 节点清 NBT → 节点 → 多方块工作台 → 多方块组装机 → 仓室 → 蒸馏水仓 → 地热锅炉显示 → 流体钻井显示 → GSC 显示 → SSE 显示 → CSC 显示 → DSM 显示 → 加固砖高炉 |
+| 注册顺序 | 焦炉 → 平炉 → 制氨 → 空压机 → 离心机 → 芯片（含 v1.20.5 TcdsBoostChip）→ 催化剂 → 缓存节点 → 魔力环绕器 → 枢纽终端 → 节点清 NBT → 节点 → 多方块工作台 → 多方块组装机（含 v1.20.5 TcdsController）→ 仓室 → 蒸馏水仓 → 地热锅炉显示 → 流体钻井显示 → GSC 显示 → SSE 显示 → CSC 显示 → 聚爆 → DSM 显示 → 加固砖高炉 → 集群（v1.11.26，14 条全组装机配方：2400t、EUt 30/32（LV 档）与 128（MV 档）、编程电路 24 零消耗） |
 
 ### 11.2 空值安全机制
 
@@ -340,6 +344,6 @@ GTSRRecipeLoader 实现了完善的空值防护，确保配方注册不会因依
 
 ---
 
-> ℹ️ **最后核对版本: v1.10.57 | 核对日期: 2026-08-11**
+> ℹ️ **最后核对版本: v1.20.8 | 核对日期: 2026-09-07**
 
 [返回首页](Home) | [English](Recipes_EN)

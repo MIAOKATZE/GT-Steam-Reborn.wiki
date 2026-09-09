@@ -1,22 +1,23 @@
 # 多方块机器总览
 
-GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。本页提供总览表、分类说明、术语表与通用规范，各机器的详细参数请参阅对应详情页。
+GTSR 模组共包含 **23 台多方块机器**，分属 **4 大基类体系**。本页提供总览表、分类说明、术语表与通用规范，各机器的详细参数请参阅对应详情页。
 
 ## 1. 概述
 
-22 台多方块机器按基类分为三大体系：
+23 台多方块机器按基类分为四大体系：
 
 - **MTESteamMultiBlockBase 体系（7 台）**：蒸汽消耗型机器，以蒸汽为主要能源，支持过热蒸汽 4 倍速加速。详见 [蒸汽基座机器](Steam-Base-Machines_CN)。
 - **MTEEnhancedMultiBlockBase 体系（11 台）**：增强型机器，大多不直接消耗蒸汽（除特殊说明外），具备更复杂的运行机制。详见 [强化加工机器](Enhanced-Machines_CN)。
 - **MTESingularityMachineBase 体系（4 台）**：奇点机制机器，基于蒸汽纠缠奇点运行，含热量累积/奇点产出与跨维度虚空采矿等高级机制。详见对应详情页。
+- **MTEGTSRMultiBlockBase 体系（1 台 + 集群）**：GTSR 自研多方块基类（`com.miaokatze.gtsr.common.machine.base.MTEGTSRMultiBlockBase`，派生自 GT5U 的 `MTEEnhancedMultiBlockBase`），承载需要自定义结构/物流范式的机器——第 23 台常规多方块 TCDS 热化学致密蒸汽发生系统（v1.20.2 引入）与矿物处理集群的 14 个模块化单元均实现于该基类。TCDS 详见[致密蒸汽发生系统](Dense-Steam-Generator_CN)，集群另行专页。
 
 > 注：地壳物质聚合器（CMA）虽记录于蒸汽基座机器页，但属于 MTESingularityMachineBase 体系，而非 MTESteamMultiBlockBase 体系。
 >
-> 注：除上述 22 台常规多方块机器外，GTSR 还提供**矿物处理集群（开发中，逐步实装）**——一套独立的结构/物流系统，由 14 个模块化多方块机器（总控 ×1 + 工作单元 ×7 + 增幅单元 ×5 + 物流单元 ×1）组成。集群独立计数，不计入上述 22 台，也不构成第 4 类基类体系，详见[矿物处理集群](Mineral-Processing-Cluster_CN)。
+> 注：矿物处理集群（开发中，逐步实装）不按台计入常规机器计数——常规多方块为 22 台蒸汽机器 + TCDS（第 23 台常规多方块，v1.20.2 引入，属 MTEGTSRMultiBlockBase 体系）；集群由 14 个模块化多方块机器（总控 ×1 + 工作单元 ×7 + 增幅单元 ×5 + 物流单元 ×1）组成，作为一套结构/物流系统另行专页，详见[矿物处理集群](Mineral-Processing-Cluster_CN)。
 
 ## 2. 总览表
 
-下表列出全部 22 台多方块机器的核心参数。点击类名可跳转到对应详情页。
+下表列出全部 23 台多方块机器的核心参数。点击类名可跳转到对应详情页。
 
 | # | 类名 | 中文名 | 英文名 | 尺寸 | 基类 | Tier | 蒸汽类型 | RecipeMap | 并行数 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -42,6 +43,7 @@ GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。
 | 20 | [MTEReinforcedBrickBlastFurnace](Enhanced-Machines_CN#11-加固砖高炉-reinforced-brick-blast-furnace) | 加固砖高炉 | Reinforced Brick Blast Furnace | 3×3×5 | Enhanced | 单级 | 无需供能 | primitiveBlastRecipes | 1-4 |
 | 21 | [MTECriticalSingularityCompressor](Enhanced-Machines_CN#13-临界纠缠奇点稳定装置-critical-entangled-singularity-stabilizer) | 临界纠缠奇点稳定装置 | Critical Entangled Singularity Stabilizer | 27×27×21 | SingularityMachineBase | Steel | 仅致密变体（等级2） | criticalSingularityCompressorRecipes | N/A |
 | 22 | [MTEDenseStateManipulator](Enhanced-Machines_CN#14-致密态蒸汽操控装置-dense-state-steam-manipulator) | 致密态蒸汽操控装置 | Dense State Steam Manipulator | 21×30×11 | SingularityMachineBase | Steel | 蒸汽/致密 | denseStateManipulatorRecipes | N/A |
+| 23 | [MTEThermoChemicalDenseSteamGenerator](Dense-Steam-Generator_CN) | 热化学致密蒸汽发生系统 | Thermochemical Dense Steam Generator | 12×11×28 | GTSRMultiBlockBase | 单级（输出档位切换） | 产出普通/致密（致密过热档） | 无（GT5U 燃料表驱动） | N/A |
 
 ## 3. 分类说明
 
@@ -75,9 +77,17 @@ GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。
 
 包含机器：[地壳物质聚合器](Steam-Base-Machines_CN#4-地壳物质聚合器-crust-matter-aggregator)（详见蒸汽基座机器页）、[蒸汽奇点纠缠装置](Enhanced-Machines_CN#12-蒸汽奇点纠缠装置-steam-singularity-entangler)、[临界纠缠奇点稳定装置](Enhanced-Machines_CN#13-临界纠缠奇点稳定装置-critical-entangled-singularity-stabilizer)、[致密态蒸汽操控装置](Enhanced-Machines_CN#14-致密态蒸汽操控装置-dense-state-steam-manipulator)（详见强化加工机器页）。
 
-### 矿物处理集群（14 个模块化 MTE，独立计数）
+### MTEGTSRMultiBlockBase 体系（1 台常规机器 + 集群）
 
-矿物处理集群（开发中，逐步实装）**不属于上述三大基类体系**，而是一套结构/物流系统：主段加延伸段搭出框架，物流单元定义处理链，工作单元按链执行加工，增幅单元提供增益。其 14 个模块化多方块机器（总控 ×1 + 工作单元 ×7 + 增幅单元 ×5 + 物流单元 ×1）独立于本页 22 台多方块计数——**22 台口径不变，集群不是第 23 台机器**。详见[矿物处理集群](Mineral-Processing-Cluster_CN)。
+GTSR 自研多方块基类（派生自 GT5U `MTEEnhancedMultiBlockBase`），承载需要自定义结构/物流范式的机器。核心特性：
+
+- **自研结构范式**：不直接套用其余三大基类的供能/配方路径，而是按机器各自机制自定义结构定义与运行逻辑。
+- **TCDS（第 23 台常规多方块，v1.20.2 引入）**：热化学致密蒸汽发生系统——吞噬一切可燃流体的多方块蒸汽巨兽，接受 GT5U 燃气轮机/柴油/半流体燃料表全部流体，以热量系统驱动蒸汽产出，支持油气协同燃烧与输出档位切换。详见[致密蒸汽发生系统](Dense-Steam-Generator_CN)。
+- **矿物处理集群的 14 个模块化单元**同属本基类，但集群作为结构/物流系统不按台计入常规机器计数（见下节）。
+
+### 矿物处理集群（14 个模块化 MTE，独立专页）
+
+矿物处理集群（开发中，逐步实装）的 14 个模块化多方块机器（总控 ×1 + 工作单元 ×7 + 增幅单元 ×5 + 物流单元 ×1）虽实现于 MTEGTSRMultiBlockBase 基类，但它是一套结构/物流系统而非单台机器：主段加延伸段搭出框架，物流单元定义处理链，工作单元按链执行加工，增幅单元提供增益。集群不按台计入常规机器计数——**常规多方块为 22 台蒸汽机器 + TCDS（第 23 台，v1.20.2 引入，见总表 #23），集群另行专页**。详见[矿物处理集群](Mineral-Processing-Cluster_CN)。
 
 ## 4. 术语表
 
@@ -150,7 +160,15 @@ GTSR 模组共包含 **22 台多方块机器**，分属 **3 大基类体系**。
 - [临界纠缠奇点稳定装置](Enhanced-Machines_CN#13-临界纠缠奇点稳定装置-critical-entangled-singularity-stabilizer)
 - [致密态蒸汽操控装置](Enhanced-Machines_CN#14-致密态蒸汽操控装置-dense-state-steam-manipulator)
 
+### GTSRMultiBlockBase 体系
+
+详见 [致密蒸汽发生系统（TCDS，1 台）](Dense-Steam-Generator_CN)，包含：
+
+- [热化学致密蒸汽发生系统](Dense-Steam-Generator_CN)（第 23 台常规多方块，v1.20.2 引入）
+
+另：[矿物处理集群](Mineral-Processing-Cluster_CN)（开发中，逐步实装）的 14 个模块化单元同属本基类，作为结构/物流系统独立专页。
+
 ---
 
-> 最后核对版本: v1.11.8 | 核对日期: 2026-08-27
+> 最后核对版本: v1.20.8 | 核对日期: 2026-09-07
 
