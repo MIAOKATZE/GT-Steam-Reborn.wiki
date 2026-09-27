@@ -72,7 +72,7 @@ Parameter combinations currently used by GTSR machines (column order: range / sp
 | CMA basic | 6 | 0 | 1 | NA | onlypull | black | 10 |
 | CMA steam entangled | 8 | 0 | 2 | NA | onlypull | black | 15 |
 | CMA critical | 12 | 0 | 4 | NA | onlypull | black | 20 |
-| Natural spawn (WorldGenRunawaySingularity, overworld + nether, ~1 per 24×24 = 576 chunks) | 8–16 | 1–3 | 0 | NA | nature | white | 10–25 random (`10.0D + random.nextInt(16)`) |
+| Natural spawn (WorldGenRunawaySingularity, overworld + nether, ~1 per 48×48 = 2304 chunks) | 8–16 | 1–3 | 0 | NA | nature | white | 10–25 random (`10.0D + random.nextInt(16)`) |
 
 > ℹ️ **Directional mode variant**: when the Crust Matter Aggregator (CMA) has directional mode enabled (`mDirectionalMode`), the singularity color of all three states (basic / steam-entangled / critical) switches uniformly from black to **purple** — `MTECrustMatterAggregator` builds the singularity spec with `mDirectionalMode ? "purple" : "black"`; the mode-independent parameters (range/speed/damage/fxRadius) are unchanged.
 
