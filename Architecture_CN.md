@@ -1,17 +1,17 @@
 # 架构总览
 
-本页为 GTSR 项目的架构概览，供 agent 或开发者快速预览项目结构、包组织、类继承体系与核心接口。所有数据与源码核对。
+本页为 GTSR 项目的架构概览，供 agent 或开发者快速预览项目结构、包组织、类继承体系与核心接口。既有结构说明保留原核对范围；本轮补充现行功能入口与兼容基线。
 
-> ℹ️ **数据声明：** 本页数据核对自 `MetaTileEntityID.java`、`GTSRRecipeMaps.java`、`mixin/` 目录下 12 个源码文件。与 sum 文档不一致处以源码为准。
+> v1.20.98 文档范围：现行开发基线为 GTNH 2.9.0-RC-2 / GT5U 5.09.54.205；本轮核对 Mixin 配置与新增功能入口。下方既有蒸汽类表与结构说明保留历史范围，不代表整个项目的完整类清单。
 
 ## 目录
 
 1. [项目架构概述](#1-项目架构概述)
 2. [源码包结构](#2-源码包结构)
 3. [核心基类体系](#3-核心基类体系)
-4. [机器列表（23 台）](#4-机器列表23-台)
+4. [既有蒸汽机器与新增入口](#4-既有蒸汽机器与新增入口)
 5. [RecipeMap 列表（11 个）](#5-recipemap-列表11-个)
-6. [Mixin 列表（12 个）](#6-mixin-列表12-个)
+6. [Mixin 列表](#6-mixin-列表)
 7. [Hub-Node 系统架构](#7-hub-node-系统架构)
 8. [开发接口](#8-开发接口)
 9. [附录](#9-附录)
@@ -32,7 +32,7 @@
 | Java 版本 | Java 17 → 8（jabel），源码可用现代语法，编译为 J8 字节码 |
 | MC 版本 | Minecraft 1.7.10 / Forge 10.13.4.1614 |
 | 构建系统 | Gradle + GTNH Convention Plugin（`com.gtnewhorizons.gtnhconvention`） |
-| Mixin | SpongePowered Mixin（GTNH 分支，12 个 Mixin 类，`required: true`） |
+| Mixin | SpongePowered Mixin（18 通用侧 + 4 客户端侧，`required: true`；以现行 JSON 配置为准） |
 
 ### 依赖关系
 
@@ -58,7 +58,7 @@ com.miaokatze.gtsr/
 │   │   ├── GTSRRecipeMaps.java          — 11 个 RecipeMap 定义
 │   │   └── FluidGridFrontend.java       — 大气离心机专用 Frontend
 │   ├── compat/                          # 上游兼容层
-│   │   ├── GTVersionCompat.java         — GT5U beta-1/beta-2/beta-3 三态版本差异兼容（beta-3 为编译目标）
+│   │   ├── GTVersionCompat.java         — GT5U beta-1/beta-2/beta-3 三态版本差异兼容（当前开发基线为 RC-2 / GT5U 205）
 │   │   ├── SteamCoolingSupport.java     — 冷却产物推送辅助
 │   │   ├── ICoolingHatchHolder.java     — 冷却仓列表访问接口（Mixin 用）
 │   │   └── GTSRHatchFluidAccess.java    — 仓流体访问辅助
@@ -90,7 +90,7 @@ com.miaokatze.gtsr/
 │   │   ├── SteamTurbineCycleOverlimitChip.java — 涡轮循环超限芯片
 │   │   └── VeinPyrolyzerChip.java       — 矿脉裂解器芯片 T1/T2/T3
 │   │
-│   ├── machine/                         # 机器实现（23 台多方块 + 2 单方块节点）
+│   ├── machine/                         # 机器、仓室、节点与集群实现（此树为蒸汽核心子集）
 │   │   ├── [7 台 MTESteamMultiBlockBase 体系机器]
 │   │   ├── [11 台 MTEEnhancedMultiBlockBase 体系机器]
 │   │   ├── [4 台 MTESingularityMachineBase 体系机器] — CMA/CSC/DSM/SSE
@@ -180,7 +180,7 @@ com.miaokatze.gtsr/
 │   ├── CommonProxy.java                — 通用代理
 │   └── ClientProxy.java                — 客户端代理
 │
-├── mixin/                               # 12 个 Mixin 类
+├── mixin/                               # 蒸汽核心注入子集；完整列表见 mixins.gtsr.json
 │   ├── MTESteamMultiBaseMixin.java
 │   ├── MTEHatchCustomFluidBaseMixin.java
 │   ├── MTEHatchInputMixin.java
@@ -314,9 +314,16 @@ MetaTileEntity (GregTech)
 
 ---
 
-## 4. 机器列表（23 台）
+## 4. 既有蒸汽机器与新增入口
 
-下表列出全部 23 台多方块机器，含中文名、英文名、缩写、基类与等级数。
+下表保留既有蒸汽机器分类，含中文名、英文名、缩写、基类与等级数。新增功能入口另列如下：
+
+- `MTESpacetimeCalibration`：LuV 时空校准入口，独立预热/供电与结构门控。
+- `common/dimension/prosperity/`：地形、遗址、历史、遭遇、当地资源及旅行。
+- `common/weapons/` 与 `client/weapons/`：便携武器输入、服务端弹体/附魔及客户端呈现。
+- `loader/recipes/SpacetimeMachineRecipes.java`、`PortableWeaponRecipes.java` 与工业配方注册：原生机器配方，不新增对应自有 RecipeMap。
+
+玩家说明见[繁荣维度](Prosperity-Dimension_CN)、[便携武器](Portable-Weapons_CN)、[六流体工业线](Industrial-Fluids_CN)。
 
 | # | 类名 | 中文名 | 英文名 | 缩写 | 基类 | 等级数 |
 |---|---|---|---|---|---|---|
@@ -344,7 +351,7 @@ MetaTileEntity (GregTech)
 | 22 | MTESteamSingularityEntangler | 蒸汽奇点纠缠装置 | Steam Singularity Entangler | SSE | SingularityMachineBase | 1 |
 | 23 | MTEThermoChemicalDenseSteamGenerator | 热化学致密蒸汽发生系统 | ThermoChemical Dense Steam Generator | TCDS | GTSRMultiBlockBase | 1 |
 
-> **统计：** Enhanced 体系 11 台 + SteamMultiBase 体系 7 台 + SingularityMachineBase 体系 4 台 + GTSRMultiBlockBase 体系（TCDS）1 台 = 23 台多方块机器。另有矿物处理集群 14 个 MTE（相对 ID 351-364：集群主控 + 破碎/洗矿/离心/热离心/筛分/磁选/熔炼 7 个工作单元 + 并行/速度/初级/次级/省汽 5 个增幅单元 + 物流单元，基类 `MTEClusterUnitBase`，见 [矿物处理集群](Mineral-Processing-Cluster_CN)），以及 6 个缓存节点 + 2 个远程工作节点 = 8 个单方块节点。
+> **既有蒸汽分类统计（不含后续时空功能）：** Enhanced 体系 11 台 + SteamMultiBase 体系 7 台 + SingularityMachineBase 体系 4 台 + GTSRMultiBlockBase 体系（TCDS）1 台 = 23 台多方块机器。另有矿物处理集群 14 个 MTE（相对 ID 351-364：集群主控 + 破碎/洗矿/离心/热离心/筛分/磁选/熔炼 7 个工作单元 + 并行/速度/初级/次级/省汽 5 个增幅单元 + 物流单元，基类 `MTEClusterUnitBase`，见 [矿物处理集群](Mineral-Processing-Cluster_CN)），以及 6 个缓存节点 + 2 个远程工作节点 = 8 个单方块节点。
 
 ---
 
@@ -370,9 +377,9 @@ GTSR 定义了 11 个自定义 RecipeMap，均在 `com.miaokatze.gtsr.api.recipe
 
 ---
 
-## 6. Mixin 列表（12 个）
+## 6. Mixin 列表
 
-GTSR 通过 12 个 Mixin 类向 GT5U、GT++ 与 GTNL 注入增强行为。详细说明见 [Mixin 机制](Mixin-Mechanics_CN) 页面。
+现行配置为 18 个通用侧与 4 个客户端侧条目。下表是既有蒸汽核心子集，维度、遭遇、武器与客户端新增注入见 [Mixin 机制](Mixin-Mechanics_CN)。
 
 | # | Mixin 类 | 目标类 | 用途 | 详情 |
 |---|---|---|---|---|
@@ -513,4 +520,4 @@ ItemStack singularity = GTSRItemList.SteamEntangledSingularity.get(1);
 
 ---
 
-> **最后核对版本：** v1.20.8 | **核对日期：** 2026-09-07
+> 旧结构与蒸汽参数历史核对：v1.20.8（2026-09-07）；v1.20.98 补充当前基线、功能入口与注入侧别，未做全项目运行复验。

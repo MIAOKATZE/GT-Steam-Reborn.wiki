@@ -1,10 +1,12 @@
 # 强化加工机器（14 台）
 
-本页详细介绍 **MTEEnhancedMultiBlockBase** 基类的 14 台多方块机器。该体系为增强型机器，大多不直接消耗蒸汽（除特殊说明外），具备热量系统、催化剂分级、枢纽-节点传输等复杂机制。
+> 当前玩家说明（v1.20.98）：适配 GTNH 2.9.0 beta-1~3 / RC-1~2，编译目标 RC-2（GT5U205）。本轮修正当前基类与设备入口；详细尺寸、并行和公式保留 v1.20.8 核对边界，未逐机重验。新增探索与资源用途见 [繁荣维度](Prosperity-Dimension_CN) 和 [工业流体](Industrial-Fluids_CN)。
+
+本页按玩法介绍 14 台强化加工、供汽发电、枢纽和奇点设备；“强化加工”不是统一源码基类。当前多数加工设备采用 MTEGTSRMultiBlockBase，枢纽采用 MTEHubArrayBase，轮机采用 MTESingularityModeMachineBase，奇点加工设备采用 MTESingularityMachineBase。
 
 返回 [机器总览](Machines-Overview_CN)。
 
-> 注：另见 [热化学致密蒸汽发生系统（TCDS）](Dense-Steam-Generator_CN)——第 23 台多方块（v1.20.2 引入），采用独立基类 MTEGTSRMultiBlockBase，不归入本页 MTEEnhancedMultiBlockBase 基类的 14 台口径。
+> 独立设备另见 [TCDS](Dense-Steam-Generator_CN) 与 [时空奇点校准工程](Spacetime-Calibration_CN)。时空校准是 LuV 电力辅助机器，不属于蒸汽加工加速体系。
 
 ## 目录
 
@@ -609,7 +611,8 @@
 
 ---
 
-**最后核对版本: v1.20.8 | 核对日期: 2026-09-07**
+
 
 [返回首页](Home) | [English](Enhanced-Machines_EN)
 
+> 文档更新: v1.20.98 | 日期: 2026-10-07 | 本轮更新玩家说明与入口；上述历史数值保留原核对边界，未宣称全量源码或实机重验。

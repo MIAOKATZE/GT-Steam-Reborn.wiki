@@ -1,8 +1,8 @@
-# Mineral Processing Cluster (in development, rolling out progressively)
+# Mineral Processing Cluster
 
 > [Back to Home](Home)
 
-The Mineral Processing Cluster (full name: Steam Mineral Logistics Cluster) is GTSR's mineral-processing logistics engineering system: it packs the entire ore processing pipeline, from coarse crushing to smelting, into a segment-extensible multiblock cluster. Logistics units define the processing chains, work units perform the processing, amplifier units provide bonuses, and the cluster controller coordinates the steam economy. The core functionality is implemented and still evolving; a few sub-items remain in development (see Section 8).
+The Mineral Processing Cluster (full name: Steam Mineral Logistics Cluster) is GTSR's mineral-processing logistics engineering system: it packs the entire ore processing pipeline, from coarse crushing to smelting, into a segment-extensible multiblock cluster. Logistics units define the processing chains, work units perform the processing, amplifier units provide bonuses, and the cluster controller coordinates the steam economy. Core operation, tier-linked casing textures, and two-stage lubricant settlement are implemented.
 
 ## Table of Contents
 
@@ -13,7 +13,7 @@ The Mineral Processing Cluster (full name: Steam Mineral Logistics Cluster) is G
 5. [Logistics Units and Processing Chains](#5-logistics-units-and-processing-chains)
 6. [Steam Economy and Running States](#6-steam-economy-and-running-states)
 7. [Amplifier Units and External Power](#7-amplifier-units-and-external-power)
-8. [Items in Development](#8-items-in-development)
+8. [Current Operation Notes](#8-current-operation-notes)
 9. [Important Notes](#9-important-notes)
 
 ---
@@ -22,7 +22,7 @@ The Mineral Processing Cluster (full name: Steam Mineral Logistics Cluster) is G
 
 The cluster targets scaled mineral processing in the Steam Age: instead of building one machine per processing step, you assemble a cluster frame, define the processing chain (crushing, washing, centrifuging, smelting, etc.) on a logistics unit, and let the modular units inside the frame do the work. It is a structure/logistics system, not just another standalone processing machine (see the counting convention on the [Machines Overview](Machines-Overview_EN) page).
 
-The cluster entry carries the **(in development, rolling out progressively)** label: the core behavior (structure formation, chain batch processing, steam economy, amplifier aggregation) is implemented, while two evolving sub-items keep the in-development marker — see Section 8.
+The cluster runs real processing chains. Start with a minimal chain, then expand work and amplifier units. Section 8 covers current operating behavior.
 
 ---
 
@@ -125,18 +125,17 @@ All 14 cluster components (controller + 7 work units + 5 amplifier units + 1 log
 
 ---
 
-## 8. Items in Development
+## 8. Current Operation Notes
 
-The following evolving sub-items keep the **(in development, rolling out progressively)** marker:
-
-- **Tier-linked casing textures**: the structure texture is currently a static Bronze hint; tier-linked textures for the four casing families land with upcoming texture slices (in development, rolling out progressively).
-- **Two-stage lubricant demand (temporary wiring)**: the two-stage lubricant demand (cluster constant stage + logistics working stage) is currently temporary wiring while the formal economy model keeps evolving (in development, rolling out progressively).
+- **Tier-linked textures**: formed controllers and hatches use Bronze, Steel, Titanium, or Tungstensteel casing textures. Unformed structures fall back to Bronze; the hologram's `tier` channel selects preview materials.
+- **Two-stage lubricant settlement**: the cluster constant term and active logistics term both include the extension factor. The logistics term scales with active chains; insufficient steam or lubricant does not cause partial payment of just one resource.
+- **Operating feedback**: missing inputs, blocked outputs, and resource shortages trigger their corresponding waits and backoff. Ore washing uses per-batch caching, and smelting supports double-smelting chains. Read the terminal's reason before changing supplies or outputs.
 
 ---
 
 ## 9. Important Notes
 
-- The cluster is a structure/logistics system, **not a 23rd multiblock machine**; the 14 modular MTEs are counted separately (see the counting convention on the [Machines Overview](Machines-Overview_EN) page).
+- The cluster is a structure/logistics system, the 14 modular MTEs are counted separately (see the counting convention on the [Machines Overview](Machines-Overview_EN) page).
 - The controller GUI shows no recipe entries — the cluster batch-processes along chains, with no single machine recipe.
 - Forge hammer / simple ore washing are chain steps, not standalone machines; do not look for them in the item list.
 - Start with the main segment: get a minimal chain (e.g. CRUSH → FURNACE) running first, then add extension segments and amplifier units.
@@ -150,4 +149,4 @@ The following evolving sub-items keep the **(in development, rolling out progres
 
 [中文](Mineral-Processing-Cluster_CN)
 
-> Last verified: v1.20.17 | Date: 2026-09-10
+> v1.20.98 documentation update: corrected outdated development labels and added current behavior. Detailed structures/formulas retain their previous review scope; this update does not claim new runtime testing of every value. Baseline: GTNH 2.9.0-RC-2 / GT5U 5.09.54.205.

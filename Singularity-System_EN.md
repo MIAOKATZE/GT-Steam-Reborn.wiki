@@ -1,6 +1,12 @@
 # Runaway Singularity System
 
-The Runaway Singularity is a placeable special block entity in GTSR, spawned automatically by multiblock machines according to preset specs, or manually via the `/gtsr` command. Its behavior is fully controlled by a seven-parameter NBT payload.
+> Current player notes (v1.20.98): ordinary/natural/runaway singularities on this page differ from the dedicated [spacetime calibration](Spacetime-Calibration_EN) core. The spacetime core does not execute block absorption or damage; attraction and travel require a powered, calibrated owner. The `/gtsr` parameter command is not the dimension portal control interface.
+
+Ordinary singularities persist a `type` classification: `NATURAL` (world generation), `STABLE` (machine managed) or `RUNAWAY` (detached). Machine healing, shutdown removal and controller cleanup apply only to managed cores. Rebuilding or stopping the original machine does not reclaim a runaway core. On old saves, missing or invalid type derives from the attribute: nature (`-4`) becomes NATURAL, otherwise STABLE. Current classification and the spacetime boundary were checked; detailed seven-parameter values below retain their v1.20.8 review boundary.
+
+The entangler and critical stabilizer also have overlimit modes. Excess overlimit or instability can destroy the machine and leave an independent runaway core; the critical stabilizer adds dimension tearing. Monitor machine GUI values and redstone hatch thresholds rather than relying on removal of the controller to stop a detached core. Detailed CN overlimit tables retain their separate v1.20.26 historical review boundary.
+
+The Runaway Singularity is a placeable special block entity in GTSR, spawned automatically by multiblock machines according to preset specs, or manually via the `/gtsr` command. Its configurable parameters are stored in NBT, with a separate type classification for natural, managed and runaway cores.
 
 ## Table of Contents
 
@@ -114,4 +120,4 @@ Dropping the Critical Steam Entangled Singularity item triggers a delayed explos
 
 [Back to Home](Home) | [中文](Singularity-System_CN)
 
-> Last verified: v1.20.8 | Date: 2026-09-07
+> Documentation update: v1.20.98 | Date: 2026-10-07 | Player notes and navigation updated; historical numeric data retains its stated review boundary, without a full source or gameplay audit claim.

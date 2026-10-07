@@ -1,6 +1,8 @@
 # Steam Base Machines (8 machines)
 
-This page details the **8 multiblock machines** of the steam base machine family (7 steam processing machines + the Singularity Drilling Hub, SDH). Most machines are based on **MTESteamMultiBlockBase**; the Crust Matter Aggregator (CMA) has left that base class and now extends **MTESingularityMachineBase**. These machines use steam as their primary energy source and support the 4x superheated steam speed acceleration mechanism (effective when `isHighPressure` is true and superheated steam is supplied).
+> Current player notes (v1.20.98): one jar supports GTNH 2.9.0 beta-1–3 / RC-1–2, compiling against RC-2 (GT5U205). This update corrects grouping and acceleration scope; historical v1.20.8 parameters and structure images are retained without individual reverification. See [TCDS](Dense-Steam-Generator_EN) for bulk supply and [spacetime calibration](Spacetime-Calibration_EN) for dimension access.
+
+This page groups 8 machines by steam processing and extraction: 7 use MTESteamMultiBlockBase (including the singularity drilling hub), while the crust matter aggregator uses MTESingularityMachineBase. Fourfold superheated acceleration applies only where supported: the drilling hub explicitly disables it, and the aggregator does not inherit it.
 
 Back to [Machines Overview](Machines-Overview_EN).
 
@@ -298,6 +300,8 @@ The Atmospheric Centrifuge separates air into various gas components and is the 
 
 ---
 
-*Last verified: v1.20.8 | Date: 2026-09-07*
+
 
 > Note: The MetaTileEntityID column lists current absolute IDs (`BASE 14700 + relative ID + Config.metaIdOffset`, default 0).
+
+> Documentation update: v1.20.98 | Date: 2026-10-07 | Player notes and navigation updated; historical numeric data retains its stated review boundary, without a full source or gameplay audit claim.

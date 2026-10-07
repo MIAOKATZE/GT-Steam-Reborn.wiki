@@ -2,6 +2,10 @@
 
 The Hub-Node binding system is GTSR's core cross-chunk transfer mechanism, allowing players to bind "cache nodes" or "remote working nodes" to "hub multiblock machines", enabling cross-chunk and even cross-dimensional fluid transfer and remote operations.
 
+> [Prosperity Dimension](Prosperity-Dimension_EN) · [Industrial Fluids](Industrial-Fluids_EN)
+
+Current baseline: **GTNH 2.9.0-RC-2 / GT5U 5.09.54.205**. Universal fluid nodes can transport remote Prosperity resources. Each reservoir hub stores one fluid type at a time; use separate hubs/tanks for the six raw fluids and intermediates. Cross-dimension links require accessible target worlds and nodes; binding alone does not guarantee unlimited chunk loading.
+
 ## Table of Contents
 
 1. [System Overview](#1-system-overview)
@@ -346,7 +350,7 @@ Cache nodes and singularity compartments switch their in-world appearance based 
 - **Singularity compartments: 3-layer front + single-layer top**: front = [base, fluid window, semantically fixed frame] (receive compartments always red-orange, send compartments always purple-blue — never changes with binding); the top face is a single base layer only. The base texture follows the casing of the hub structure it is placed in (falls back to the LV casing when unformed).
 - **Controller front face, 3 layers**: both hub controllers render their front as [tier base (bronze/steel/tungstensteel by formed tier), inset fluid window, dedicated frame], other faces a single tier-base layer. The inset window is a 20×20 pane at the face center; the stored fluid name syncs via the description packet, falling back to the default fluid when empty (Steam Hub Array → steam, Water Hub Array → water).
 - **Fluid window**: shows the stored fluid in real time, identity-clipped from the same icon source as NEI (no scaling). Cache nodes fall back through "stored fluid → type-string parsing → family default" (steam family → steam, fluid family → water); singularity compartments fall back to their subclass default (steam pair → steam, fluid pair → water); unbound still shows the default window.
-- **Fluid window dual-path rendering compatibility (since v1.20.7)**: The fluid window's Tessellator draw session probes the GT5U version once at class load — beta-3+ (5.09.54.133+) keeps the new `begin/endDrawingQuads` contract, while beta-1/2 replicates the legacy contract with equivalent semantics, fixing the NoSuchMethodError render crash in beta-1 environments (e.g. GTNH 2.9.0-beta-1 / GT5U 5.09.52.594) caused by directly calling the missing symbol. It affects the block-face and inventory rendering of the cache node top fluid windows, singularity compartment front fluid windows, and hub controller inset windows described above, with identical visual output on both paths. beta-1 players are compatible automatically — no action needed.
+- **Fluid-window rendering compatibility**: RC-2 / GT5U 205 uses the new `begin/endDrawingQuads` contract. Runtime detection retains legacy beta-1/2 adaptation; this is historical compatibility information, not a new acceptance test of every old pack. It covers block/item rendering of cache-node top windows, compartment front windows, and hub inset windows.
 - **Frame textures**: status frames are 11-frame 32×32 animated textures (frametime=5), pure frames with transparent centers.
 - **Item form**: item icons fall back to GT's native 3D block rendering.
 - **Switch timing**: Binding, unbinding, mode switch and tank fluid change all trigger a server packet (deduplicated by bound|out|fluidName for cache nodes and bound|fluidName for compartments — zero packets in steady state).
@@ -410,4 +414,4 @@ Hold a `HubSingularityChip` and right-click any hub to send binding debug info t
 
 [Back to Home](Home) | [中文](Hub-System_CN)
 
-> Last verified: v1.20.8 | Date: 2026-09-07
+> v1.20.98 documentation update: current RC-2 baseline and Prosperity industrial integration. Detailed capacity, rate, and singularity-cost tables retain their previous review scope; this update does not claim new runtime tests of every parameter.

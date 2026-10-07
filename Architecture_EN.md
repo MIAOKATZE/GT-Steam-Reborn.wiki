@@ -1,17 +1,17 @@
 # Architecture Overview
 
-This page provides an architecture overview of the GTSR project, for agents or developers to quickly preview the project structure, package organization, class inheritance hierarchy, and core interfaces. All data is verified against source code.
+This page provides an architecture overview of the GTSR project, for agents or developers to quickly preview the project structure, package organization, class inheritance hierarchy, and core interfaces. Existing structural descriptions retain their original review scope; this update adds current entry points and compatibility.
 
-> ℹ️ **Data declaration:** Data on this page is verified from `MetaTileEntityID.java`, `GTSRRecipeMaps.java`, and 12 source files under the `mixin/` directory. Where conflicts with sum documents exist, source code takes precedence.
+> v1.20.98 documentation scope: current development baseline is GTNH 2.9.0-RC-2 / GT5U 5.09.54.205. This update checks the Mixin configuration and new entry points. Older steam class tables and structures retain their historical scope, rather than being a complete project class inventory.
 
 ## Table of Contents
 
 1. [Project Architecture Overview](#1-project-architecture-overview)
 2. [Source Package Structure](#2-source-package-structure)
 3. [Core Base Class Hierarchy](#3-core-base-class-hierarchy)
-4. [Machine List (23)](#4-machine-list-23)
+4. [Steam Machines and New Entry Points](#4-steam-machines-and-new-entry-points)
 5. [RecipeMap List (11)](#5-recipemap-list-11)
-6. [Mixin List (12)](#6-mixin-list-12)
+6. [Mixin List](#6-mixin-list)
 7. [Hub-Node System Architecture](#7-hub-node-system-architecture)
 8. [Development Interfaces](#8-development-interfaces)
 9. [Appendix](#9-appendix)
@@ -32,7 +32,7 @@ This page provides an architecture overview of the GTSR project, for agents or d
 | Java Version | Java 17 → 8 (jabel), source uses modern syntax, compiles to J8 bytecode |
 | MC Version | Minecraft 1.7.10 / Forge 10.13.4.1614 |
 | Build System | Gradle + GTNH Convention Plugin (`com.gtnewhorizons.gtnhconvention`) |
-| Mixin | SpongePowered Mixin (GTNH branch, 12 Mixin classes, `required: true`) |
+| Mixin | SpongePowered Mixin (18 common + 4 client entries, `required: true`; current JSON is authoritative) |
 
 ### Dependencies
 
@@ -58,7 +58,7 @@ com.miaokatze.gtsr/
 │   │   ├── GTSRRecipeMaps.java          — 11 RecipeMap definitions
 │   │   └── FluidGridFrontend.java       — Atmospheric Centrifuge dedicated frontend
 │   ├── compat/                          # Upstream compatibility layer
-│   │   ├── GTVersionCompat.java         — GT5U beta-1/beta-2/beta-3 tri-state version compat (beta-3 as build target)
+│   │   ├── GTVersionCompat.java         — GT5U beta-1/beta-2/beta-3 tri-state version compat (current development baseline: RC-2 / GT5U 205)
 │   │   ├── SteamCoolingSupport.java     — Cooling product push helper
 │   │   ├── ICoolingHatchHolder.java     — Cooling hatch list access interface (for Mixin use)
 │   │   └── GTSRHatchFluidAccess.java    — Hatch fluid access helper
@@ -90,7 +90,7 @@ com.miaokatze.gtsr/
 │   │   ├── SteamTurbineCycleOverlimitChip.java — Turbine cycle overlimit chip
 │   │   └── VeinPyrolyzerChip.java       — Vein pyrolyzer chip T1/T2/T3
 │   │
-│   ├── machine/                         # Machine implementations (23 multiblocks + 2 single-block nodes)
+│   ├── machine/                         # Machines, hatches, nodes, and cluster (steam-core subset shown)
 │   │   ├── [7 MTESteamMultiBlockBase-system machines]
 │   │   ├── [11 MTEEnhancedMultiBlockBase-system machines]
 │   │   ├── [4 MTESingularityMachineBase-system machines] — CMA/CSC/DSM/SSE
@@ -180,7 +180,7 @@ com.miaokatze.gtsr/
 │   ├── CommonProxy.java                — Common proxy
 │   └── ClientProxy.java                — Client proxy
 │
-├── mixin/                               # 12 Mixin classes
+├── mixin/                               # Steam-core subset; full list in mixins.gtsr.json
 │   ├── MTESteamMultiBaseMixin.java
 │   ├── MTEHatchCustomFluidBaseMixin.java
 │   ├── MTEHatchInputMixin.java
@@ -314,9 +314,16 @@ MetaTileEntity (GregTech)
 
 ---
 
-## 4. Machine List (23)
+## 4. Steam Machines and New Entry Points
 
-The table below lists all 23 multiblock machines, including Chinese name, English name, abbreviation, base class, and tier count.
+The table retains the earlier steam-machine classification. Current additional entry points include:
+
+- `MTESpacetimeCalibration`: LuV portal, independent preheating, power, and structure checks.
+- `common/dimension/prosperity/`: terrain, ruins, history, encounters, resources, and travel.
+- `common/weapons/` and `client/weapons/`: authoritative input, projectiles/enchantments, and client presentation.
+- `loader/recipes/SpacetimeMachineRecipes.java`, `PortableWeaponRecipes.java`, and industrial registration: native recipe maps rather than additional custom maps.
+
+Player guides: [Prosperity](Prosperity-Dimension_EN), [Portable Weapons](Portable-Weapons_EN), and [Industrial Fluids](Industrial-Fluids_EN).
 
 | # | Class | Chinese Name | English Name | Abbr. | Base Class | Tiers |
 |---|---|---|---|---|---|---|
@@ -344,7 +351,7 @@ The table below lists all 23 multiblock machines, including Chinese name, Englis
 | 22 | MTESteamSingularityEntangler | 蒸汽奇点纠缠装置 | Steam Singularity Entangler | SSE | SingularityMachineBase | 1 |
 | 23 | MTEThermoChemicalDenseSteamGenerator | 热化学致密蒸汽发生系统 | ThermoChemical Dense Steam Generator | TCDS | GTSRMultiBlockBase | 1 |
 
-> **Statistics:** Enhanced system 11 machines + SteamMultiBase system 7 machines + SingularityMachineBase system 4 machines + GTSRMultiBlockBase system (TCDS) 1 machine = 23 multiblock machines. Additionally, the mineral processing cluster provides 14 MTEs (relative IDs 351-364: cluster controller + 7 work units Crusher/OreWasher/Centrifuge/ThermalCentrifuge/Sifter/MagneticSeparator/Furnace + 5 boosters Parallel/Speed/Primary/Secondary/SteamSaver + Logistics unit, base class `MTEClusterUnitBase`, see [Mineral Processing Cluster](Mineral-Processing-Cluster_EN)), plus 6 cache nodes + 2 remote worker nodes = 8 single-block nodes.
+> **Earlier steam classification (excluding later spacetime functionality):** Enhanced system 11 machines + SteamMultiBase system 7 machines + SingularityMachineBase system 4 machines + GTSRMultiBlockBase system (TCDS) 1 machine = 23 multiblock machines. Additionally, the mineral processing cluster provides 14 MTEs (relative IDs 351-364: cluster controller + 7 work units Crusher/OreWasher/Centrifuge/ThermalCentrifuge/Sifter/MagneticSeparator/Furnace + 5 boosters Parallel/Speed/Primary/Secondary/SteamSaver + Logistics unit, base class `MTEClusterUnitBase`, see [Mineral Processing Cluster](Mineral-Processing-Cluster_EN)), plus 6 cache nodes + 2 remote worker nodes = 8 single-block nodes.
 
 ---
 
@@ -370,9 +377,9 @@ GTSR defines 11 custom RecipeMaps, all declared in `com.miaokatze.gtsr.api.recip
 
 ---
 
-## 6. Mixin List (12)
+## 6. Mixin List
 
-GTSR injects enhanced behavior into GT5U, GT++, and GTNL through 12 Mixin classes. See the [Mixin Mechanics](Mixin-Mechanics_EN) page for detailed descriptions.
+Current configuration declares 18 common and 4 client entries. This table is the existing steam-core subset; see [Mixin Mechanics](Mixin-Mechanics_EN) for dimension, encounter, weapon, and client additions.
 
 | # | Mixin Class | Target Class | Purpose | Details |
 |---|---|---|---|---|
@@ -513,4 +520,4 @@ Segmented `BASE = 14700 + Config.metaIdOffset` (default 0). The legacy-ID mappin
 
 ---
 
-> **Last verified version:** v1.20.8 | **Verification date:** 2026-09-07
+> Historical steam/structure review: v1.20.8 (2026-09-07). The v1.20.98 update adds current compatibility, feature entry points, and injection sides; it does not claim a full-project runtime revalidation.

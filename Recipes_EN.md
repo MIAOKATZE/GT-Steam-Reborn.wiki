@@ -1,8 +1,19 @@
 # Recipes Overview
 
-This page details the **11 RecipeMaps** of the GTSR mod and all their recipes. The GTSR recipe system consists of two classes: `GTSRRecipeMaps` (RecipeMap registration) and `GTSRRecipeLoader` (recipe loading), covering machine processing recipes, NEI display pseudo-recipes, and related catalyst and chip crafting recipes.
+This page retains processing and NEI display recipes for GTSR's **11 custom RecipeMaps**. Current content also registers cluster, spacetime engineering, portable weapon, and Prosperity industrial recipes in native GT maps. The custom maps do not cover every recipe.
 
-> ℹ️ **Data Declaration:** All recipe data on this page has been verified one-by-one against the source code `GTSRRecipeMaps.java` and `GTSRRecipeLoader.java`. If any data is inconsistent with in-game NEI display, please refer to the source code as authoritative and submit an issue.
+> Existing tables retain their previous review scope. The v1.20.98 update adds route navigation; it does not claim a new verification of every older value. Check ingredients, quantities, voltage, and circuits in NEI.
+
+## Current additional routes
+
+| Route | Where to look |
+|---|---|
+| [Portable weapons](Portable-Weapons_EN) | Assembler: LV LM12, MV T20, HV QLZ04, EV 107, ordinary ammunition, and LuV mimic upgrades |
+| [Prosperity and spacetime engineering](Prosperity-Dimension_EN) | Calibration-machine and anchor-beacon crafting; portal operation uses preheating and power |
+| [Industrial fluids](Industrial-Fluids_EN) | Native distillation, centrifuge, large chemical reactor, chemical bath, sifter, and other maps |
+| [Mineral processing cluster](Mineral-Processing-Cluster_EN) | Assembler crafting for controller and units; logistics units schedule processing chains at runtime |
+
+Thick Grease refining uses large chemical reactors rather than oil cracking units. See the industrial page for Sanzu organics, grit indium/boric acid recovery, and depleted-breath indium/borax processing.
 
 ## Table of Contents
 

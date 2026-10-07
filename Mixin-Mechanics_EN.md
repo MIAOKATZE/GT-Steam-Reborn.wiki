@@ -1,8 +1,8 @@
 # Mixin Mechanics
 
-GTSR injects 12 Mixin classes into core classes of GT5U, GT++, and GTNL via SpongePowered Mixin, extending the steam machine experience without modifying upstream source code. This page explains the behavior changes each Mixin brings from a user perspective, with source code references in the appendix for developers.
+GTSR uses SpongePowered Mixin for steam-machine, Prosperity-dimension, and portable-weapon behavior. This page preserves the detailed steam-core descriptions and adds current dimension/weapon injections.
 
-> ℹ️ **Data statement:** All values on this page are verified against the 12 Mixin source files under `src/main/java/com/miaokatze/gtsr/mixin/`. Mixin config file: `src/main/resources/mixins.gtsr.json`.
+> v1.20.98 review of current `mixins.gtsr.json`: 18 common entries, 4 client entries, and an empty server-only list; 22 entries total. Older steam parameters retain their previous review scope, without a claim of new runtime testing.
 
 ## Contents
 
@@ -24,9 +24,23 @@ GTSR injects 12 Mixin classes into core classes of GT5U, GT++, and GTNL via Spon
 
 ## 1. Mixin System Overview
 
-GTSR uses SpongePowered Mixin (GTNH branch, min version `0.8.5-GTNH`) to inject behavior into core classes of GT5U, GT++, and GTNL. The config file `mixins.gtsr.json` declares all 12 Mixin classes (`required: true` — startup is refused if any Mixin fails to apply), all loaded on the common side (no client/server-specific injections).
+Current configuration uses minimum `0.8.5-GTNH`, `required: true`, and `JAVA_8`. Common and client lists are separate; GTNL is configurable soft compatibility. Current baseline: GTNH 2.9.0-RC-2 / GT5U 5.09.54.205.
 
-### 12 Mixin Classes Overview
+### Current dimension and weapon injections
+
+| Mixin | Side | Behavior |
+|---|---|---|
+| `MTEHatchAirIntakeMixin` | Common | Local resource fluids from air intakes in Prosperity's four biomes |
+| `MTEHatchFluidGeneratorMixin` | Common | Local generation amount while retaining native intervals, air-side rules, and capacity |
+| `GameRegistryMixin` | Common | Owned world generators in GTSR dimensions, preventing third-party scene interference |
+| `EncounterReachMixin` / `EncounterMouseOverMixin` | Common / Client | Encounter hit detection and client targeting support |
+| `WeaponLootingMixin` / `WeaponLootingApplicabilityMixin` | Common | Portable-shot Looting and enchantment applicability |
+| `ModelBipedWeaponPoseMixin` / `RendererLivingWeaponYawMixin` | Client | Weapon-holding body/arm pose and yaw |
+| `WeaponCreativeBooksMixin` | Client | Deduplicated weapon enchantment books and Looting III in the tools creative tab |
+
+Travel, industrial recipes, and authoritative weapon input also use events and entities. The Mixin list alone does not describe the entire feature. See [Prosperity](Prosperity-Dimension_EN) and [Portable Weapons](Portable-Weapons_EN).
+
+### Steam-core injections (existing detailed descriptions)
 
 | # | Mixin Class | Target Class | Purpose | Source |
 |---|---|---|---|---|
@@ -393,6 +407,6 @@ Injects into GT5U's `gregtech.api.structure.StructureChecker` (the multiblock st
 
 ---
 
-> **Last verified version:** v1.20.8 | **Verification date:** 2026-09-07
+> Core steam descriptions retain their v1.20.8 review; current injection lists were checked for this v1.20.98 documentation update.
 
 [Back to Home](Home) | [中文](Mixin-Mechanics_CN)

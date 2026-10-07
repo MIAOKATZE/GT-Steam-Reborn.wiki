@@ -1,6 +1,8 @@
 # 蒸汽基座机器（8 台）
 
-本页详细介绍蒸汽基座机器体系的 **8 台多方块机器**（蒸汽加工 7 台 + 奇点钻井枢纽 SDH）。多数机器基于 **MTESteamMultiBlockBase** 基类；地壳物质聚合器（CMA）已脱离该基类，改继承 **MTESingularityMachineBase**。该体系机器以蒸汽为主要能源，支持过热蒸汽 4 倍速加速机制（`isHighPressure` 为 true 且供给过热蒸汽时生效）。
+> 当前玩家说明（v1.20.98）：GTNH 2.9.0 beta-1~3 / RC-1~2 单 jar 兼容，编译目标 RC-2（GT5U205）。本轮修正分组与加速边界，保留 v1.20.8 的机器参数和结构图；未逐项重验历史数值。后续供汽见 [TCDS](Dense-Steam-Generator_CN)，维度入口见 [时空校准](Spacetime-Calibration_CN)。
+
+本页按蒸汽加工与采掘用途介绍 8 台机器：7 台采用 MTESteamMultiBlockBase（其中包含奇点钻井枢纽），另有采用 MTESingularityMachineBase 的地壳物质聚合器。过热蒸汽四倍速仅适用于支持加速的机器；奇点钻井枢纽显式禁用，地壳物质聚合器不享受该基类加速。
 
 返回 [机器总览](Machines-Overview_CN)。
 
@@ -298,6 +300,8 @@
 
 ---
 
-*最后核对版本: v1.20.8 | 核对日期: 2026-09-07*
+
 
 > 注：MetaTileEntityID 一列为当前绝对 ID（`BASE 14700 + 相对 ID + Config.metaIdOffset`，默认 0）。
+
+> 文档更新: v1.20.98 | 日期: 2026-10-07 | 本轮更新玩家说明与入口；上述历史数值保留原核对边界，未宣称全量源码或实机重验。

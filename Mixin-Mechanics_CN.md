@@ -1,8 +1,8 @@
 # Mixin 机制
 
-GTSR 通过 SpongePowered Mixin 向 GT5U、GT++ 与 GTNL 的核心类注入 12 个增强类，在不修改上游源码的前提下扩展蒸汽机器体验。本页从用户视角说明每个 Mixin 带来的行为变化，并在附录提供源码定位供开发者参考。
+GTSR 使用 SpongePowered Mixin 扩展蒸汽机器、繁荣维度与便携武器行为。本页保留蒸汽核心注入的详细说明，并补充现行维度/武器注入。
 
-> ℹ️ **数据声明：** 本页所有数值与 `src/main/java/com/miaokatze/gtsr/mixin/` 下 12 个 Mixin 源码文件核对。Mixin 配置文件为 `src/main/resources/mixins.gtsr.json`。
+> v1.20.98 本轮核对现行 `mixins.gtsr.json`：18 个通用侧、4 个客户端侧、服务端专用列表为空，共 22 个条目。旧蒸汽参数保留历史核对范围，不据此声称全部参数已重新实测。
 
 ## 目录
 
@@ -24,9 +24,23 @@ GTSR 通过 SpongePowered Mixin 向 GT5U、GT++ 与 GTNL 的核心类注入 12 �
 
 ## 1. Mixin 系统概述
 
-GTSR 使用 SpongePowered Mixin（GTNH 分支，最低版本 `0.8.5-GTNH`）向 GT5U、GT++ 与 GTNL 的核心类注入行为。配置文件 `mixins.gtsr.json` 声明所有 12 个 Mixin 类（`required: true`，任一 Mixin 应用失败即拒绝启动），全部在通用侧加载（无客户端/服务端专属注入）。
+现行 `mixins.gtsr.json` 最低版本为 `0.8.5-GTNH`，`required: true`，兼容级别 `JAVA_8`。通用侧与客户端侧分开声明；GTNL 注入为可配置的软兼容。当前兼容基线为 GTNH 2.9.0-RC-2 / GT5U 5.09.54.205。
 
-### 12 个 Mixin 类总览
+### 维度与武器新增注入
+
+| Mixin | 侧别 | 玩家行为 |
+|---|---|---|
+| `MTEHatchAirIntakeMixin` | 通用 | 繁荣四群系的进气仓返回对应当地资源流体 |
+| `MTEHatchFluidGeneratorMixin` | 通用 | 依当地资源条件调整进气生成量，保留原生周期、空气面与容量要求 |
+| `GameRegistryMixin` | 通用 | 自有维度只运行自有世界生成器，避免第三方生成器干扰场景 |
+| `EncounterReachMixin` / `EncounterMouseOverMixin` | 通用 / 客户端 | 遭遇实体命中与客户端指向支持 |
+| `WeaponLootingMixin` / `WeaponLootingApplicabilityMixin` | 通用 | 便携射击抢夺结算与抢夺附魔适用性 |
+| `ModelBipedWeaponPoseMixin` / `RendererLivingWeaponYawMixin` | 客户端 | 持枪身体/手臂姿势与朝向 |
+| `WeaponCreativeBooksMixin` | 客户端 | 工具创造栏加入武器附魔书与抢夺 III，去重 |
+
+维度旅行、工业配方与武器服务端输入还有事件/实体实现，不能仅凭 Mixin 列表判断整个功能范围。参见[繁荣维度](Prosperity-Dimension_CN)、[便携武器](Portable-Weapons_CN)。
+
+### 蒸汽核心注入（既有详细说明）
 
 | # | Mixin 类 | 目标类 | 用途 | 来源 |
 |---|---|---|---|---|
@@ -393,6 +407,6 @@ GT5U 的 `OutputBus_Steam.mteClasses()` 仅返回 `MTEHatchSteamBusOutput.class`
 
 ---
 
-> **最后核对版本：** v1.20.8 | **核对日期：** 2026-09-07
+> 基础蒸汽说明历史核对：v1.20.8；现行注入列表于 v1.20.98 文档更新中核对。
 
 [返回首页](Home) | [English](Mixin-Mechanics_EN)

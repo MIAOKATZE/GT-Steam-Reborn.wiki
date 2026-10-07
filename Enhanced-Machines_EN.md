@@ -1,10 +1,12 @@
 # Enhanced Machines (14 machines)
 
-This page details the 14 multiblock machines of the **MTEEnhancedMultiBlockBase** base class. These are enhanced machines, most of which do not directly consume steam (unless specifically noted), featuring complex mechanisms such as heat systems, catalyst grading, and hub-node transmission.
+> Current player notes (v1.20.98): compatible with GTNH 2.9.0 beta-1–3 / RC-1–2; compile target RC-2 (GT5U205). Current inheritance and guide entries are updated, while dimensions, parallel counts and formulas retain their v1.20.8 review boundary. New exploration and resource uses: [Prosperity](Prosperity-Dimension_EN) and [industrial fluids](Industrial-Fluids_EN).
+
+This page groups 14 processing, steam supply, power, hub and singularity machines by gameplay. It is not one source inheritance family. Most current processing machines use MTEGTSRMultiBlockBase, hubs use MTEHubArrayBase, the turbine uses MTESingularityModeMachineBase and singularity processing uses MTESingularityMachineBase.
 
 Back to [Machines Overview](Machines-Overview_EN).
 
-> Note: See also [Thermochemical Dense Steam Generator (TCDS)](Dense-Steam-Generator_EN) — the 23rd multiblock (introduced in v1.20.2), built on the separate MTEGTSRMultiBlockBase base class and not counted in the 14-machine MTEEnhancedMultiBlockBase scope of this page.
+> See the separate [TCDS](Dense-Steam-Generator_EN) and [spacetime calibration engineering](Spacetime-Calibration_EN) guides. Calibration is a LuV electrical utility, outside steam acceleration mechanics.
 
 ## Table of Contents
 
@@ -609,7 +611,8 @@ The Dense State Steam Manipulator (DSM) compresses or decompresses between norma
 
 ---
 
-**Last verified version: v1.20.8 | Verification date: 2026-09-07**
+
 
 [Back to Home](Home) | [中文](Enhanced-Machines_CN)
 
+> Documentation update: v1.20.98 | Date: 2026-10-07 | Player notes and navigation updated; historical numeric data retains its stated review boundary, without a full source or gameplay audit claim.
